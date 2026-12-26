@@ -1,0 +1,18 @@
+---
+import { angebot, anzahlFrei, arten, haeuser, wohnungen, zimmerzahlen } from '../../lib/wohnungen';
+
+const angebotText = arten.map((art) => (art === 'miete' ? 'zur Miete' : 'zum Kauf')).join(' oder ');
+---
+
+<div class="rahmen fakten">
+  <h1>{haeuser.length} Häuser, {wohnungen.length} Wohnungen, {zimmerzahlen.join(' und ')} Zimmer</h1>
+  <p>Feldstrasse, 8577 Schönholzerswilen. Wohnungen {angebotText} [OFFEN].</p>
+  <p>
+    <strong data-zaehler>{anzahlFrei} von {wohnungen.length} frei</strong>
+    {angebot.statusIstBeispiel && <span class="leise">{' '}(Status sind Beispiele)</span>}
+  </p>
+</div>
+
+<style>
+  .fakten { display: grid; gap: var(--abstand-2); padding-block: var(--abstand-4); }
+</style>

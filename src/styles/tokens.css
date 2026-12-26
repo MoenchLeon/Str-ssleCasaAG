@@ -1,0 +1,23 @@
+/* Phase 2: Graustufen. Einzige Farben sind die Statusmarken. Design folgt in Phase 6. */
+:root {
+  --papier: #ffffff;
+  --flaeche: #f2f2f2;
+  --platzhalter: #d9d9d9;
+  --linie: #b8b8b8;
+  --linie-bedienung: #767676;
+  --text: #1f1f1f;
+  --text-leise: #555555;
+
+  --status-frei: #2e7d32;
+  --status-reserviert: #b26a00;
+  --status-vergeben: #757575;
+
+  --abstand-1: 0.25rem;
+  --abstand-2: 0.5rem;
+  --abstand-3: 1rem;
+  --abstand-4: 1.5rem;
+  --abstand-5: 3rem;
+  --seitenrand: clamp(1rem, 4vw, 3rem);
+  --inhalt: 84rem;
+  --klick: 44px;
+}

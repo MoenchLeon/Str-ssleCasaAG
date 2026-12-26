@@ -1,0 +1,16 @@
+---
+import ListeOderDetail from '../apartments/ListeOderDetail';
+import '../../styles/wohnungen.css';
+---
+
+<section id="wohnungen" class="rahmen wohnungswahl" aria-labelledby="wohnungen-titel">
+  <h2 id="wohnungen-titel" class="nur-vorlesen">Wohnung wählen</h2>
+  <div class="wahl">
+    <div class="platzhalter modell">3D-Modell (Platzhalter)</div>
+    <ListeOderDetail client:load />
+  </div>
+</section>
+
+<style>
+  .wohnungswahl { position: relative; padding-bottom: var(--abstand-5); }
+</style>

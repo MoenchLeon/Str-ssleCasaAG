@@ -8,6 +8,7 @@ Erst beginnen, wenn die Volumen freigegeben sind.
 4. Bäume an den Standorten von Planseite 5, junge Pflanzung, max. 5 m hoch [A9].
 5. Licht: Sonne, Umgebungslicht, weiche Schatten. Schatten nur neu berechnen, wenn sich die Sonne ändert.
 6. Eine unsichtbare Klickfläche pro Wohnung mit der id aus apartments.json.
+7. Status je Wohnung aus src/lib/wohnungen.ts sichtbar machen: frei, reserviert und vergeben (verkauft oder vermietet) klar unterscheidbar und nie nur über die Farbe, vergebene dezent grau. Solange statusIstBeispiel gilt, am Modell als Beispiel kennzeichnen.
 
 Budget: max. 150 000 Dreiecke [B2], max. 100 Draw Calls inklusive Schatten [B3], Texturen max. 2048 px [B4]. Fugen und Putzstruktur über Normal Maps, nicht über Geometrie.
 

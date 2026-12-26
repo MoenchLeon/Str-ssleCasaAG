@@ -21,7 +21,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "verkauft"
  },
  {
   "id": "S-EG-O",
@@ -45,7 +46,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "S-1OG-W",
@@ -69,7 +71,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "S-1OG-O",
@@ -93,7 +96,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "reserviert"
  },
  {
   "id": "S-2OG-W",
@@ -117,7 +121,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "S-2OG-O",
@@ -141,7 +146,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "verkauft"
  },
  {
   "id": "S-DG-W",
@@ -162,7 +168,8 @@
    "Bad": 8.27
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "S-DG-O",
@@ -183,7 +190,8 @@
    "Bad": 8.27
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "reserviert"
  },
  {
   "id": "N-EG-W",
@@ -207,7 +215,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "N-EG-O",
@@ -231,7 +240,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "N-1OG-W",
@@ -255,7 +265,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "N-1OG-O",
@@ -279,7 +290,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "reserviert"
  },
  {
   "id": "N-2OG-W",
@@ -303,7 +315,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "N-2OG-O",
@@ -327,7 +340,8 @@
    "Reduit": 4.99
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  },
  {
   "id": "N-DG-W",
@@ -348,7 +362,8 @@
    "Bad": 8.27
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "vermietet"
  },
  {
   "id": "N-DG-O",
@@ -369,6 +384,7 @@
    "Bad": 8.27
   },
   "preis": null,
-  "status": "Beispiel"
+  "mietpreis": null,
+  "status": "frei"
  }
 ]

@@ -1,0 +1,51 @@
+/* Handy zuerst: Modell, Filter, Liste untereinander. Ab 64rem nebeneinander. */
+.wahl { display: grid; gap: var(--abstand-4); }
+.wahl > * { min-width: 0; }
+.modell { aspect-ratio: 4 / 3; }
+
+.filterkopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--abstand-2) var(--abstand-3); }
+.filterfelder { display: none; gap: var(--abstand-3); padding-block: var(--abstand-3); }
+.filterfelder[data-offen='true'] { display: grid; }
+.filterfelder label { display: grid; gap: var(--abstand-1); }
+.nur-freie { display: inline-flex; align-items: center; gap: var(--abstand-2); min-height: var(--klick); cursor: pointer; }
+.nur-freie input { width: 1.25rem; height: 1.25rem; accent-color: var(--text); }
+.treffer { padding-block: var(--abstand-2); }
+
+.zeilen { border-top: 1px solid var(--linie); }
+.zeile {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--abstand-1) var(--abstand-3);
+  padding: var(--abstand-3) var(--abstand-2); border-bottom: 1px solid var(--linie); text-decoration: none;
+}
+.zeile:hover { background: var(--flaeche); }
+.zeile strong { overflow-wrap: anywhere; }
+.zeile .rechts { text-align: right; }
+.zeile .preise { grid-area: 2 / 2 / span 2; }
+.preise > span { display: block; }
+.zeile.vergeben { background: var(--flaeche); color: var(--text-leise); }
+
+.status { display: inline-flex; align-items: center; gap: var(--abstand-2); }
+.status::before { content: ''; flex: none; width: 0.875rem; height: 0.875rem; border: 2px solid currentColor; border-radius: 50%; }
+.status-frei::before { color: var(--status-frei); background: currentColor; }
+.status-reserviert::before { color: var(--status-reserviert); background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.status-verkauft::before, .status-vermietet::before { color: var(--status-vergeben); }
+
+.detail { display: grid; gap: var(--abstand-3); }
+.detail > * { min-width: 0; }
+.detail h3:focus { outline: none; }
+.grundriss { aspect-ratio: 4 / 3; }
+.werte > div { display: flex; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-1); border-bottom: 1px solid var(--linie); }
+.werte dd { text-align: right; }
+.anfragen { position: sticky; bottom: 0; padding-block: var(--abstand-2); background: var(--papier); }
+.anfragen .knopf { width: 100%; }
+
+@media (min-width: 40rem) {
+  .filterfelder[data-offen='true'] { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 64rem) {
+  .wahl { grid-template-columns: 3fr 2fr; align-items: start; }
+  .modell { position: sticky; top: var(--abstand-3); aspect-ratio: auto; height: min(70vh, 44rem); }
+  .filterfelder, .filterfelder[data-offen='true'] { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 0; }
+  .filterknopf { display: none; }
+  .anfragen { position: static; }
+}

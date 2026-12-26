@@ -42,5 +42,5 @@ describe('apartments.json stimmt mit dem PDF überein', () => {
 });
 
 test('keine erfundenen Preise [E3]', () => {
-  for (const w of wohnungen) expect(w.preis).toBeNull();
+  for (const w of wohnungen) expect([w.preis, w.mietpreis]).toEqual([null, null]);
 });

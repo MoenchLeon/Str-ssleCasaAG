@@ -1,0 +1,20 @@
+---
+const bilder = ['Haus Süd von der Feldstrasse', 'Hof zwischen den Häusern', 'Balkon, Haus Süd', 'Haus Nord von Nordwesten', 'Luftbild'];
+---
+
+<section id="bilder" class="rahmen abschnitt" aria-labelledby="bilder-titel">
+  <h2 id="bilder-titel">Bilder</h2>
+  <ul>
+    {bilder.map((name) => <li><div class="platzhalter bild">{name} (Platzhalter)</div></li>)}
+  </ul>
+</section>
+
+<style>
+  ul { display: grid; gap: var(--abstand-3); }
+  .bild { aspect-ratio: 3 / 2; }
+  @media (min-width: 40rem) {
+    ul { grid-template-columns: repeat(6, 1fr); }
+    li { grid-column: span 2; }
+    li:nth-child(-n + 2) { grid-column: span 3; }
+  }
+</style>

@@ -1,0 +1,31 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: var(--abstand-3); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: 1.125rem; }
+ul { list-style: none; }
+a { color: inherit; }
+button, select, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.rahmen { max-width: var(--inhalt); margin-inline: auto; padding-inline: var(--seitenrand); }
+.abschnitt { padding-block: var(--abstand-5); border-top: 1px solid var(--linie); }
+.abschnitt h2 { margin-bottom: var(--abstand-4); }
+.leise { color: var(--text-leise); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.platzhalter {
+  display: grid; place-items: center; width: 100%; padding: var(--abstand-3);
+  background: var(--platzhalter); color: var(--text); text-align: center;
+}
+
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--klick);
+  padding: var(--abstand-2) var(--abstand-3); border: 1px solid var(--linie-bedienung);
+  background: var(--papier); text-decoration: none; cursor: pointer;
+}
+.knopf-haupt { background: var(--text); color: var(--papier); border-color: var(--text); }
+.knopf:disabled { cursor: not-allowed; background: var(--flaeche); color: var(--text-leise); border-color: var(--linie); }
+.feld { min-height: var(--klick); width: 100%; padding: var(--abstand-2); border: 1px solid var(--linie-bedienung); background: var(--papier); }

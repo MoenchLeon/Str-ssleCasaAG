@@ -106,4 +106,4 @@ An die Bauherrschaft:
 6. [OFFEN] «BF» ist im Plan nicht erklärt. Die Räume einer Wohnung ergeben rund 4 bis 5 m2 weniger als die angegebene Fläche, zum Beispiel 111.31 statt 115.33 m2. Wie soll die Fläche auf der Webseite heissen?
 7. [OFFEN] «4/5 Zimmer» lese ich als 4.5 Zimmer, «3/5» als 3.5. Stimmt das?
 8. [OFFEN] Raumnamen stehen nicht im Plan. Bezeichnungen wie «Entrée» und «Reduit» in `apartments.json` sind aus der Möblierung abgeleitet, «Reduit» kommt auf S. 5 vor.
-9. [OFFEN] Preise fehlen, der Status aller Wohnungen steht auf «Beispiel».
+9. [OFFEN] Preise fehlen. Der Status aller Wohnungen ist ein Beispiel, siehe `docs/STATUS.md`.

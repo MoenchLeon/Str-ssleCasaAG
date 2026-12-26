@@ -1,5 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Kopf from '../components/sections/Kopf.astro';
+import Fakten from '../components/sections/Fakten.astro';
+import Wohnungswahl from '../components/sections/Wohnungswahl.astro';
+import Bilder from '../components/sections/Bilder.astro';
+import Lage from '../components/sections/Lage.astro';
+import Kontakt from '../components/sections/Kontakt.astro';
+import Fuss from '../components/sections/Fuss.astro';
 ---
 
-<Base titel="2 Mehrfamilienhäuser, Feldstrasse, Schönholzerswilen" />
+<Base titel="2 Mehrfamilienhäuser, Feldstrasse, Schönholzerswilen">
+  <Kopf />
+  <main>
+    <Fakten />
+    <Wohnungswahl />
+    <Bilder />
+    <Lage />
+    <Kontakt />
+  </main>
+  <Fuss />
+</Base>

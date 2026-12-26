@@ -1,0 +1,40 @@
+---
+const links = [
+  ['#wohnungen', 'Wohnungen'],
+  ['#bilder', 'Bilder'],
+  ['#lage', 'Lage'],
+  ['#kontakt', 'Kontakt'],
+];
+---
+
+<header class="rahmen kopf">
+  <p><strong>Feldstrasse, Schönholzerswilen</strong></p>
+  <nav class="breit" aria-label="Hauptmenü">
+    {links.map(([ziel, name]) => <a href={ziel}>{name}</a>)}
+  </nav>
+  <details class="schmal">
+    <summary class="knopf">Menü</summary>
+    <nav aria-label="Hauptmenü">{links.map(([ziel, name]) => <a href={ziel}>{name}</a>)}</nav>
+  </details>
+</header>
+
+<script>
+  const menue = document.querySelector<HTMLDetailsElement>('.kopf details');
+  menue?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menue.open = false)));
+</script>
+
+<style>
+  .kopf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-2); }
+  nav a { display: inline-flex; align-items: center; min-height: var(--klick); padding-inline: var(--abstand-2); }
+  .breit { display: none; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .schmal nav {
+    position: absolute; z-index: 1; inset: 100% 0 auto; display: grid;
+    padding: var(--abstand-2) var(--seitenrand); background: var(--papier); border-block: 1px solid var(--linie);
+  }
+  @media (min-width: 48rem) {
+    .breit { display: flex; }
+    .schmal { display: none; }
+  }
+</style>
