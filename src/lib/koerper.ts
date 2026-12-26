@@ -26,8 +26,9 @@ export function vereint(teile: BufferGeometry[]): BufferGeometry {
 }
 
 /** Dreiecke aus einer flachen Liste [x, y, z, ...]. */
-export function ausDreiecken(werte: number[]): BufferGeometry {
+export function ausDreiecken(werte: number[], mitUv = false): BufferGeometry {
   const g = new BufferGeometry();
+  if (mitUv) g.setAttribute('uv', new Float32BufferAttribute(werte.flatMap((x, i) => (i % 3 === 0 ? [x, werte[i + 2]!] : [])), 2));
   g.setAttribute('position', new Float32BufferAttribute(werte, 3));
   g.computeVertexNormals();
   return g;

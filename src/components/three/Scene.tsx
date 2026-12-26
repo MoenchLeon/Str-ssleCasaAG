@@ -1,6 +1,6 @@
 import { useStore } from '@nanostores/react';
 import { Canvas } from '@react-three/fiber';
-import { $ansicht, $stichtag } from '../../lib/ansichten';
+import { $ansicht, $statusSichtbar, $stichtag, ANSICHTEN, type Ansicht } from '../../lib/ansichten';
 import { farbe } from '../../lib/farben';
 import { HAEUSER, plan } from '../../lib/geometrie';
 import CameraRig from './CameraRig';
@@ -8,13 +8,18 @@ import Context from './Context';
 import House from './House';
 import Lights from './Lights';
 import Probe from './Probe';
+import StatusMarks from './StatusMarks';
 import Terrain from './Terrain';
+import Trees from './Trees';
 
 const MIT_PROBE = import.meta.env.DEV || import.meta.env.MODE === 'test';
 
 export default function Scene() {
   const ansicht = useStore($ansicht);
   const stichtag = useStore($stichtag);
+  const status = useStore($statusSichtbar);
+  const { schnitt }: Ansicht = ANSICHTEN[ansicht];
+  const bepflanzt = !schnitt; // Fassadenansichten zeigen den Bau ohne Bäume davor, wie im Plan
   return (
     <Canvas frameloop="demand" shadows="percentage" flat dpr={[1, 2]}>
       <color attach="background" args={[farbe('modell-himmel')]} />
@@ -23,8 +28,10 @@ export default function Scene() {
         <House haus={HAEUSER.nord} />
         <Terrain />
         <Context />
+        {bepflanzt && <Trees />}
+        {status && <StatusMarks />}
       </group>
-      <Lights stichtag={stichtag} />
+      <Lights stichtag={stichtag} bepflanzt={bepflanzt} />
       <CameraRig name={ansicht} />
       {MIT_PROBE && <Probe />}
     </Canvas>

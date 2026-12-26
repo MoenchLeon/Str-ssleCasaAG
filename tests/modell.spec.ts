@@ -17,7 +17,7 @@ test('zeichnet im Ruhezustand keine neuen Bilder, bei Änderung schon [B6]', asy
   expect(start).toBeGreaterThan(0);
   await page.waitForTimeout(3000);
   expect(await bilder(page)).toBe(start);
-  await page.getByRole('button', { name: 'Süden' }).click();
+  await page.getByRole('button', { name: 'Haus Süd, Süden' }).click();
   await expect.poll(() => bilder(page)).toBeGreaterThan(start);
   await ruhe(page);
   const nachher = await bilder(page);
@@ -30,6 +30,36 @@ test('beide Häuser sind gebaut und die Annahme zu den Nachbarn ist gekennzeichn
   expect(werte['sued.balkonseite']).toBe('sued');
   expect(werte['nord.balkonseite']).toBe('nord');
   await expect(page.getByText('Höhen der Nachbarhäuser [OFFEN]')).toBeVisible();
+});
+
+test('Budget: Dreiecke, Zeichenaufrufe, Texturen und Anzahl Netze [B2, B3, B4, B5]', async ({ page }) => {
+  const a = await page.evaluate(() => window.__aufwand!());
+  expect(a.dreiecke).toBeLessThanOrEqual(150_000);
+  expect(a.zeichenaufrufe).toBeLessThanOrEqual(100);
+  expect(a.textur).toBeLessThanOrEqual(2048);
+  expect(a.netze).toBeLessThanOrEqual(80);
+  expect(a.instanzen).toBeGreaterThan(1000);
+  // Schatten nur bei neuem Sonnenstand: ein weiteres Bild kommt mit weniger Aufrufen aus.
+  expect(a.ohneSchatten).toBeLessThan(a.zeichenaufrufe!);
+});
+
+test('Klick auf die Fassade wählt die Wohnung, Status steht als Wort und als Beispiel da', async ({ page }) => {
+  await expect(page.locator('[data-legende]')).toContainText('Beispiel');
+  await page.getByRole('button', { name: 'Haus Süd, Süden' }).click();
+  await ruhe(page);
+  const flaeche = (await page.locator('canvas').boundingBox())!;
+  // Rechts der Mitte auf Höhe 1. OG liegt die Wohnung Ost.
+  await page.mouse.click(flaeche.x + flaeche.width * 0.62, flaeche.y + flaeche.height * 0.56);
+  await expect(page.locator('[data-auswahl="S-1OG-O"]')).toContainText('Reserviert (Beispiel)');
+});
+
+test('Ziehen dreht das Modell und wählt nichts', async ({ page }) => {
+  const f = (await page.locator('canvas').boundingBox())!;
+  await page.mouse.move(f.x + f.width / 2, f.y + f.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(f.x + f.width / 2 + 80, f.y + f.height / 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.locator('[data-auswahl]')).toHaveCount(0);
 });
 
 for (const breite of [360, 768]) {

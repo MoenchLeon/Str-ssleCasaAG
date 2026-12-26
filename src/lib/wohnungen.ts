@@ -1,7 +1,7 @@
 // Geprüfte Daten für die ganze Seite. Komponenten importieren von hier, nie direkt aus src/data.
 import angebotRoh from '../data/angebot.json';
 import wohnungenRoh from '../data/apartments.json';
-import { pruefeAngebot, pruefeStatus, STATUS, VERMARKTUNG, type Art } from './status';
+import { erlaubteStatus, pruefeAngebot, pruefeStatus, STATUS, VERMARKTUNG, type Art } from './status';
 
 interface WohnungRoh {
   id: string;
@@ -22,6 +22,8 @@ interface WohnungRoh {
 export const angebot = pruefeAngebot(angebotRoh);
 export const arten: readonly Art[] = VERMARKTUNG[angebot.vermarktung];
 export const wohnungen = pruefeStatus(wohnungenRoh as WohnungRoh[], angebot.vermarktung);
+/** Status, die bei der eingestellten Vermarktung vorkommen können, für Legenden. */
+export const erlaubteZeichen = erlaubteStatus(angebot.vermarktung);
 export type Wohnung = (typeof wohnungen)[number];
 
 const verschiedene = <T>(werte: T[]) => [...new Set(werte)];

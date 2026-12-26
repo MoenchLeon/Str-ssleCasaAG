@@ -90,8 +90,18 @@ Diese Teile weichen von einer reinen 180-Grad-Drehung ab. `House.tsx` braucht da
 | W6 | Grünfläche S. 5: angegeben 505 m2, die einzelnen Flächen ergeben 528 m2 | nicht verwendet |
 | W7 | Der Schnitt auf S. 10 ist mit «Fassade Ost» angeschrieben | als Schnitt 1 gelesen |
 | W8 | Dachoberkante im Schnitt S. 10 und auf S. 9 liegt 13.34 m über EG, die beschriftete Firstkote 577.04 ergibt 13.24 m | Kote gilt, das Dach im Modell liegt 0.10 m tiefer als gezeichnet |
+| W9 | Dachfenster, Höhe der Mitte: Fassaden S. 9 und 10 10.03 m über EG, Grundriss S. 7 rund 10.34 m | Fassade, weil dort Rahmen und PV-Lücken dazu passen |
+| W10 | Unterkante der schmalen Fenster über Geschossboden: im EG 0.95, darüber 0.85 m, Haus Nord Nordseite überall 0.95 m. Haus Süd Südseite, 2. OG aussen 0.75 m | wie gezeichnet, ausser den zwei Fenstern im 2. OG Süd: dort 0.85, Abweichung 10 cm |
+| W11 | Hauseingang: Vordach und Seitenwand sind auf S. 9 und 10 geschnitten, in den Ansichten Ost und West aber nicht gezeichnet | Seitenwand 1.50 m lang nach S. 5, Vordach gleich tief angenommen [OFFEN] |
 
-W1 und W2 haben Folgen: In Phase 4 wird die Überlagerung mit S. 9 dort 20 cm Versatz zeigen, erlaubt sind 10 cm [A7].
+W1 und W2 haben Folgen: Die Überlagerung von Haus Nord mit S. 9 zeigt an Lukarnen und äusseren Dachfenstern 20 cm Versatz, erlaubt sind 10 cm [A7]. Alle übrigen Öffnungen liegen innerhalb, siehe `abnahme/ergebnis/fassadenvergleich.md`.
+
+## Ergänzungen aus Phase 4
+
+- Haus Nord hat auf der Balkonseite einen weissen Sockel, 0.80 m hoch. Balkonnischen und Loggien sind auf S. 9 auch bei Haus Nord hell statt creme.
+- Am Sitzplatz Nord Ost steht über der Einfahrt ein Lattengeländer. Davor fällt am Ostgiebel eine Böschung zur Einfahrt ab (S. 9 Ost).
+- Die Seitenwand am Eingang Haus Süd lag 13 cm zu weit aussen und ist berichtigt (Achse 1.32 statt 1.45 m).
+- Farben und Annahmen stehen in `MATERIAL.md`.
 
 ## Korrekturen aus Phase 3
 

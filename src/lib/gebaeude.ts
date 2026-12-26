@@ -1,34 +1,17 @@
-// Volumen des Haustyps aus geometry.json. Höhen relativ zum Boden EG.
+// Dach, Balkonplatten, Stützen und Vordach des Haustyps aus geometry.json. Höhen relativ zum Boden EG.
 import { typ, bogenmass, type Haus, type Punkt } from './geometrie';
 import { platte, prisma, rechteck, vereint } from './koerper';
 
-const { dach, grundriss, balkon, lukarne } = typ;
+const { dach, grundriss, balkon } = typ;
 const first = dach.first_ueber_eg.wert;
 const firstV = dach.firstlinie_v.wert;
 const steigung = Math.tan(bogenmass(dach.neigung.wert));
 const nischendecke = balkon.nischendecke_ueber_eg.wert;
-const paar = ([a = 0, b = 0]: number[]): Punkt => [a, b];
+export const paar = ([a = 0, b = 0]: number[]): [number, number] => [a, b];
 
 /** Dachoberkante und Dachuntersicht bei Querlage v. */
 export const oberkante = (v: number) => first - Math.abs(v - firstV) * steigung;
-const untersicht = (v: number) => oberkante(v) - dach.dicke.wert;
-
-/** Wandkörper über einem Rechteck, oben schräg bis an die Dachuntersicht. */
-function wandkoerper(u: Punkt, v: Punkt, unten: number) {
-  const giebel: Punkt[] = v[0] < firstV && firstV < v[1] ? [[firstV, untersicht(firstV)]] : [];
-  const profil: Punkt[] = [[v[0], unten], [v[1], unten], [v[1], untersicht(v[1])], ...giebel, [v[0], untersicht(v[0])]];
-  return prisma(profil, u[0], u[1]);
-}
-
-/** Baukörper mit Vorsprüngen. Über den Balkonnischen geht das Dachgeschoss durch. */
-export function waende() {
-  const teile = Object.values(grundriss).map(({ wert }) => wandkoerper(paar(wert.u), paar(wert.v), 0));
-  const haupt = paar(grundriss.hauptkoerper.wert.u);
-  const mitte = paar(grundriss.balkonseite_mitte.wert.u);
-  const tiefe = paar(grundriss.balkonseite_mitte.wert.v);
-  const ueberNische = [[haupt[0], mitte[0]], [mitte[1], haupt[1]]] as const;
-  return vereint([...teile, ...ueberNische.map((u) => wandkoerper(u, tiefe, nischendecke))]);
-}
+export const untersicht = (v: number) => oberkante(v) - dach.dicke.wert;
 
 export function satteldach() {
   const halb = dach.tiefe.wert / 2;
@@ -37,54 +20,35 @@ export function satteldach() {
   return prisma(profil, -dach.laenge.wert / 2, dach.laenge.wert / 2);
 }
 
-/** Lukarne bei u, seite = 1 Eingangsseite, -1 Balkonseite. d = Abstand vom First. */
-export function lukarnenkoerper(u: number, seite: 1 | -1) {
-  const vorne = lukarne.vorderkante_ab_first.wert;
-  const flach = Math.tan(bogenmass(lukarne.dachneigung.wert));
-  const oben = lukarne.dachoberkante_ueber_eg.wert;
-  const hoehe = (d: number) => oben + (vorne - d) * flach;
-  // Abstand vom First, bei dem eine um t tiefere Lukarnenebene das Hauptdach trifft.
-  const treffer = (t: number) => (first - oben - vorne * flach + t) / (steigung - flach);
-  const t = lukarne.dach_dicke.wert;
-  const rand = vorne + lukarne.dachueberstand_vorne.wert;
-  const v = (d: number) => firstV + seite * d;
-  const kern: Punkt[] = [[v(vorne), untersicht(v(vorne))], [v(vorne), hoehe(vorne) - t], [v(treffer(t)), oberkante(v(treffer(t)))], [v(treffer(t)), untersicht(v(treffer(t)))]];
-  const deckel: Punkt[] = [[v(rand), hoehe(rand) - t], [v(rand), hoehe(rand)], [v(treffer(0)), oberkante(v(treffer(0)))], [v(treffer(t)), oberkante(v(treffer(t)))]];
-  const [b, bd] = [lukarne.breite.wert / 2, lukarne.dachueberstand_breite.wert / 2];
-  return { kern: prisma(kern, u - b, u + b), deckel: prisma(deckel, u - bd, u + bd) };
-}
-
 export const GESCHOSSE_MIT_BALKON = ['1OG', '2OG'];
-const vNische: Punkt = [-(typ.tiefe.wert / 2), paar(grundriss.hauptkoerper.wert.v)[0]];
+const vNische = [-(typ.tiefe.wert / 2), grundriss.hauptkoerper.wert.v[0]!] as const;
 const uAussen = typ.laenge.wert / 2;
 const uInnen = uAussen - balkon.breite.wert;
-/** Rechteck mit u gemessen von der Hausmitte nach aussen, gespiegelt je Seite. */
-const feld = (seite: 1 | -1, u: Punkt, v: Punkt) => rechteck([seite * u[0], seite * u[1]], v);
 
 /** Grundfläche der Aussenplätze, in Hauskoordinaten. */
 export const nischen = ([1, -1] as const).map((s) => ({ seite: s, u: [uInnen, uAussen] as Punkt, v: vNische }));
 
-/** Balkonplatte und geschlossene Brüstung eines Geschosses. */
-export function balkonkoerper(haus: Haus, seite: 1 | -1, geschoss: string) {
-  const boden = (GESCHOSSE_MIT_BALKON.indexOf(geschoss) + 1) * typ.geschosse.hoehe.wert;
-  const k = haus.kerbe?.seite === seite && haus.kerbe.geschosse.includes(geschoss) ? haus.kerbe : { u: 0, v: 0 };
+export const geschossboden = (geschoss: string) => (GESCHOSSE_MIT_BALKON.indexOf(geschoss) + 1) * typ.geschosse.hoehe.wert;
+const kerbe = (haus: Haus, seite: 1 | -1, geschoss: string) =>
+  haus.kerbe?.seite === seite && haus.kerbe.geschosse.includes(geschoss) ? haus.kerbe : { u: 0, v: 0 };
+
+export function balkonplatte(haus: Haus, seite: 1 | -1, geschoss: string) {
+  const boden = geschossboden(geschoss);
+  const k = kerbe(haus, seite, geschoss);
   const [vorne, hinten] = vNische;
-  const d = balkon.bruestung_dicke.wert;
   const ecke = uInnen + k.u;
-  const innenV = k.v ? vorne + k.v : paar(grundriss.balkonseite_mitte.wert.v)[0];
   const umriss: Punkt[] = [[uAussen, hinten], [uAussen, vorne], [ecke, vorne], [ecke, vorne + k.v], [uInnen, vorne + k.v], [uInnen, hinten]];
-  const bretter = [
-    feld(seite, [uAussen, uAussen + d], [vorne, hinten]),
-    feld(seite, [ecke, uAussen], [vorne, vorne + d]),
-    feld(seite, [ecke, ecke + d], [vorne, innenV]),
-    ...(k.v ? [feld(seite, [uInnen, ecke + d], [innenV, innenV + d])] : []),
-  ];
-  const [von, bis] = paar(balkon.bruestung_z_ueber_geschoss.wert);
   const ohneDoppel = umriss.filter((p, i) => i === 0 || p[0] !== umriss[i - 1]?.[0] || p[1] !== umriss[i - 1]?.[1]);
-  return {
-    platte: platte(ohneDoppel.map(([u, v]): Punkt => [seite * u, v]), boden - balkon.platte_dicke.wert, boden),
-    bruestung: vereint(bretter.map((b) => platte(b, boden + von, boden + bis))),
-  };
+  return platte(ohneDoppel.map(([u, v]): Punkt => [seite * u, v]), boden - balkon.platte_dicke.wert, boden);
+}
+
+/** Aussenkante der Brüstung als Linienzug für die Seite +u, aussen liegt rechts. */
+export function bruestungslinie(haus: Haus, seite: 1 | -1, geschoss: string): Punkt[] {
+  const k = kerbe(haus, seite, geschoss);
+  const [vorne, hinten] = vNische;
+  const vInnen = grundriss.balkonseite_mitte.wert.v[0]!;
+  const aussen = uAussen + balkon.bruestung_dicke.wert;
+  return [...(k.u ? [[uInnen, vInnen] as const] : []), [uInnen + k.u, vInnen], [uInnen + k.u, vorne], [aussen, vorne], [aussen, hinten]];
 }
 
 /** Eine Stütze pro Nische, vom EG bis unter die Decke. */
@@ -92,4 +56,14 @@ export function stuetzen() {
   const { u, v, breite } = balkon.stuetze.wert;
   const b = breite / 2;
   return vereint(u.map((m) => platte(rechteck([m - b, m + b], [v - b, v + b]), 0, nischendecke)));
+}
+
+/** Vordach mit Seitenwand vor dem Hauseingang. */
+export function vordach({ eingang: { vordach: d, seitenwandU, seitenwand: w } }: Haus) {
+  const wand = grundriss.vorsprung_eingangsseite.wert.v[1]!;
+  const b = w.dicke / 2;
+  return vereint([
+    platte(rechteck([d.u0, d.u1], [wand, wand + typ.annahmen.vordach_tiefe]), d.unterkant_ueber_eg, d.unterkant_ueber_eg + d.dicke),
+    platte(rechteck([seitenwandU - b, seitenwandU + b], [wand, wand + w.laenge]), 0, d.unterkant_ueber_eg),
+  ]);
 }

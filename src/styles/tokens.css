@@ -12,11 +12,25 @@
   --status-reserviert: #b26a00;
   --status-vergeben: #757575;
 
-  /* Graue Volumen, Phase 3. Materialien folgen in Phase 4. */
-  --modell-himmel: #eef0f1;
-  --modell-wand: #f4f4f4;
-  --modell-dach: #a8a8a8;
-  --modell-gelaende: #d6d6d6;
+  /* Modell, Phase 4. Herkunft jeder Farbe steht in MATERIAL.md. */
+  --modell-himmel: #e6ecf0;
+  --modell-putz-sued: #ffffff;
+  --modell-putz-nord: #ece5d8;
+  --modell-hell: #ffffff;
+  --modell-holz: #d1ccc2;
+  --modell-dach: #b9b0a3;
+  --modell-blech: #e8e6e0;
+  --modell-rahmen: #ffffff;
+  --modell-glas: #6f7b84;
+  --modell-pv: #454b54;
+  --modell-stamm: #7d6f60;
+  --modell-laub: #8fa67c;
+  --modell-strauch: #7f9a70;
+  --modell-tor: #3c3c3c;
+  --modell-rasen: #c3cfb2;
+  --modell-platz: #d9d7d2;
+  --modell-auswahl: #2f6f9f;
+  --modell-gelaende: #d3d6cc;
   --modell-strasse: #858585;
   --modell-nachbar: #bdbdbd;
   --modell-nachbar-hell: #dedede;

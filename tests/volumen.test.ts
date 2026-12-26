@@ -1,6 +1,6 @@
 import { Box3, Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
-import { balkonkoerper } from '../src/lib/gebaeude';
+import { balkonplatte } from '../src/lib/gebaeude';
 import { gelaendenetz, hoehe, rampenhoehe, STRASSEN } from '../src/lib/gelaende';
 import { HAEUSER, nachHaus, nachLage, plan, y } from '../src/lib/geometrie';
 import { sonnenstand, zeitpunkt } from '../src/lib/sonne';
@@ -21,7 +21,7 @@ test('Hauskoordinaten hin und zurück, +u ist bei Süd Osten und bei Nord Westen
 
 test('nur der Balkon Nordost im 1. und 2. OG ist kleiner: 11.52 statt 12.32 m2 [A1]', () => {
   const flaeche = (h: typeof sued, s: 1 | -1, g: string) => {
-    const p = balkonkoerper(h, s, g).platte.getAttribute('position');
+    const p = balkonplatte(h, s, g).getAttribute('position');
     const e = [0, 1, 2].map(() => new Vector3());
     let summe = 0;
     for (let i = 0; i < p.count; i += 3) {
@@ -69,7 +69,7 @@ describe('Gelände [A4]', () => {
       }
       return s;
     };
-    const alle = [netz.wiese, netz.strasse, netz.rampe];
+    const alle = [netz.wiese, netz.rasen, netz.platz, netz.strasse, netz.rampe];
     const kiste = new Box3();
     alle.forEach((g) => kiste.union(new Box3().setFromBufferAttribute(g.getAttribute('position') as never)));
     const m = kiste.getSize(new Vector3());

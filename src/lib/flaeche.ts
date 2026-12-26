@@ -30,7 +30,14 @@ export const schwerpunkt = ([a, b, c]: Dreieck): Punkt => [(a[0] + b[0] + c[0]) 
 /** Lage von p zur Geraden a-b, positiv links. */
 const seite = (a: Punkt, b: Punkt, p: Punkt) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
 
+/** Schneller Vorabtest: liegen die umschliessenden Rechtecke auseinander? */
+function getrennt([p, q, r]: Dreieck, a: Punkt, b: Punkt) {
+  return ([0, 1] as const).some((i) =>
+    Math.max(p[i], q[i], r[i]) < Math.min(a[i], b[i]) || Math.min(p[i], q[i], r[i]) > Math.max(a[i], b[i]));
+}
+
 function beruehrt(d: Dreieck, a: Punkt, b: Punkt) {
+  if (getrennt(d, a, b)) return false;
   if (enthaelt(d, a) || enthaelt(d, b)) return true;
   return kanten(d).some(([p, q]) => seite(a, b, p) * seite(a, b, q) < 0 && seite(p, q, a) * seite(p, q, b) < 0);
 }

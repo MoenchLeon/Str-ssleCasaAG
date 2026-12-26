@@ -1,6 +1,6 @@
 // Misst die gebaute Szene für die Abnahme. Liest bewusst weder geometry.json noch referenz.json,
 // sondern nur Weltkoordinaten der Dreiecke. Einzige Angabe von aussen ist die Nullhöhe der Szene.
-import { Box3, Mesh, Vector3, type Object3D } from 'three';
+import { Box3, InstancedMesh, Matrix4, Mesh, Vector3, type Object3D } from 'three';
 import { kleinstesRechteck, type Rechteck } from './rechteck';
 
 type Werte = Record<string, number | string>;
@@ -11,6 +11,31 @@ function teile(wurzel: Object3D, art: string): Object3D[] {
   wurzel.traverse((o) => { if (o.userData.teil === art) treffer.push(o); });
   return treffer;
 }
+
+/** Ein gezähltes Bauteil: Ecken und Kiste in Weltkoordinaten, Blickrichtung ist die eigene z-Achse. */
+export interface Exemplar { punkte: Vector3[]; kiste: Box3; blick: Vector3 }
+
+/** Einzelne Bauteile einer Art. Bei Instanzen zählt jede Instanz, die auch gezeichnet wird. */
+export function exemplare(wurzel: Object3D, art: string): Exemplar[] {
+  return teile(wurzel, art).flatMap((o) => {
+    if (!(o instanceof InstancedMesh)) {
+      const punkte = ecken([o]);
+      return [{ punkte, kiste: new Box3().setFromPoints(punkte), blick: new Vector3().setFromMatrixColumn(o.matrixWorld, 2).normalize() }];
+    }
+    return Array.from({ length: o.count }, (_, i) => {
+      const m = new Matrix4();
+      o.getMatrixAt(i, m);
+      m.premultiply(o.matrixWorld);
+      const { position } = o.geometry.attributes;
+      const punkte = Array.from({ length: position.count }, (__, k) => new Vector3().fromBufferAttribute(position, k).applyMatrix4(m));
+      return { punkte, kiste: new Box3().setFromPoints(punkte), blick: new Vector3().setFromMatrixColumn(m, 2).normalize() };
+    }).filter((e) => e.kiste.getSize(new Vector3()).length() > 0);
+  });
+}
+
+const SEITEN = ['nord', 'ost', 'sued', 'west'] as const;
+/** Himmelsrichtung, in die eine Öffnung zeigt. z zeigt nach Süden. */
+export const himmelsrichtung = ({ blick }: Exemplar) => SEITEN[Math.round(Math.atan2(blick.x, -blick.z) / (Math.PI / 2) + 4) % 4]!;
 
 /** Alle Ecken der Dreiecke in Weltkoordinaten. */
 function ecken(objekte: Object3D[]): Vector3[] {
@@ -55,7 +80,14 @@ function messeHaus(haus: Object3D, nullhoehe: number): { werte: Werte; umriss: R
   const seite = (o: Object3D) => (mitteVon(o).z < umriss.mitte[1] ? 'nord' : 'sued');
   const seiten = new Set(platten.map(seite));
   const ebenen = new Set(platten.map((p) => rund(new Box3().setFromObject(p, true).max.y)));
-  const lukarnen = teile(haus, 'lukarne').map(seite);
+  const lukarnen = exemplare(haus, 'lukarne').map(({ kiste }) => (kiste.getCenter(new Vector3()).z < umriss.mitte[1] ? 'nord' : 'sued'));
+  const wohnungen = new Set<string>();
+  haus.traverse((o) => { if (typeof o.userData.wohnung === 'string') wohnungen.add(o.userData.wohnung); });
+  const zaehlung: Werte = {};
+  for (const [art, name] of [['fenster', 'fenster'], ['balkontuer', 'balkontueren'], ['hauseingang', 'hauseingaenge'], ['dachfenster', 'dachfenster']] as const) {
+    const richtungen = exemplare(haus, art).map(himmelsrichtung);
+    for (const s of SEITEN) zaehlung[`fassade_${s}.${name}`] = richtungen.filter((r) => r === s).length;
+  }
   return {
     umriss,
     werte: {
@@ -67,6 +99,9 @@ function messeHaus(haus: Object3D, nullhoehe: number): { werte: Werte; umriss: R
       dach: dachneigung(dach),
       geschosshoehe: rund((Math.max(...ebenen) - boden) / ebenen.size),
       balkone: platten.length,
+      loggien: exemplare(haus, 'loggiatuer').length,
+      wohnungen: wohnungen.size,
+      ...zaehlung,
       balkonseite: seiten.size === 1 ? [...seiten][0]! : 'beide',
       'fassade_sued.lukarnen': lukarnen.filter((s) => s === 'sued').length,
       'fassade_nord.lukarnen': lukarnen.filter((s) => s === 'nord').length,
@@ -88,6 +123,11 @@ export function messe(szene: Object3D): Werte {
     const m = messeHaus(haus, nullhoehe);
     mitten.set(name, m.umriss.mitte);
     for (const [k, v] of Object.entries(m.werte)) werte[`${name}.${k}`] = v;
+  }
+  const pflanzen = teile(szene, 'baum').map((_, i, alle) => exemplare(alle[i]!, 'baum'));
+  if (pflanzen.length) {
+    const hoehen = pflanzen[0]!.map((_, i) => Math.max(...pflanzen.map((p) => p[i]!.kiste.max.y)) - Math.min(...pflanzen.map((p) => p[i]!.kiste.min.y)));
+    werte['baeume.maxhoehe'] = rund(Math.max(...hoehen));
   }
   const [sued, nord] = [mitten.get('sued'), mitten.get('nord')];
   if (sued && nord) {

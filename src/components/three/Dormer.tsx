@@ -1,14 +1,14 @@
-import { useMemo } from 'react';
-import { lukarnenkoerper } from '../../lib/gebaeude';
-import { Koerper } from './Koerper';
+import type { BufferGeometry, Matrix4 } from 'three';
+import Instanzen from './Instanzen';
 
-/** seite: 1 Eingangsseite, -1 Balkonseite. */
-export default function Dormer({ u, seite }: { u: number; seite: 1 | -1 }) {
-  const { kern, deckel } = useMemo(() => lukarnenkoerper(u, seite), [u, seite]);
+interface Props { form: { kern: BufferGeometry; deckel: BufferGeometry }; lagen: Matrix4[] }
+
+/** Alle Lukarnen eines Hauses. Glas und Rahmen kommen aus Openings.tsx. */
+export default function Dormer({ form, lagen }: Props) {
   return (
-    <group userData={{ teil: 'lukarne' }}>
-      <Koerper form={kern} token="modell-wand" />
-      <Koerper form={deckel} token="modell-dach" />
-    </group>
+    <>
+      <Instanzen lagen={lagen} form={form.kern} stoff="blech" teil="lukarne" wirftSchatten />
+      <Instanzen lagen={lagen} form={form.deckel} stoff="dach" teil="lukarnendach" wirftSchatten />
+    </>
   );
 }

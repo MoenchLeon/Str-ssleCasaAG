@@ -1,7 +1,7 @@
 // Startet die gebaute Seite, schreibt Messwerte nach abnahme/ergebnis/ist.json und vergleicht mit referenz.json.
 // Aufruf: npm run abnahme              alle Werte
 //         npm run abnahme -- sued,nord nur Schlüssel mit diesem Anfang
-// Gerüst: Gebäudewerte liefert ab Phase 3 window.__messen(), Webwerte kommen in Phase 4 und 7 dazu.
+// Gerüst: Gebäudewerte liefert ab Phase 3 window.__messen(), Dreiecke, Zeichenaufrufe und Texturen ab Phase 4 window.__aufwand(). Übrige Webwerte folgen in Phase 7.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { preview } from 'astro';
@@ -17,7 +17,9 @@ async function messeGebaeude(browser, basis) {
   const seite = await browser.newPage();
   await seite.goto(`${basis}/modell/`);
   await seite.waitForFunction(() => typeof window.__messen === 'function', null, { timeout: 15000 });
-  return seite.evaluate(() => window.__messen());
+  const { gebaeude, a } = await seite.evaluate(() => ({ gebaeude: window.__messen(), a: window.__aufwand() }));
+  console.log(`Aufwand: ${JSON.stringify(a)}`);
+  return { ...gebaeude, 'web.dreiecke': a.dreiecke, 'web.drawcalls': a.zeichenaufrufe, 'web.textur': a.textur };
 }
 
 if (!existsSync('dist/index.html')) {

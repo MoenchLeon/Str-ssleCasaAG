@@ -21,5 +21,5 @@ export default function Section({ schnitt }: { schnitt: NonNullable<Ansicht['sch
     }
     return ausDreiecken(streifen);
   }, [schnitt]);
-  return <Koerper form={form} token="modell-schnitt" teil="schnitt" beidseitig />;
+  return <Koerper form={form} token="modell-schnitt" teil="schnitt" beidseitig wirftSchatten={false} />;
 }
