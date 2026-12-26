@@ -7,13 +7,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:test": "astro build --mode test",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run && playwright test",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "pruefe:struktur": "node scripts/pruefe-struktur.mjs",
-    "abnahme": "astro build && node scripts/abnahme.mjs",
+    "abnahme": "npm run build:test && node scripts/abnahme.mjs",
     "offen": "node scripts/offen.mjs"
   },
   "dependencies": {

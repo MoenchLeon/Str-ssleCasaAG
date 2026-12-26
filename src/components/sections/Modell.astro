@@ -1,0 +1,23 @@
+---
+import ModelView from '../three/ModelView';
+import { plan } from '../../lib/geometrie';
+
+const { bestehend, hellgrau } = plan.umgebung.nachbarn.annahme_hoehe;
+---
+
+<section class="rahmen modell-seite" aria-labelledby="modell-titel">
+  <h1 id="modell-titel">Arbeitsmodell: Volumen</h1>
+  <p class="leise">
+    Graue Volumen nach Plan, ohne Fenster und Material. Höhen der Nachbarhäuser [OFFEN]: einheitlich {bestehend} Meter
+    angenommen, hellgraue Gebäude {hellgrau} Meter.
+  </p>
+  <ModelView client:only="react" />
+</section>
+
+<style is:global>
+  .modell-seite { padding-block: var(--abstand-4); }
+  .modell-leiste { display: flex; flex-wrap: wrap; gap: var(--abstand-2) var(--abstand-4); margin-block: var(--abstand-3); }
+  .modell-wahl { display: flex; flex-wrap: wrap; gap: var(--abstand-2); }
+  .modell-wahl [aria-pressed='true'] { background: var(--text); color: var(--papier); }
+  .modell-flaeche { width: 100%; height: 75vh; border: 1px solid var(--linie); }
+</style>

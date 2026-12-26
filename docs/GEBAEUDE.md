@@ -89,17 +89,25 @@ Diese Teile weichen von einer reinen 180-Grad-Drehung ab. `House.tsx` braucht da
 | W5 | Zimmer 1 im Dachgeschoss Süd Ost 20.26 m2, in den drei anderen 20.24 m2 | wie beschriftet |
 | W6 | Grünfläche S. 5: angegeben 505 m2, die einzelnen Flächen ergeben 528 m2 | nicht verwendet |
 | W7 | Der Schnitt auf S. 10 ist mit «Fassade Ost» angeschrieben | als Schnitt 1 gelesen |
+| W8 | Dachoberkante im Schnitt S. 10 und auf S. 9 liegt 13.34 m über EG, die beschriftete Firstkote 577.04 ergibt 13.24 m | Kote gilt, das Dach im Modell liegt 0.10 m tiefer als gezeichnet |
 
 W1 und W2 haben Folgen: In Phase 4 wird die Überlagerung mit S. 9 dort 20 cm Versatz zeigen, erlaubt sind 10 cm [A7].
+
+## Korrekturen aus Phase 3
+
+- Wegen W8 lagen alle an der Dachoberkante gemessenen Höhen 0.10 m zu tief (Fenster, Lukarnen, Loggien, Brüstungen, Vordach, PV). In den Messskripten berichtigt, zum Beispiel Fensterbrüstung 1.00 statt 0.90 m.
+- Als Westrand der Einfahrt war die Ostkante des gelb gezeichneten Gebäudes 42 erfasst. Jetzt gilt die Kante der Grünfläche auf S. 5.
+- Gelb auf S. 2 sind Gebäude 42 und ein Anbau bei Nr. 413. Ich lese sie als Abbruch, sie fehlen im Modell.
+- Parzelle 1186 auf S. 2 hat keinen Strassennamen, ist nach Form und Anschluss aber als Strasse gezeigt.
 
 ## Offene Fragen
 
 An den Architekten:
 1. [OFFEN] W1 und W2: Gilt bei Haus Nord der Grundriss oder die Fassade?
 2. [OFFEN] W3: Welche Terrainhöhe gilt an den Nordecken von Haus Nord?
-3. [OFFEN] Höhen und Dachformen der Nachbarhäuser fehlen im Plan. Gibt es Angaben, oder reichen einfache Körper mit geschätzter Höhe?
+3. [OFFEN] Höhen und Dachformen der Nachbarhäuser fehlen im Plan. Gibt es Angaben, oder reichen einfache Körper mit geschätzter Höhe? Im Modell zurzeit angenommen: 7 m, hellgraue 3 m.
 4. [OFFEN] Was bedeuten die 5 hellgrauen, gestrichelten Gebäude auf S. 2: geplant, abgebrochen oder unterirdisch?
-5. [OFFEN] Baumarten und Pflanzhöhen fehlen.
+5. [OFFEN] Baumarten und Pflanzhöhen fehlen. Sind die gelben Gebäude auf S. 2 (Nr. 42 und Anbau bei 413) Abbruch?
 
 An die Bauherrschaft:
 

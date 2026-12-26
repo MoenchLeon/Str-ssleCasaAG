@@ -1,6 +1,12 @@
 {
  "einheit": "Meter. Lage [Ost, Nord] ab Mitte Haus Süd, Höhen über Meer.",
  "nullhoehe": 563.8,
+ "standort": {
+  "breitengrad": 47.517,
+  "laengengrad": 9.133,
+  "zeitzone": "Europe/Zurich",
+  "notiz": "Ortsmitte Schönholzerswilen, nicht aus dem Plan. Genügt für den Sonnenstand"
+ },
  "haustyp": {
   "hinweis": "u = entlang der Längsachse, v = quer, beide ab Mitte des Rechtecks 27.20 x 12.80. +v zeigt zur Eingangsseite, -v zur Balkonseite. Bei Haus Süd ist +u Osten, bei Haus Nord Westen.",
   "laenge": {
@@ -126,6 +132,18 @@
     "seite": 10,
     "art": "gemessen"
    },
+   "dicke": {
+    "wert": 0.28,
+    "seite": 9,
+    "art": "gemessen",
+    "notiz": "senkrecht gemessen, sichtbare Stirn am Giebel"
+   },
+   "eindeckung_ueber_first": {
+    "wert": 0.1,
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "Dachoberkante so viel über der beschrifteten Firstkote gezeichnet. Das Modell folgt der Kote"
+   },
    "aussenwand_ab_first": {
     "wert": 5.5,
     "seite": 10,
@@ -154,13 +172,30 @@
     "art": "gemessen"
    },
    "z0_ueber_eg": {
-    "wert": 8.9,
+    "wert": 9.0,
     "seite": 10,
     "art": "gemessen"
    },
    "z1_ueber_eg": {
-    "wert": 10.77,
+    "wert": 10.87,
     "seite": 10,
+    "art": "gemessen"
+   },
+   "dachoberkante_ueber_eg": {
+    "wert": 11.09,
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "über der Vorderkante"
+   },
+   "dach_dicke": {
+    "wert": 0.13,
+    "seite": 9,
+    "art": "gemessen",
+    "notiz": "senkrecht gemessen"
+   },
+   "dachueberstand_vorne": {
+    "wert": 0.2,
+    "seite": 9,
     "art": "gemessen"
    },
    "dachueberstand_breite": {
@@ -176,7 +211,7 @@
      ],
      "breite": 1.3,
      "hoehe": 1.23,
-     "z0_ueber_eg": 9.3
+     "z0_ueber_eg": 9.4
     },
     "seite": 10,
     "art": "gemessen"
@@ -189,7 +224,7 @@
    },
    "seite": 7,
    "art": "beschriftet",
-   "notiz": "Typ MK08, Mitte 9.93 m über EG"
+   "notiz": "Typ MK08, Mitte 10.03 m über EG"
   },
   "pv_modul": {
    "wert": {
@@ -201,7 +236,7 @@
   },
   "fenster": {
    "bruestung": {
-    "wert": 0.9,
+    "wert": 1.0,
     "seite": 10,
     "art": "gemessen"
    },
@@ -316,10 +351,25 @@
    },
    "bruestung_z_ueber_geschoss": {
     "wert": [
-     -0.44,
-     0.88
+     -0.34,
+     0.98
     ],
     "seite": 10,
+    "art": "gemessen"
+   },
+   "bruestung_dicke": {
+    "wert": 0.1,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "platte_dicke": {
+    "wert": 0.35,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "nischendecke_ueber_eg": {
+    "wert": 7.8,
+    "seite": 9,
     "art": "gemessen"
    },
    "tuer": {
@@ -346,7 +396,14 @@
     "art": "gemessen"
    },
    "stuetze": {
-    "wert": "je eine nahe der Aussenecke",
+    "wert": {
+     "u": [
+      -13.5,
+      13.5
+     ],
+     "v": -5.5,
+     "breite": 0.2
+    },
     "seite": 6,
     "art": "gemessen"
    }
@@ -367,8 +424,8 @@
    },
    "z_ueber_eg": {
     "wert": [
-     9.14,
-     10.61
+     9.24,
+     10.71
     ],
     "seite": 9,
     "art": "gemessen"
@@ -452,7 +509,7 @@
      "wert": {
       "u0": -1.6,
       "u1": 1.5,
-      "unterkant_ueber_eg": 2.3,
+      "unterkant_ueber_eg": 2.4,
       "dicke": 0.2
      },
      "seite": 10,
@@ -510,22 +567,22 @@
       {
        "u": -10.73,
        "breite": 6.84,
-       "z0": 572.13,
-       "z1": 576.54,
+       "z0": 572.23,
+       "z1": 576.64,
        "module": 23
       },
       {
        "u": -0.03,
        "breite": 5.7,
-       "z0": 572.13,
-       "z1": 576.54,
+       "z0": 572.23,
+       "z1": 576.64,
        "module": 16
       },
       {
        "u": 10.74,
        "breite": 6.84,
-       "z0": 572.13,
-       "z1": 576.54,
+       "z0": 572.23,
+       "z1": 576.64,
        "module": 23
       }
      ],
@@ -588,7 +645,7 @@
      "wert": {
       "u0": -1.6,
       "u1": 1.5,
-      "unterkant_ueber_eg": 2.3,
+      "unterkant_ueber_eg": 2.4,
       "dicke": 0.2
      },
      "seite": 9,
@@ -647,22 +704,22 @@
       {
        "u": 11.62,
        "breite": 4.56,
-       "z0": 570.83,
-       "z1": 575.24,
+       "z0": 570.93,
+       "z1": 575.34,
        "module": 16
       },
       {
        "u": 0.07,
        "breite": 9.12,
-       "z0": 570.83,
-       "z1": 575.24,
+       "z0": 570.93,
+       "z1": 575.34,
        "module": 31
       },
       {
        "u": -11.73,
        "breite": 4.56,
-       "z0": 570.83,
-       "z1": 575.24,
+       "z0": 570.93,
+       "z1": 575.34,
        "module": 16
       }
      ],
@@ -820,6 +877,12 @@
    "seite": 10,
    "art": "beschriftet"
   },
+  "boeschung": {
+   "wert": 0.9,
+   "seite": 10,
+   "art": "gemessen",
+   "notiz": "Höhe pro Meter an den Abgrabungen der Sitzplätze"
+  },
   "parzellenecken_ut": {
    "wert": [
     562.4,
@@ -904,16 +967,109 @@
    "art": "beschriftet",
    "notiz": "von der Strasse nach unten, 3 / 9 / 14 Prozent"
   },
+  "laengsprofil": {
+   "wert": [
+    [
+     0,
+     564.55
+    ],
+    [
+     3.0,
+     564.44
+    ],
+    [
+     6.0,
+     564.17
+    ],
+    [
+     34.6,
+     559.85
+    ],
+    [
+     40.5,
+     559.65
+    ]
+   ],
+   "seite": 4,
+   "art": "gemessen",
+   "notiz": "[Meter ab Strasse, Höhe]. Höhen beschriftet, Strecken gemessen"
+  },
+  "bogen_beginn": {
+   "wert": 28.5,
+   "seite": 4,
+   "art": "gemessen",
+   "notiz": "Meter ab Strasse"
+  },
+  "bogen_mitte": {
+   "wert": [
+    14.88,
+    15.74
+   ],
+   "seite": 5,
+   "art": "gemessen"
+  },
   "kanten": {
    "wert": {
     "rand_west": [
      [
-      13.73,
-      -6.74
+      13.58,
+      -10.84
      ],
      [
-      18.24,
-      14.78
+      19.28,
+      16.1
+     ],
+     [
+      19.34,
+      16.42
+     ],
+     [
+      19.37,
+      16.76
+     ],
+     [
+      19.37,
+      17.09
+     ],
+     [
+      19.34,
+      17.43
+     ],
+     [
+      19.29,
+      17.75
+     ],
+     [
+      19.2,
+      18.08
+     ],
+     [
+      19.09,
+      18.39
+     ],
+     [
+      18.95,
+      18.7
+     ],
+     [
+      18.78,
+      18.99
+     ],
+     [
+      18.59,
+      19.26
+     ],
+     [
+      18.38,
+      19.52
+     ],
+     [
+      18.14,
+      19.75
+     ],
+     [
+      17.88,
+      19.97
      ]
     ],
     "rand_ost": [
@@ -954,6 +1110,11 @@
    "seite": 2,
    "art": "gemessen",
    "hoehen": "[OFFEN] im Plan nicht angegeben",
+   "annahme_hoehe": {
+    "bestehend": 7,
+    "hellgrau": 3,
+    "notiz": "[OFFEN] Annahme für einfache Körper, nicht aus dem Plan"
+   },
    "gebaeude": [
     {
      "nr": [
@@ -1828,9 +1989,25 @@
       [
        57.52,
        -21.25
+      ],
+      [
+       60.99,
+       -21.15
+      ],
+      [
+       64.33,
+       -19.5
+      ],
+      [
+       66.34,
+       -16.56
       ]
      ],
      "rand_sued": [
+      [
+       -61.46,
+       -5.72
+      ],
       [
        -53.65,
        -6.99
@@ -1862,6 +2039,14 @@
       [
        53.85,
        -27.12
+      ],
+      [
+       56.62,
+       -31.34
+      ],
+      [
+       56.94,
+       -36.25
       ]
      ]
     },
@@ -1882,6 +2067,14 @@
       [
        56.94,
        -36.25
+      ],
+      [
+       54.18,
+       -40.52
+      ],
+      [
+       51.12,
+       -43.22
       ]
      ],
      "rand_ost": [
@@ -1902,8 +2095,74 @@
        -36.33
       ],
       [
+       63.77,
+       -38.99
+      ],
+      [
        65.0,
        -41.37
+      ]
+     ]
+    },
+    "Parzelle 1186": {
+     "rand_nord": [
+      [
+       79.44,
+       -43.95
+      ],
+      [
+       77.59,
+       -43.98
+      ],
+      [
+       65.0,
+       -41.37
+      ],
+      [
+       51.12,
+       -43.22
+      ],
+      [
+       43.02,
+       -48.14
+      ],
+      [
+       37.83,
+       -54.91
+      ],
+      [
+       35.48,
+       -63.25
+      ],
+      [
+       34.28,
+       -65.67
+      ]
+     ],
+     "rand_sued": [
+      [
+       79.44,
+       -51.45
+      ],
+      [
+       76.83,
+       -51.29
+      ],
+      [
+       62.16,
+       -50.41
+      ],
+      [
+       54.88,
+       -52.84
+      ],
+      [
+       51.71,
+       -58.0
+      ],
+      [
+       49.0,
+       -65.67
       ]
      ]
     }

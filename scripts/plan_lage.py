@@ -37,10 +37,13 @@ def nachbarn(doc):
 
 # Grenzlinien der Strassenparzellen auf Seite 2, abgelesen aus den 0.99 pt starken Linien.
 STRASSEN = {
-    "Feldstrasse": {"rand_nord": [(4.25, 88.8), (9.33, 89.6), (46.44, 95.61), (77.98, 100.72), (81.1, 101.27), (93.88, 103.51), (96.82, 104.08), (108.79, 106.41), (123.23, 109.23)],
-                    "rand_sued": [(12.06, 94.97), (31.66, 98.19), (56.47, 102.26), (77.13, 105.66), (81.42, 106.42), (92.88, 108.43), (112.74, 112.24), (119.56, 115.1)]},
-    "Lindenstrasse": {"rand_west": [(145.15, 73.36), (138.04, 90.27), (132.05, 104.54), (122.65, 124.23)],
-                      "rand_ost": [(145.15, 88.39), (137.31, 107.01), (133.64, 114.74), (129.56, 124.31), (130.71, 129.35)]},
+    "Feldstrasse": {"rand_nord": [(4.25, 88.8), (9.33, 89.6), (46.44, 95.61), (77.98, 100.72), (81.1, 101.27), (93.88, 103.51), (96.82, 104.08), (108.79, 106.41), (123.23, 109.23), (126.7, 109.13), (130.04, 107.48), (132.05, 104.54)],
+                    "rand_sued": [(4.25, 93.7), (12.06, 94.97), (31.66, 98.19), (56.47, 102.26), (77.13, 105.66), (81.42, 106.42), (92.88, 108.43), (112.74, 112.24), (119.56, 115.1), (122.33, 119.32), (122.65, 124.23)]},
+    "Lindenstrasse": {"rand_west": [(145.15, 73.36), (138.04, 90.27), (132.05, 104.54), (122.65, 124.23), (119.89, 128.5), (116.83, 131.2)],
+                      "rand_ost": [(145.15, 88.39), (137.31, 107.01), (133.64, 114.74), (129.56, 124.31), (129.48, 126.97), (130.71, 129.35)]},
+    # Ohne Namen im Plan, nach Form und Anschluss als Strasse gelesen.
+    "Parzelle 1186": {"rand_nord": [(145.15, 131.93), (143.3, 131.96), (130.71, 129.35), (116.83, 131.2), (108.73, 136.12), (103.54, 142.89), (101.19, 151.23), (99.99, 153.65)],
+                      "rand_sued": [(145.15, 139.43), (142.54, 139.27), (127.87, 138.39), (120.59, 140.82), (117.42, 145.98), (114.71, 153.65)]},
 }
 
 def strassen(doc):
@@ -71,10 +74,23 @@ def gruen(doc):
     baeume = sorted(({"ort": o, "krone": d} for d, o in pflanzen if d > 1.2), key=lambda b: -b["krone"])
     return {"baeume": baeume, "straeucher": [{"ort": o, "krone": d} for d, o in pflanzen if d <= 1.2], "gruenflaechen": flaechen}
 
+def rand_west(doc):
+    f = next(f for f in gruen(doc)["gruenflaechen"] if [19.28, 16.1] in f)
+    i, j = f.index([17.88, 19.97]), f.index([19.28, 16.1])
+    return [[13.58, -10.84]] + f[i:j + 1][::-1]
+
+def bogen_mitte(doc):
+    """Mitte der Wendung aus den Bögen mit Radius 4.25 und 9.00 auf Seite 4. Blattversatz zu Seite 5 über die Parzellenecke."""
+    k = PT * 100; boegen = [g["rect"] for g in doc[3].get_drawings() if any(i[0] == "c" for i in g["items"])]
+    m = {(round((r.x0 + r.x1) / 2 * k, 2), round(r.y1 * k, 2)) for r in boegen if abs(r.width * k - 8.5) < .02}
+    if len(m) != 1: raise SystemExit(f"Innenbogen nicht eindeutig: {m}")
+    x, y = m.pop(); return welt_s5((x + 5.98 - .92, y + 45.55 - 45.87))
+
 def rampe(doc):
-    """Kanten der Einfahrt an der Ostgrenze, Stützmauern und Höhen (Seiten 4 und 5)."""
+    """Offener Teil der Einfahrt bis zum Tor unter Haus Nord, dazu die Stützmauer (Seite 5).
+    rand_west ist die Kante der Grünfläche samt Innenbogen, das letzte Stück liegt am Tor."""
     lin = lambda *p: [welt_s5(q) for q in p]
-    return {"rand_west": lin((38.41, 39.42), (39.44, 17.45)), "rand_ost": lin((43.45, 43.26), (44.94, 16.01)),
+    return {"rand_west": rand_west(doc), "rand_ost": lin((43.45, 43.26), (44.94, 16.01)),
             "stuetzmauer": lin((38.94, 8.21), (42.68, 9.24), (45.7, 13.38), (45.7, 19.99))}
 
 def hoehenlinien(doc):

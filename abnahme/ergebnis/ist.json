@@ -1,1 +1,26 @@
-{}
+{
+ "sued.laenge": 27.2,
+ "sued.tiefe": 12.8,
+ "sued.drehung": 9.16,
+ "sued.eg": 563.8,
+ "sued.first": 577.04,
+ "sued.dach": 39,
+ "sued.geschosshoehe": 2.75,
+ "sued.balkone": 4,
+ "sued.balkonseite": "sued",
+ "sued.fassade_sued.lukarnen": 2,
+ "sued.fassade_nord.lukarnen": 2,
+ "nord.laenge": 27.2,
+ "nord.tiefe": 12.8,
+ "nord.drehung": 18.38,
+ "nord.eg": 562.5,
+ "nord.first": 575.74,
+ "nord.dach": 39,
+ "nord.geschosshoehe": 2.75,
+ "nord.balkone": 4,
+ "nord.balkonseite": "nord",
+ "nord.fassade_sued.lukarnen": 2,
+ "nord.fassade_nord.lukarnen": 2,
+ "nord.ost": 3.42,
+ "nord.nord": 19.87
+}
