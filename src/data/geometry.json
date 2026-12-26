@@ -1,0 +1,3831 @@
+{
+ "einheit": "Meter. Lage [Ost, Nord] ab Mitte Haus Süd, Höhen über Meer.",
+ "nullhoehe": 563.8,
+ "haustyp": {
+  "hinweis": "u = entlang der Längsachse, v = quer, beide ab Mitte des Rechtecks 27.20 x 12.80. +v zeigt zur Eingangsseite, -v zur Balkonseite. Bei Haus Süd ist +u Osten, bei Haus Nord Westen.",
+  "laenge": {
+   "wert": 27.2,
+   "seite": 6,
+   "art": "beschriftet"
+  },
+  "tiefe": {
+   "wert": 12.8,
+   "seite": 2,
+   "art": "beschriftet"
+  },
+  "grundriss": {
+   "hauptkoerper": {
+    "wert": {
+     "u": [
+      -13.6,
+      13.6
+     ],
+     "v": [
+      -3.6,
+      5.4
+     ]
+    },
+    "seite": 6,
+    "art": "gemessen",
+    "notiz": "Tiefe 9.00 beschriftet Seite 5"
+   },
+   "balkonseite_mitte": {
+    "wert": {
+     "u": [
+      -9.3,
+      9.3
+     ],
+     "v": [
+      -5.6,
+      -3.6
+     ]
+    },
+    "seite": 6,
+    "art": "beschriftet",
+    "notiz": "zwischen den Balkonnischen, 2.00 tief"
+   },
+   "vorsprung_balkonseite": {
+    "wert": {
+     "u": [
+      -3.13,
+      3.13
+     ],
+     "v": [
+      -6.4,
+      -5.6
+     ]
+    },
+    "seite": 6,
+    "art": "beschriftet",
+    "notiz": "6.26 breit, 0.80 tief"
+   },
+   "vorsprung_eingangsseite": {
+    "wert": {
+     "u": [
+      -4.58,
+      4.32
+     ],
+     "v": [
+      5.4,
+      6.4
+     ]
+    },
+    "seite": 6,
+    "art": "beschriftet",
+    "notiz": "9.02 + 8.90 + 9.28, 1.00 tief"
+   }
+  },
+  "geschosse": {
+   "hoehe": {
+    "wert": 2.75,
+    "seite": 10,
+    "art": "beschriftet"
+   },
+   "dachgeschoss": {
+    "wert": 2.6,
+    "seite": 10,
+    "art": "beschriftet"
+   },
+   "estrich": {
+    "wert": 1.91,
+    "seite": 10,
+    "art": "beschriftet"
+   }
+  },
+  "dach": {
+   "neigung": {
+    "wert": 39,
+    "seite": 10,
+    "art": "beschriftet"
+   },
+   "first_ueber_eg": {
+    "wert": 13.24,
+    "seite": 10,
+    "art": "beschriftet",
+    "notiz": "Traufkote 572.55 + 4.49 - 563.80"
+   },
+   "firstlinie_v": {
+    "wert": -0.1,
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "Mitte der 11.00 m tiefen Aussenwände"
+   },
+   "laenge": {
+    "wert": 28.8,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "tiefe": {
+    "wert": 13.6,
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "2 x (1.80 + 0.67 + 1.23 + 3.10)"
+   },
+   "hoehe": {
+    "wert": 5.51,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "aussenwand_ab_first": {
+    "wert": 5.5,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "kniestock": {
+    "wert": 0.62,
+    "seite": 10,
+    "art": "beschriftet"
+   }
+  },
+  "lukarne": {
+   "breite": {
+    "wert": 3.7,
+    "seite": 7,
+    "art": "beschriftet"
+   },
+   "dachneigung": {
+    "wert": 18,
+    "seite": 10,
+    "art": "beschriftet"
+   },
+   "vorderkante_ab_first": {
+    "wert": 5.5,
+    "seite": 9,
+    "art": "gemessen"
+   },
+   "z0_ueber_eg": {
+    "wert": 8.9,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "z1_ueber_eg": {
+    "wert": 10.77,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "dachueberstand_breite": {
+    "wert": 3.88,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "fenster": {
+    "wert": {
+     "u": [
+      -0.8,
+      0.8
+     ],
+     "breite": 1.3,
+     "hoehe": 1.23,
+     "z0_ueber_eg": 9.3
+    },
+    "seite": 10,
+    "art": "gemessen"
+   }
+  },
+  "dachfenster": {
+   "wert": {
+    "breite": 0.78,
+    "laenge": 1.4
+   },
+   "seite": 7,
+   "art": "beschriftet",
+   "notiz": "Typ MK08, Mitte 9.93 m über EG"
+  },
+  "pv_modul": {
+   "wert": {
+    "breite": 1.14,
+    "laenge": 1.75
+   },
+   "seite": 10,
+   "art": "beschriftet"
+  },
+  "fenster": {
+   "bruestung": {
+    "wert": 0.9,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "hoehe": {
+    "wert": 1.3,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "balkonseite": {
+    "wert": [
+     {
+      "u": -6.65,
+      "breite": 1.0
+     },
+     {
+      "u": -1.35,
+      "breite": 1.0
+     },
+     {
+      "u": 1.34,
+      "breite": 1.0
+     },
+     {
+      "u": 6.65,
+      "breite": 1.0
+     }
+    ],
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "je Geschoss EG bis 2. OG"
+   },
+   "eingangsseite": {
+    "wert": [
+     {
+      "u": -10.44,
+      "breite": 1.4
+     },
+     {
+      "u": -6.37,
+      "breite": 1.4
+     },
+     {
+      "u": -3.2,
+      "breite": 1.4
+     },
+     {
+      "u": 2.95,
+      "breite": 1.4
+     },
+     {
+      "u": 6.36,
+      "breite": 1.4
+     },
+     {
+      "u": 10.45,
+      "breite": 1.4
+     }
+    ],
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "je Geschoss EG bis 2. OG, dazu Treppenfenster"
+   },
+   "giebelseiten": {
+    "wert": [
+     {
+      "v": -0.02,
+      "breite": 1.0
+     },
+     {
+      "v": 1.73,
+      "breite": 1.0
+     }
+    ],
+    "seite": 9,
+    "art": "gemessen",
+    "notiz": "je Geschoss EG bis 2. OG"
+   }
+  },
+  "balkon": {
+   "breite": {
+    "wert": 4.3,
+    "seite": 6,
+    "art": "beschriftet"
+   },
+   "u_mitte": {
+    "wert": [
+     -11.45,
+     11.45
+    ],
+    "seite": 6,
+    "art": "gemessen"
+   },
+   "bruestung_breite": {
+    "wert": 4.4,
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "bruestung_u": {
+    "wert": [
+     -13.7,
+     -9.3
+    ],
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "gespiegelt für die andere Seite"
+   },
+   "tiefe": {
+    "wert": 2.8,
+    "seite": 5,
+    "art": "beschriftet",
+    "notiz": "2.00 + 0.80"
+   },
+   "bruestung_z_ueber_geschoss": {
+    "wert": [
+     -0.44,
+     0.88
+    ],
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "tuer": {
+    "wert": {
+     "u": [
+      -11.22,
+      11.22
+     ],
+     "breite": 2.0,
+     "hoehe": 2.1
+    },
+    "seite": 10,
+    "art": "gemessen"
+   },
+   "tuer_seitenwand": {
+    "wert": {
+     "breite": 0.8,
+     "wand_u": [
+      -9.3,
+      9.3
+     ]
+    },
+    "seite": 9,
+    "art": "gemessen"
+   },
+   "stuetze": {
+    "wert": "je eine nahe der Aussenecke",
+    "seite": 6,
+    "art": "gemessen"
+   }
+  },
+  "loggia": {
+   "flaeche": {
+    "wert": 11.52,
+    "seite": 7,
+    "art": "beschriftet"
+   },
+   "oeffnung_v": {
+    "wert": [
+     -2.55,
+     0.65
+    ],
+    "seite": 9,
+    "art": "gemessen"
+   },
+   "z_ueber_eg": {
+    "wert": [
+     9.14,
+     10.61
+    ],
+    "seite": 9,
+    "art": "gemessen"
+   },
+   "lattenfeld_v": {
+    "wert": [
+     -4.4,
+     0.65
+    ],
+    "seite": 9,
+    "art": "gemessen",
+    "notiz": "Dreieck über und neben der Öffnung"
+   }
+  },
+  "fallrohre_u": {
+   "wert": {
+    "balkonseite": [
+     -8.95,
+     8.95
+    ],
+    "eingangsseite": [
+     -4.91,
+     4.65
+    ]
+   },
+   "seite": 10,
+   "art": "gemessen"
+  }
+ },
+ "haeuser": {
+  "sued": {
+   "mitte": {
+    "wert": [
+     0,
+     0
+    ],
+    "seite": 2,
+    "art": "beschriftet"
+   },
+   "drehung": {
+    "wert": 9.16,
+    "seite": 2,
+    "art": "gemessen"
+   },
+   "rotation_y": -9.16,
+   "eg": {
+    "wert": 563.8,
+    "seite": 5,
+    "art": "beschriftet"
+   },
+   "first": {
+    "wert": 577.04,
+    "seite": 10,
+    "art": "beschriftet",
+    "notiz": "572.55 + 4.49"
+   },
+   "balkonseite": "sued",
+   "treppenfenster_u": {
+    "wert": -0.22,
+    "seite": 10,
+    "art": "gemessen",
+    "notiz": "nur 1. und 2. OG"
+   },
+   "eingang": {
+    "u": {
+     "wert": 0.64,
+     "seite": 10,
+     "art": "gemessen"
+    },
+    "breite": {
+     "wert": 1.0,
+     "seite": 10,
+     "art": "gemessen"
+    },
+    "hoehe": {
+     "wert": 2.1,
+     "seite": 10,
+     "art": "gemessen"
+    },
+    "vordach": {
+     "wert": {
+      "u0": -1.6,
+      "u1": 1.5,
+      "unterkant_ueber_eg": 2.3,
+      "dicke": 0.2
+     },
+     "seite": 10,
+     "art": "gemessen"
+    },
+    "seitenwand_u": {
+     "wert": 1.45,
+     "seite": 10,
+     "art": "gemessen"
+    }
+   },
+   "lukarnen": {
+    "balkonseite_u": {
+     "wert": [
+      -5.22,
+      5.22
+     ],
+     "seite": 7,
+     "art": "beschriftet",
+     "notiz": "aus 6.53 + 3.70 + 6.74 + 3.70 + 6.53"
+    },
+    "eingangsseite_u": {
+     "wert": [
+      -6.83,
+      6.83
+     ],
+     "seite": 7,
+     "art": "beschriftet",
+     "notiz": "aus 4.92 + 3.70 + 9.96 + 3.70 + 4.92"
+    }
+   },
+   "dachfenster": {
+    "balkonseite_u": {
+     "wert": [
+      -9.04,
+      -1.81,
+      1.81,
+      9.04
+     ],
+     "seite": 10,
+     "art": "gemessen"
+    },
+    "eingangsseite_u": {
+     "wert": [
+      0.54
+     ],
+     "seite": 10,
+     "art": "gemessen"
+    }
+   },
+   "pv": {
+    "seite": "sued",
+    "felder": {
+     "wert": [
+      {
+       "u": -10.73,
+       "breite": 6.84,
+       "z0": 572.13,
+       "z1": 576.54,
+       "module": 23
+      },
+      {
+       "u": -0.03,
+       "breite": 5.7,
+       "z0": 572.13,
+       "z1": 576.54,
+       "module": 16
+      },
+      {
+       "u": 10.74,
+       "breite": 6.84,
+       "z0": 572.13,
+       "z1": 576.54,
+       "module": 23
+      }
+     ],
+     "seite": 10,
+     "art": "gemessen",
+     "notiz": "u und z des ganzen Felds, Lücken bei den Dachfenstern"
+    }
+   }
+  },
+  "nord": {
+   "mitte": {
+    "wert": [
+     3.42,
+     19.87
+    ],
+    "seite": 2,
+    "art": "gemessen"
+   },
+   "drehung": {
+    "wert": 18.38,
+    "seite": 2,
+    "art": "gemessen"
+   },
+   "rotation_y": -198.38,
+   "eg": {
+    "wert": 562.5,
+    "seite": 5,
+    "art": "beschriftet"
+   },
+   "first": {
+    "wert": 575.74,
+    "seite": 10,
+    "art": "beschriftet",
+    "notiz": "571.25 + 4.49"
+   },
+   "balkonseite": "nord",
+   "treppenfenster_u": {
+    "wert": -0.04,
+    "seite": 9,
+    "art": "gemessen",
+    "notiz": "nur 1. und 2. OG"
+   },
+   "eingang": {
+    "u": {
+     "wert": -0.69,
+     "seite": 9,
+     "art": "gemessen"
+    },
+    "breite": {
+     "wert": 1.0,
+     "seite": 9,
+     "art": "gemessen"
+    },
+    "hoehe": {
+     "wert": 2.1,
+     "seite": 9,
+     "art": "gemessen"
+    },
+    "vordach": {
+     "wert": {
+      "u0": -1.6,
+      "u1": 1.5,
+      "unterkant_ueber_eg": 2.3,
+      "dicke": 0.2
+     },
+     "seite": 9,
+     "art": "gemessen"
+    },
+    "seitenwand_u": {
+     "wert": -1.45,
+     "seite": 9,
+     "art": "gemessen"
+    }
+   },
+   "lukarnen": {
+    "balkonseite_u": {
+     "wert": [
+      -5.22,
+      5.22
+     ],
+     "seite": 7,
+     "art": "beschriftet",
+     "notiz": "Grundriss Seite 7 und 8. Fassade Seite 9 zeigt 5.02, siehe docs/GEBAEUDE.md"
+    },
+    "eingangsseite_u": {
+     "wert": [
+      -6.83,
+      6.83
+     ],
+     "seite": 7,
+     "art": "beschriftet",
+     "notiz": "aus 4.92 + 3.70 + 9.96 + 3.70 + 4.92"
+    }
+   },
+   "dachfenster": {
+    "balkonseite_u": {
+     "wert": [
+      -8.39,
+      -1.81,
+      1.81,
+      8.39
+     ],
+     "seite": 8,
+     "art": "gemessen",
+     "notiz": "Fassade Seite 9 zeigt 8.59"
+    },
+    "eingangsseite_u": {
+     "wert": [
+      -0.5
+     ],
+     "seite": 9,
+     "art": "gemessen"
+    }
+   },
+   "pv": {
+    "seite": "sued",
+    "felder": {
+     "wert": [
+      {
+       "u": 11.62,
+       "breite": 4.56,
+       "z0": 570.83,
+       "z1": 575.24,
+       "module": 16
+      },
+      {
+       "u": 0.07,
+       "breite": 9.12,
+       "z0": 570.83,
+       "z1": 575.24,
+       "module": 31
+      },
+      {
+       "u": -11.73,
+       "breite": 4.56,
+       "z0": 570.83,
+       "z1": 575.24,
+       "module": 16
+      }
+     ],
+     "seite": 9,
+     "art": "gemessen",
+     "notiz": "u und z des ganzen Felds, Lücken bei den Dachfenstern"
+    }
+   },
+   "balkon_nordost": {
+    "wert": {
+     "flaeche": 11.52,
+     "breite": 3.3,
+     "ausschnitt": 1.0,
+     "ausschnitt_tiefe": 0.8,
+     "geschosse": [
+      "1OG",
+      "2OG"
+     ]
+    },
+    "seite": 6,
+    "art": "beschriftet",
+    "notiz": "vordere Ecke gegen die Hausmitte ausgespart, 12.32 - 1.00 x 0.80. Tiefe gerechnet"
+   }
+  }
+ },
+ "terrain": {
+  "gefaelle_prozent": {
+   "wert": 6,
+   "seite": 5,
+   "art": "beschriftet"
+  },
+  "hoehenlinien_ursprung": {
+   "seite": 5,
+   "art": "gemessen",
+   "linien": [
+    {
+     "hoehe": 563.0,
+     "linie": [
+      [
+       -19.36,
+       26.38
+      ],
+      [
+       30.35,
+       18.36
+      ]
+     ]
+    },
+    {
+     "hoehe": 564.0,
+     "linie": [
+      [
+       -21.98,
+       10.12
+      ],
+      [
+       27.73,
+       2.1
+      ]
+     ]
+    },
+    {
+     "hoehe": 565.0,
+     "linie": [
+      [
+       -24.64,
+       -6.34
+      ],
+      [
+       25.06,
+       -14.46
+      ]
+     ]
+    }
+   ]
+  },
+  "hausecken": {
+   "sued.nw": {
+    "ut": 564.05,
+    "nt": 564.1,
+    "seiten": [
+     5,
+     10
+    ],
+    "art": "beschriftet"
+   },
+   "sued.no": {
+    "ut": 564.05,
+    "nt": 564.1,
+    "seiten": [
+     5,
+     10
+    ],
+    "art": "beschriftet"
+   },
+   "sued.sw": {
+    "ut": 564.7,
+    "nt": 563.8,
+    "seiten": [
+     5,
+     10
+    ],
+    "art": "beschriftet"
+   },
+   "sued.so": {
+    "ut": 564.7,
+    "nt": 563.8,
+    "seiten": [
+     5,
+     10
+    ],
+    "art": "beschriftet"
+   },
+   "nord.nw": {
+    "ut": 562.7,
+    "nt": 562.65,
+    "seiten": [
+     5,
+     9
+    ],
+    "art": "beschriftet",
+    "notiz": "[OFFEN] Seite 9 nennt 562.65 und 563.50, Seite 10 562.50"
+   },
+   "nord.no": {
+    "ut": 562.95,
+    "nt": 562.5,
+    "seiten": [
+     5,
+     9
+    ],
+    "art": "beschriftet",
+    "notiz": "[OFFEN] Seite 9 nennt 562.50 und 563.50"
+   },
+   "nord.sw": {
+    "ut": 563.35,
+    "nt": 563.25,
+    "seiten": [
+     5,
+     9
+    ],
+    "art": "beschriftet"
+   },
+   "nord.so": {
+    "ut": 563.6,
+    "nt": 563.6,
+    "seiten": [
+     5,
+     9
+    ],
+    "art": "beschriftet"
+   }
+  },
+  "vor_haus_sued_mitte": {
+   "wert": 564.5,
+   "seite": 10,
+   "art": "beschriftet"
+  },
+  "parzellenecken_ut": {
+   "wert": [
+    562.4,
+    562.55,
+    562.8
+   ],
+   "seite": 5,
+   "art": "beschriftet",
+   "notiz": "NW, Knick Nord, NO"
+  },
+  "strasse": {
+   "wert": {
+    "sued_west": 565.05,
+    "sued_ost": 564.55
+   },
+   "seite": 5,
+   "art": "beschriftet"
+  }
+ },
+ "parzelle": {
+  "flaeche": {
+   "wert": 1482,
+   "seite": 5,
+   "art": "beschriftet"
+  },
+  "ecken": {
+   "wert": [
+    [
+     -12.2,
+     35.89
+    ],
+    [
+     6.18,
+     30.34
+    ],
+    [
+     23.02,
+     22.85
+    ],
+    [
+     15.39,
+     -13.29
+    ],
+    [
+     12.27,
+     -12.74
+    ],
+    [
+     -19.26,
+     -7.63
+    ]
+   ],
+   "seite": 5,
+   "art": "gemessen"
+  }
+ },
+ "einfahrt": {
+  "breite": {
+   "wert": 4.6,
+   "seite": 4,
+   "art": "beschriftet"
+  },
+  "aussenradius": {
+   "wert": 9.0,
+   "seite": 4,
+   "art": "beschriftet"
+  },
+  "innenradius": {
+   "wert": 4.25,
+   "seite": 4,
+   "art": "beschriftet"
+  },
+  "hoehen": {
+   "wert": [
+    564.55,
+    564.44,
+    564.17,
+    559.85,
+    559.65
+   ],
+   "seite": 4,
+   "art": "beschriftet",
+   "notiz": "von der Strasse nach unten, 3 / 9 / 14 Prozent"
+  },
+  "kanten": {
+   "wert": {
+    "rand_west": [
+     [
+      13.73,
+      -6.74
+     ],
+     [
+      18.24,
+      14.78
+     ]
+    ],
+    "rand_ost": [
+     [
+      18.09,
+      -11.34
+     ],
+     [
+      23.9,
+      15.33
+     ]
+    ],
+    "stuetzmauer": [
+     [
+      19.22,
+      23.99
+     ],
+     [
+      22.75,
+      22.37
+     ],
+     [
+      25.07,
+      17.81
+     ],
+     [
+      24.02,
+      11.28
+     ]
+    ]
+   },
+   "seite": 5,
+   "art": "gemessen"
+  }
+ },
+ "umgebung": {
+  "nachbarn": {
+   "seite": 2,
+   "art": "gemessen",
+   "hoehen": "[OFFEN] im Plan nicht angegeben",
+   "gebaeude": [
+    {
+     "nr": [
+      "413"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       22.34,
+       -9.59
+      ],
+      [
+       23.19,
+       -4.71
+      ],
+      [
+       23.81,
+       -0.15
+      ],
+      [
+       24.08,
+       1.85
+      ],
+      [
+       24.34,
+       1.82
+      ],
+      [
+       34.38,
+       0.47
+      ],
+      [
+       33.9,
+       -2.07
+      ],
+      [
+       33.48,
+       -2.0
+      ],
+      [
+       31.94,
+       -11.2
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "530"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -0.68,
+       -30.85
+      ],
+      [
+       0.96,
+       -21.56
+      ],
+      [
+       10.82,
+       -23.29
+      ],
+      [
+       9.19,
+       -32.59
+      ],
+      [
+       6.24,
+       -32.07
+      ],
+      [
+       5.98,
+       -33.54
+      ],
+      [
+       2.01,
+       -32.84
+      ],
+      [
+       2.27,
+       -31.37
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "455"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -38.87,
+       2.36
+      ],
+      [
+       -35.97,
+       20.08
+      ],
+      [
+       -28.65,
+       18.88
+      ],
+      [
+       -28.22,
+       21.53
+      ],
+      [
+       -23.14,
+       20.7
+      ],
+      [
+       -23.57,
+       18.05
+      ],
+      [
+       -16.23,
+       16.85
+      ],
+      [
+       -19.14,
+       -0.92
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "35"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       24.73,
+       7.2
+      ],
+      [
+       25.81,
+       12.16
+      ],
+      [
+       45.73,
+       7.74
+      ],
+      [
+       44.33,
+       2.38
+      ],
+      [
+       40.19,
+       3.38
+      ],
+      [
+       40.29,
+       3.79
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "551"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -28.73,
+       -36.61
+      ],
+      [
+       -25.74,
+       -19.79
+      ],
+      [
+       -14.64,
+       -21.74
+      ],
+      [
+       -17.63,
+       -38.58
+      ],
+      [
+       -28.47,
+       -36.66
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "34",
+      "414"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       31.94,
+       -11.2
+      ],
+      [
+       33.48,
+       -2.0
+      ],
+      [
+       33.9,
+       -2.07
+      ],
+      [
+       37.99,
+       -2.76
+      ],
+      [
+       37.88,
+       -3.37
+      ],
+      [
+       45.44,
+       -4.68
+      ],
+      [
+       45.52,
+       -4.7
+      ],
+      [
+       45.85,
+       -2.85
+      ],
+      [
+       49.97,
+       -3.57
+      ],
+      [
+       49.65,
+       -5.35
+      ],
+      [
+       55.2,
+       -6.23
+      ],
+      [
+       53.72,
+       -14.85
+      ],
+      [
+       43.98,
+       -13.22
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "425"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -42.17,
+       -24.93
+      ],
+      [
+       -41.11,
+       -18.93
+      ],
+      [
+       -35.76,
+       -19.88
+      ],
+      [
+       -36.79,
+       -25.89
+      ],
+      [
+       -36.82,
+       -25.89
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "514"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -42.77,
+       28.86
+      ],
+      [
+       -41.83,
+       33.64
+      ],
+      [
+       -33.83,
+       32.08
+      ],
+      [
+       -34.76,
+       27.31
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "277"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       29.58,
+       -39.19
+      ],
+      [
+       31.17,
+       -29.59
+      ],
+      [
+       31.22,
+       -29.31
+      ],
+      [
+       47.62,
+       -32.08
+      ],
+      [
+       45.95,
+       -41.95
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -55.09,
+       1.29
+      ],
+      [
+       -52.16,
+       14.2
+      ],
+      [
+       -45.44,
+       12.65
+      ],
+      [
+       -48.37,
+       -0.2
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "hellgrau",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -37.38,
+       -31.93
+      ],
+      [
+       -33.44,
+       -32.63
+      ],
+      [
+       -34.78,
+       -40.19
+      ],
+      [
+       -38.72,
+       -39.5
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "285"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       45.28,
+       16.6
+      ],
+      [
+       48.43,
+       25.14
+      ],
+      [
+       55.1,
+       22.81
+      ],
+      [
+       52.01,
+       14.23
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "424"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       -57.57,
+       -24.62
+      ],
+      [
+       -55.29,
+       -12.8
+      ],
+      [
+       -43.44,
+       -14.9
+      ],
+      [
+       -45.51,
+       -26.73
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "36"
+     ],
+     "art": "bestehend",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       -7.42,
+       -58.76
+      ],
+      [
+       -2.38,
+       -57.89
+      ],
+      [
+       -2.49,
+       -57.23
+      ],
+      [
+       -2.0,
+       -57.15
+      ],
+      [
+       -1.95,
+       -57.46
+      ],
+      [
+       1.75,
+       -56.83
+      ],
+      [
+       1.92,
+       -57.83
+      ],
+      [
+       5.9,
+       -57.15
+      ],
+      [
+       6.26,
+       -59.29
+      ],
+      [
+       10.16,
+       -58.63
+      ],
+      [
+       9.95,
+       -57.33
+      ],
+      [
+       14.45,
+       -56.39
+      ],
+      [
+       14.51,
+       -56.38
+      ],
+      [
+       14.32,
+       -55.5
+      ],
+      [
+       18.76,
+       -54.51
+      ],
+      [
+       18.95,
+       -55.45
+      ],
+      [
+       21.89,
+       -54.83
+      ],
+      [
+       23.12,
+       -60.44
+      ],
+      [
+       18.16,
+       -61.51
+      ],
+      [
+       18.97,
+       -65.06
+      ],
+      [
+       17.87,
+       -65.31
+      ],
+      [
+       17.95,
+       -65.67
+      ],
+      [
+       -6.23,
+       -65.67
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "hellgrau",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       46.03,
+       -44.45
+      ],
+      [
+       44.4,
+       -45.53
+      ],
+      [
+       43.32,
+       -43.9
+      ],
+      [
+       44.95,
+       -42.84
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "hellgrau",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       -46.27,
+       -57.1
+      ],
+      [
+       -38.43,
+       -55.77
+      ],
+      [
+       -36.76,
+       -65.67
+      ],
+      [
+       -44.82,
+       -65.67
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "hellgrau",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       -52.87,
+       -52.44
+      ],
+      [
+       -61.45,
+       -51.1
+      ],
+      [
+       -61.45,
+       -43.05
+      ],
+      [
+       -51.64,
+       -44.59
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "379"
+     ],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       40.45,
+       55.36
+      ],
+      [
+       45.37,
+       72.67
+      ],
+      [
+       62.69,
+       67.76
+      ],
+      [
+       57.7,
+       50.47
+      ],
+      [
+       50.79,
+       52.43
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "32"
+     ],
+     "art": "bestehend",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       58.49,
+       28.75
+      ],
+      [
+       59.24,
+       30.81
+      ],
+      [
+       58.61,
+       31.04
+      ],
+      [
+       59.01,
+       32.15
+      ],
+      [
+       59.63,
+       31.92
+      ],
+      [
+       67.9,
+       54.81
+      ],
+      [
+       71.39,
+       53.55
+      ],
+      [
+       73.17,
+       58.3
+      ],
+      [
+       79.44,
+       56.06
+      ],
+      [
+       79.44,
+       35.78
+      ],
+      [
+       79.13,
+       34.93
+      ],
+      [
+       79.44,
+       34.82
+      ],
+      [
+       79.44,
+       30.84
+      ],
+      [
+       77.84,
+       31.41
+      ],
+      [
+       74.76,
+       22.87
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "bestehend",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       79.44,
+       -21.93
+      ],
+      [
+       78.17,
+       -21.64
+      ],
+      [
+       79.44,
+       -16.06
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "bestehend",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       79.44,
+       -32.64
+      ],
+      [
+       75.61,
+       -31.75
+      ],
+      [
+       77.57,
+       -23.08
+      ],
+      [
+       79.44,
+       -23.51
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "hellgrau",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       -54.94,
+       -65.67
+      ],
+      [
+       -61.45,
+       -65.67
+      ],
+      [
+       -61.45,
+       -59.28
+      ],
+      [
+       -54.12,
+       -60.43
+      ]
+     ]
+    },
+    {
+     "nr": [
+      "41"
+     ],
+     "art": "bestehend",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       72.5,
+       -65.67
+      ],
+      [
+       54.02,
+       -65.67
+      ],
+      [
+       55.04,
+       -58.2
+      ],
+      [
+       73.2,
+       -60.78
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "bestehend",
+     "am_blattrand": true,
+     "ecken": [
+      [
+       79.44,
+       66.96
+      ],
+      [
+       77.34,
+       67.64
+      ],
+      [
+       79.44,
+       74.14
+      ]
+     ]
+    },
+    {
+     "nr": [],
+     "art": "bestehend",
+     "am_blattrand": false,
+     "ecken": [
+      [
+       70.53,
+       75.66
+      ],
+      [
+       71.49,
+       77.85
+      ],
+      [
+       74.54,
+       76.49
+      ],
+      [
+       73.53,
+       74.2
+      ]
+     ]
+    }
+   ]
+  },
+  "strassen": {
+   "seite": 2,
+   "art": "gemessen",
+   "raender": {
+    "Feldstrasse": {
+     "rand_nord": [
+      [
+       -61.46,
+       -0.82
+      ],
+      [
+       -56.38,
+       -1.62
+      ],
+      [
+       -19.27,
+       -7.63
+      ],
+      [
+       12.27,
+       -12.74
+      ],
+      [
+       15.39,
+       -13.29
+      ],
+      [
+       28.17,
+       -15.53
+      ],
+      [
+       31.11,
+       -16.1
+      ],
+      [
+       43.08,
+       -18.43
+      ],
+      [
+       57.52,
+       -21.25
+      ]
+     ],
+     "rand_sued": [
+      [
+       -53.65,
+       -6.99
+      ],
+      [
+       -34.05,
+       -10.21
+      ],
+      [
+       -9.24,
+       -14.28
+      ],
+      [
+       11.42,
+       -17.68
+      ],
+      [
+       15.71,
+       -18.44
+      ],
+      [
+       27.17,
+       -20.45
+      ],
+      [
+       47.03,
+       -24.26
+      ],
+      [
+       53.85,
+       -27.12
+      ]
+     ]
+    },
+    "Lindenstrasse": {
+     "rand_west": [
+      [
+       79.44,
+       14.62
+      ],
+      [
+       72.33,
+       -2.29
+      ],
+      [
+       66.34,
+       -16.56
+      ],
+      [
+       56.94,
+       -36.25
+      ]
+     ],
+     "rand_ost": [
+      [
+       79.44,
+       -0.41
+      ],
+      [
+       71.6,
+       -19.03
+      ],
+      [
+       67.93,
+       -26.76
+      ],
+      [
+       63.85,
+       -36.33
+      ],
+      [
+       65.0,
+       -41.37
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "bepflanzung": {
+  "seite": 5,
+  "art": "gemessen",
+  "hoehen": "[OFFEN] im Plan nicht angegeben",
+  "baeume": [
+   {
+    "ort": [
+     -12.84,
+     -6.78
+    ],
+    "krone": 4.06
+   },
+   {
+    "ort": [
+     -1.56,
+     -8.6
+    ],
+    "krone": 4.06
+   },
+   {
+    "ort": [
+     9.58,
+     6.0
+    ],
+    "krone": 3.0
+   },
+   {
+    "ort": [
+     -12.09,
+     27.28
+    ],
+    "krone": 3.0
+   },
+   {
+    "ort": [
+     -15.42,
+     -7.05
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -9.87,
+     9.8
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -5.09,
+     9.1
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -9.35,
+     15.26
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -11.07,
+     25.3
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -12.83,
+     25.38
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     15.55,
+     4.99
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     11.97,
+     25.08
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     6.61,
+     28.16
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     1.24,
+     28.08
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -10.49,
+     32.03
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     14.02,
+     -4.51
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     16.83,
+     10.65
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     17.83,
+     14.66
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     8.28,
+     -9.28
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     9.66,
+     -9.5
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     11.24,
+     -9.74
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     -12.72,
+     13.98
+    ],
+    "krone": 1.8
+   },
+   {
+    "ort": [
+     13.22,
+     9.63
+    ],
+    "krone": 1.8
+   }
+  ],
+  "straeucher": [
+   {
+    "ort": [
+     -14.59,
+     7.52
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.68,
+     6.98
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.77,
+     6.39
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.85,
+     5.92
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.93,
+     5.4
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.02,
+     4.87
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.11,
+     4.27
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.19,
+     3.8
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.27,
+     3.28
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.36,
+     2.75
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.46,
+     2.16
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.53,
+     1.68
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.62,
+     1.16
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.7,
+     0.63
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.8,
+     0.04
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.87,
+     -0.44
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -4.91,
+     14.02
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -4.32,
+     13.93
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -3.74,
+     13.83
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -3.17,
+     13.74
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -2.78,
+     12.95
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -2.22,
+     12.84
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -1.67,
+     12.7
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -1.14,
+     12.61
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.72,
+     12.97
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.55,
+     13.47
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -3.35,
+     9.35
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -2.79,
+     9.26
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -2.22,
+     9.17
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -1.69,
+     9.08
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -1.1,
+     8.99
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.67,
+     8.6
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.74,
+     8.0
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.83,
+     7.41
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.91,
+     6.93
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.35,
+     13.98
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -15.97,
+     -1.05
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -16.06,
+     -1.58
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -16.14,
+     -2.11
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -16.25,
+     -2.75
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -16.84,
+     -2.65
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -17.39,
+     -2.56
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -18.05,
+     -2.46
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.16,
+     10.2
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.24,
+     9.67
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.34,
+     9.08
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.42,
+     8.6
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -14.5,
+     8.09
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -8.28,
+     14.57
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -7.68,
+     14.47
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -7.15,
+     14.38
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -6.58,
+     14.29
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -6.03,
+     14.2
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -5.46,
+     14.11
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -8.78,
+     10.19
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -8.19,
+     10.09
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -7.65,
+     10.0
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -11.88,
+     10.69
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -11.29,
+     10.59
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -10.73,
+     10.5
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -12.09,
+     17.77
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -12.2,
+     17.12
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     3.01,
+     7.36
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     3.48,
+     7.56
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     3.99,
+     7.72
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     4.52,
+     7.85
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     5.09,
+     7.76
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     5.61,
+     7.68
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     6.16,
+     7.57
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     6.68,
+     7.49
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     7.25,
+     7.38
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     4.22,
+     10.69
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     4.72,
+     10.52
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     5.3,
+     10.38
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     5.8,
+     10.21
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     6.36,
+     10.05
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     2.91,
+     11.75
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     3.28,
+     11.38
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     3.74,
+     10.99
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     11.3,
+     9.28
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     11.84,
+     9.18
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     12.65,
+     6.53
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     13.23,
+     6.42
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     10.19,
+     9.45
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     10.73,
+     9.36
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     11.54,
+     6.71
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     12.12,
+     6.59
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -2.67,
+     13.54
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -9.99,
+     12.18
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -9.0,
+     12.02
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -7.78,
+     11.82
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -6.44,
+     11.6
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -5.09,
+     11.39
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -2.94,
+     11.04
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -4.01,
+     11.18
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -1.68,
+     10.83
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -0.43,
+     10.62
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     6.91,
+     9.97
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     7.55,
+     9.87
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     8.09,
+     9.78
+    ],
+    "krone": 0.59
+   },
+   {
+    "ort": [
+     -3.93,
+     9.45
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     -12.0,
+     18.36
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     16.29,
+     8.78
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     16.19,
+     8.19
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     16.06,
+     7.38
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     15.95,
+     6.7
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     16.79,
+     6.57
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     16.91,
+     7.29
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     17.0,
+     8.15
+    ],
+    "krone": 0.6
+   },
+   {
+    "ort": [
+     17.07,
+     8.61
+    ],
+    "krone": 0.6
+   }
+  ],
+  "gruenflaechen": [
+   [
+    [
+     -18.46,
+     -2.69
+    ],
+    [
+     -18.37,
+     -2.1
+    ],
+    [
+     -16.49,
+     -2.39
+    ],
+    [
+     -16.54,
+     -2.67
+    ],
+    [
+     -14.68,
+     8.85
+    ],
+    [
+     -13.84,
+     14.07
+    ],
+    [
+     -13.79,
+     14.26
+    ],
+    [
+     -13.71,
+     14.43
+    ],
+    [
+     -13.6,
+     14.59
+    ],
+    [
+     -13.47,
+     14.73
+    ],
+    [
+     -13.31,
+     14.84
+    ],
+    [
+     -13.14,
+     14.92
+    ],
+    [
+     -12.96,
+     14.98
+    ],
+    [
+     -12.77,
+     15.0
+    ],
+    [
+     -12.58,
+     14.98
+    ],
+    [
+     -12.39,
+     14.94
+    ],
+    [
+     -12.22,
+     14.86
+    ],
+    [
+     -12.06,
+     14.75
+    ],
+    [
+     -11.92,
+     14.62
+    ],
+    [
+     -11.81,
+     14.46
+    ],
+    [
+     -11.72,
+     14.29
+    ],
+    [
+     -11.67,
+     14.1
+    ],
+    [
+     -11.65,
+     13.91
+    ],
+    [
+     -11.67,
+     13.72
+    ],
+    [
+     -12.11,
+     10.98
+    ],
+    [
+     -1.01,
+     9.2
+    ],
+    [
+     -0.86,
+     9.12
+    ],
+    [
+     -0.71,
+     9.04
+    ],
+    [
+     -0.58,
+     8.93
+    ],
+    [
+     -0.47,
+     8.8
+    ],
+    [
+     -0.38,
+     8.65
+    ],
+    [
+     -0.33,
+     8.49
+    ],
+    [
+     -0.3,
+     8.32
+    ],
+    [
+     -0.31,
+     8.15
+    ],
+    [
+     -0.56,
+     6.57
+    ],
+    [
+     -3.5,
+     7.05
+    ],
+    [
+     -3.66,
+     6.06
+    ],
+    [
+     -12.57,
+     7.5
+    ],
+    [
+     -14.0,
+     -1.39
+    ],
+    [
+     -14.1,
+     -1.37
+    ],
+    [
+     -14.54,
+     -4.14
+    ],
+    [
+     -10.2,
+     -4.84
+    ],
+    [
+     -10.07,
+     -4.05
+    ],
+    [
+     -9.02,
+     -4.22
+    ],
+    [
+     -9.65,
+     -8.18
+    ],
+    [
+     -9.7,
+     -8.34
+    ],
+    [
+     -9.77,
+     -8.5
+    ],
+    [
+     -9.86,
+     -8.64
+    ],
+    [
+     -9.98,
+     -8.76
+    ],
+    [
+     -10.11,
+     -8.86
+    ],
+    [
+     -10.26,
+     -8.94
+    ],
+    [
+     -10.43,
+     -8.99
+    ],
+    [
+     -10.59,
+     -9.01
+    ],
+    [
+     -10.76,
+     -9.0
+    ],
+    [
+     -15.89,
+     -8.17
+    ],
+    [
+     -16.05,
+     -8.11
+    ],
+    [
+     -16.2,
+     -8.03
+    ],
+    [
+     -16.34,
+     -7.92
+    ],
+    [
+     -16.45,
+     -7.79
+    ],
+    [
+     -16.54,
+     -7.64
+    ],
+    [
+     -16.6,
+     -7.48
+    ],
+    [
+     -16.64,
+     -7.31
+    ],
+    [
+     -16.64,
+     -7.13
+    ],
+    [
+     -16.0,
+     -3.09
+    ]
+   ],
+   [
+    [
+     5.28,
+     5.63
+    ],
+    [
+     16.68,
+     3.79
+    ],
+    [
+     13.58,
+     -10.84
+    ],
+    [
+     13.5,
+     -11.08
+    ],
+    [
+     13.38,
+     -11.32
+    ],
+    [
+     13.24,
+     -11.55
+    ],
+    [
+     13.08,
+     -11.75
+    ],
+    [
+     6.61,
+     -10.71
+    ],
+    [
+     7.22,
+     -6.9
+    ],
+    [
+     7.18,
+     -6.89
+    ],
+    [
+     7.18,
+     -6.83
+    ],
+    [
+     8.29,
+     -7.01
+    ],
+    [
+     8.16,
+     -7.8
+    ],
+    [
+     12.51,
+     -8.5
+    ],
+    [
+     12.95,
+     -5.73
+    ],
+    [
+     12.85,
+     -5.72
+    ],
+    [
+     14.29,
+     3.17
+    ],
+    [
+     5.12,
+     4.64
+    ]
+   ],
+   [
+    [
+     -13.28,
+     29.26
+    ],
+    [
+     -12.36,
+     29.11
+    ],
+    [
+     -11.68,
+     33.36
+    ],
+    [
+     -3.68,
+     32.07
+    ],
+    [
+     -3.25,
+     30.93
+    ],
+    [
+     -1.19,
+     31.71
+    ],
+    [
+     -1.12,
+     31.74
+    ],
+    [
+     -0.49,
+     31.55
+    ],
+    [
+     5.9,
+     29.63
+    ],
+    [
+     6.51,
+     29.36
+    ],
+    [
+     5.39,
+     25.97
+    ],
+    [
+     2.46,
+     26.93
+    ],
+    [
+     2.21,
+     26.17
+    ],
+    [
+     -3.65,
+     28.11
+    ],
+    [
+     -3.39,
+     28.87
+    ],
+    [
+     -7.57,
+     30.26
+    ],
+    [
+     -8.45,
+     27.6
+    ],
+    [
+     -13.29,
+     29.21
+    ]
+   ],
+   [
+    [
+     -13.29,
+     29.21
+    ],
+    [
+     -8.83,
+     27.73
+    ],
+    [
+     -8.36,
+     27.57
+    ],
+    [
+     -11.2,
+     19.03
+    ],
+    [
+     -2.39,
+     16.11
+    ],
+    [
+     -2.71,
+     15.16
+    ],
+    [
+     0.18,
+     14.2
+    ],
+    [
+     -0.49,
+     12.2
+    ],
+    [
+     -3.15,
+     12.62
+    ],
+    [
+     -3.02,
+     13.42
+    ],
+    [
+     -10.21,
+     14.57
+    ],
+    [
+     -10.27,
+     14.86
+    ],
+    [
+     -10.37,
+     15.13
+    ],
+    [
+     -10.49,
+     15.39
+    ],
+    [
+     -10.65,
+     15.64
+    ],
+    [
+     -10.83,
+     15.87
+    ],
+    [
+     -11.04,
+     16.07
+    ],
+    [
+     -11.26,
+     16.25
+    ],
+    [
+     -11.51,
+     16.4
+    ],
+    [
+     -11.77,
+     16.53
+    ],
+    [
+     -12.05,
+     16.62
+    ],
+    [
+     -12.33,
+     16.68
+    ],
+    [
+     -12.6,
+     16.73
+    ],
+    [
+     -12.28,
+     18.74
+    ],
+    [
+     -14.45,
+     19.09
+    ],
+    [
+     -14.97,
+     15.87
+    ],
+    [
+     -15.25,
+     14.13
+    ],
+    [
+     -17.48,
+     0.26
+    ],
+    [
+     -18.05,
+     -0.15
+    ]
+   ],
+   [
+    [
+     5.39,
+     25.97
+    ],
+    [
+     6.51,
+     29.36
+    ],
+    [
+     18.96,
+     23.83
+    ],
+    [
+     18.24,
+     21.68
+    ],
+    [
+     14.26,
+     23.01
+    ],
+    [
+     14.0,
+     22.25
+    ],
+    [
+     8.15,
+     24.19
+    ],
+    [
+     8.41,
+     24.98
+    ]
+   ],
+   [
+    [
+     14.62,
+     10.45
+    ],
+    [
+     17.45,
+     18.99
+    ],
+    [
+     17.55,
+     18.96
+    ],
+    [
+     17.88,
+     19.97
+    ],
+    [
+     18.14,
+     19.75
+    ],
+    [
+     18.38,
+     19.52
+    ],
+    [
+     18.59,
+     19.26
+    ],
+    [
+     18.78,
+     18.99
+    ],
+    [
+     18.95,
+     18.7
+    ],
+    [
+     19.09,
+     18.39
+    ],
+    [
+     19.2,
+     18.08
+    ],
+    [
+     19.29,
+     17.75
+    ],
+    [
+     19.34,
+     17.43
+    ],
+    [
+     19.37,
+     17.09
+    ],
+    [
+     19.37,
+     16.76
+    ],
+    [
+     19.34,
+     16.42
+    ],
+    [
+     19.28,
+     16.1
+    ],
+    [
+     17.86,
+     9.38
+    ]
+   ],
+   [
+    [
+     2.71,
+     13.36
+    ],
+    [
+     5.74,
+     12.35
+    ],
+    [
+     6.06,
+     13.3
+    ],
+    [
+     14.62,
+     10.45
+    ],
+    [
+     17.86,
+     9.38
+    ],
+    [
+     17.16,
+     6.09
+    ],
+    [
+     15.43,
+     6.37
+    ],
+    [
+     15.89,
+     9.23
+    ],
+    [
+     14.6,
+     9.44
+    ],
+    [
+     13.68,
+     8.78
+    ],
+    [
+     13.46,
+     8.61
+    ],
+    [
+     7.21,
+     9.62
+    ],
+    [
+     5.75,
+     9.85
+    ],
+    [
+     3.75,
+     10.51
+    ],
+    [
+     2.23,
+     11.91
+    ]
+   ],
+   [
+    [
+     2.39,
+     6.1
+    ],
+    [
+     2.63,
+     7.58
+    ],
+    [
+     4.51,
+     8.13
+    ],
+    [
+     13.29,
+     6.71
+    ],
+    [
+     14.04,
+     5.68
+    ],
+    [
+     16.97,
+     5.21
+    ],
+    [
+     16.68,
+     3.79
+    ],
+    [
+     5.28,
+     5.63
+    ]
+   ],
+   [
+    [
+     -4.09,
+     -5.07
+    ],
+    [
+     -4.03,
+     -5.02
+    ],
+    [
+     -3.98,
+     -5.03
+    ],
+    [
+     -4.11,
+     -5.82
+    ],
+    [
+     2.07,
+     -6.82
+    ],
+    [
+     2.2,
+     -6.03
+    ],
+    [
+     2.25,
+     -6.03
+    ],
+    [
+     2.24,
+     -6.09
+    ],
+    [
+     2.29,
+     -6.1
+    ],
+    [
+     1.65,
+     -10.08
+    ],
+    [
+     1.59,
+     -10.25
+    ],
+    [
+     1.51,
+     -10.4
+    ],
+    [
+     1.4,
+     -10.54
+    ],
+    [
+     1.27,
+     -10.65
+    ],
+    [
+     1.12,
+     -10.74
+    ],
+    [
+     0.96,
+     -10.81
+    ],
+    [
+     0.79,
+     -10.84
+    ],
+    [
+     0.61,
+     -10.85
+    ],
+    [
+     -4.02,
+     -10.1
+    ],
+    [
+     -4.18,
+     -10.03
+    ],
+    [
+     -4.32,
+     -9.94
+    ],
+    [
+     -4.45,
+     -9.83
+    ],
+    [
+     -4.56,
+     -9.7
+    ],
+    [
+     -4.64,
+     -9.55
+    ],
+    [
+     -4.7,
+     -9.39
+    ],
+    [
+     -4.73,
+     -9.22
+    ],
+    [
+     -4.73,
+     -9.05
+    ],
+    [
+     -4.48,
+     -7.49
+    ]
+   ],
+   [
+    [
+     -13.28,
+     29.26
+    ],
+    [
+     -12.22,
+     35.79
+    ],
+    [
+     -12.17,
+     35.8
+    ],
+    [
+     -12.13,
+     35.82
+    ],
+    [
+     -12.11,
+     35.86
+    ],
+    [
+     6.08,
+     30.38
+    ],
+    [
+     6.08,
+     30.33
+    ],
+    [
+     6.1,
+     30.28
+    ],
+    [
+     6.15,
+     30.25
+    ],
+    [
+     6.2,
+     30.25
+    ],
+    [
+     6.24,
+     30.27
+    ],
+    [
+     6.27,
+     30.31
+    ],
+    [
+     19.38,
+     24.47
+    ],
+    [
+     19.22,
+     23.99
+    ],
+    [
+     5.99,
+     29.87
+    ],
+    [
+     -0.43,
+     31.8
+    ],
+    [
+     -0.47,
+     31.81
+    ],
+    [
+     -1.13,
+     32.01
+    ],
+    [
+     -1.3,
+     31.94
+    ],
+    [
+     -1.99,
+     31.68
+    ],
+    [
+     -2.19,
+     32.21
+    ],
+    [
+     -2.24,
+     32.33
+    ],
+    [
+     -2.32,
+     32.44
+    ],
+    [
+     -2.42,
+     32.52
+    ],
+    [
+     -2.54,
+     32.58
+    ],
+    [
+     -2.67,
+     32.62
+    ],
+    [
+     -2.8,
+     32.63
+    ],
+    [
+     -2.93,
+     32.6
+    ],
+    [
+     -3.05,
+     32.55
+    ],
+    [
+     -3.5,
+     32.29
+    ],
+    [
+     -6.66,
+     32.8
+    ],
+    [
+     -11.89,
+     33.65
+    ],
+    [
+     -12.61,
+     29.16
+    ]
+   ]
+  ]
+ }
+}

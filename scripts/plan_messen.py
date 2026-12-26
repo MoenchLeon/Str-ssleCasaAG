@@ -1,6 +1,8 @@
 """Liest Lage und Drehung der Häuser aus den Vektordaten des Plan-PDF.
-Aufruf: python plan_messen.py input/plaene.pdf   (braucht: pip install pymupdf)"""
-import sys, math, collections, warnings
+Aufruf: python plan_messen.py input/plaene.pdf   (braucht: pip install pymupdf)
+Mit --fassaden und --umgebung zusätzlich Öffnungen, Dach, PV, Nachbarn, Wege und Bäume.
+src/data/geometry.json entsteht mit: python scripts/plan_geometrie.py"""
+import sys, math, collections, json, warnings
 warnings.filterwarnings("ignore")
 import pymupdf
 
@@ -53,3 +55,16 @@ if __name__ == "__main__":
     print("Haus Süd  L %.2f T %.2f Mitte %.2f / %.2f" % s)
     print("Haus Nord L %.2f T %.2f Mitte %.2f / %.2f" % n)
     print("Versatz Mitte Nord gegen Mitte Süd: Ost %.2f m, Nord %.2f m" % (n[2]-s[2], s[3]-n[3]))
+    if "--fassaden" in sys.argv:
+        import plan_fassaden
+        for name, f in plan_fassaden.messe_alle(d).items():
+            print(f"\n{name}: Dach {f['dach']}")
+            for art in ("oeffnungen", "lukarnen", "dachfenster", "pv"):
+                for x in f.get(art, []): print(" ", art, json.dumps(x))
+    if "--umgebung" in sys.argv:
+        import plan_lage
+        g = plan_lage.gruen(d)
+        print(f"\n{len(g['baeume'])} Bäume, {len(g['straeucher'])} Sträucher, {len(g['gruenflaechen'])} Grünflächen")
+        for b in g["baeume"]: print("  Baum", b)
+        for n in plan_lage.nachbarn(d): print("  Gebäude", n["nr"], n["art"], n["ecken"])
+        print("  Strassen", plan_lage.strassen(d))

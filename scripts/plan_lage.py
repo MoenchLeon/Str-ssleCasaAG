@@ -1,0 +1,82 @@
+"""Misst Umgebung auf Seite 2 (1:500) und Bepflanzung, Wege und Parzelle auf Seite 5 (1:100).
+Ausgabe in Weltkoordinaten: [Ost, Nord] in Metern ab Mitte Haus Süd, wie in CLAUDE.md."""
+import math, re
+PT = 25.4 / 72 / 1000
+MITTE_S2 = (65.706, 87.982)                 # Mitte Haus Süd auf Seite 2, m (gemessen, 27.20 x 12.80)
+MITTE_S5 = (23.782, 34.950)                 # Mitte Haus Süd auf Seite 5, m
+DREHUNG = 9.16                              # Grundrissblatt gegen Norden
+
+def farbe(c): return tuple(round(x, 2) for x in c) if c else None
+
+def welt_s2(p): return [round(p[0] - MITTE_S2[0], 2), round(MITTE_S2[1] - p[1], 2)]
+
+def welt_s5(p):
+    t = math.radians(DREHUNG); e, n = p[0] - MITTE_S5[0], MITTE_S5[1] - p[1]
+    return [round(e * math.cos(t) + n * math.sin(t), 2), round(n * math.cos(t) - e * math.sin(t), 2)]
+
+def ecken(g, k):
+    p = [(it[1].x * k, it[1].y * k) for it in g["items"] if it[0] in "lc"]
+    return [q for i, q in enumerate(p) if math.dist(q, p[i - 1]) > .02]
+
+def innen(p, poly):
+    drin = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > p[1]) != (y1 > p[1]) and p[0] < (x1 - x0) * (p[1] - y0) / (y1 - y0) + x0: drin = not drin
+    return drin
+
+def nachbarn(doc):
+    k = PT * 500; s = doc[1]; aus = []
+    nummern = [((w[0] + w[2]) / 2 * k, (w[1] + w[3]) / 2 * k, w[4]) for w in s.get_text("words") if re.fullmatch(r"\d{2,3}", w[4])]
+    for g in s.get_drawings():
+        art = {(.71, .71, .71): "bestehend", (.87, .87, .87): "hellgrau"}.get(farbe(g.get("fill")))
+        if not art: continue
+        p = ecken(g, k); nr = [n for x, y, n in nummern if innen((x, y), p)]
+        am_rand = any(x < 4.4 or x > 145 or y > 153.5 for x, y in p)
+        aus.append({"nr": sorted(nr), "art": art, "am_blattrand": am_rand, "ecken": [welt_s2(q) for q in p]})
+    return sorted(aus, key=lambda a: math.hypot(*[sum(c) / len(a["ecken"]) for c in zip(*a["ecken"])]))
+
+# Grenzlinien der Strassenparzellen auf Seite 2, abgelesen aus den 0.99 pt starken Linien.
+STRASSEN = {
+    "Feldstrasse": {"rand_nord": [(4.25, 88.8), (9.33, 89.6), (46.44, 95.61), (77.98, 100.72), (81.1, 101.27), (93.88, 103.51), (96.82, 104.08), (108.79, 106.41), (123.23, 109.23)],
+                    "rand_sued": [(12.06, 94.97), (31.66, 98.19), (56.47, 102.26), (77.13, 105.66), (81.42, 106.42), (92.88, 108.43), (112.74, 112.24), (119.56, 115.1)]},
+    "Lindenstrasse": {"rand_west": [(145.15, 73.36), (138.04, 90.27), (132.05, 104.54), (122.65, 124.23)],
+                      "rand_ost": [(145.15, 88.39), (137.31, 107.01), (133.64, 114.74), (129.56, 124.31), (130.71, 129.35)]},
+}
+
+def strassen(doc):
+    """Prüft jeden abgelesenen Punkt gegen die Linienenden im PDF, bevor er übernommen wird."""
+    k = PT * 500; enden = []
+    for g in doc[1].get_drawings():
+        if g["type"] == "s" and g["items"][0][0] == "l": enden += [(p.x * k, p.y * k) for p in g["items"][0][1:3]]
+    aus = {}
+    for name, raender in STRASSEN.items():
+        aus[name] = {}
+        for rand, punkte in raender.items():
+            for p in punkte:
+                if min(math.dist(p, e) for e in enden) > .05 and p[0] > 4.3: raise SystemExit(f"{name} {rand}: {p} nicht im PDF")
+            aus[name][rand] = [welt_s2(p) for p in punkte]
+    return aus
+
+def parzelle(doc):
+    """Ecken der Parzelle 1265 auf Seite 5 (0.99 pt starke Linien)."""
+    return [welt_s5(p) for p in [(6.02, 1.46), (25.05, 4.01), (42.87, 8.73), (41.09, 45.62), (37.92, 45.57), (5.98, 45.55)]]
+
+def gruen(doc):
+    k = PT * 100; pflanzen, flaechen = [], []
+    for g in doc[4].get_drawings():
+        if farbe(g.get("fill")) != (0, .49, 0): continue
+        r = g["rect"]; d = (r.width + r.height) / 2 * k; rund = abs(r.width - r.height) * k < .25 and len(g["items"]) > 9
+        if rund and d < 4.5: pflanzen.append((round(d, 2), welt_s5(((r.x0 + r.x1) / 2 * k, (r.y0 + r.y1) / 2 * k))))
+        elif d > .5: flaechen.append([welt_s5(p) for p in ecken(g, k)])
+    baeume = sorted(({"ort": o, "krone": d} for d, o in pflanzen if d > 1.2), key=lambda b: -b["krone"])
+    return {"baeume": baeume, "straeucher": [{"ort": o, "krone": d} for d, o in pflanzen if d <= 1.2], "gruenflaechen": flaechen}
+
+def rampe(doc):
+    """Kanten der Einfahrt an der Ostgrenze, Stützmauern und Höhen (Seiten 4 und 5)."""
+    lin = lambda *p: [welt_s5(q) for q in p]
+    return {"rand_west": lin((38.41, 39.42), (39.44, 17.45)), "rand_ost": lin((43.45, 43.26), (44.94, 16.01)),
+            "stuetzmauer": lin((38.94, 8.21), (42.68, 9.24), (45.7, 13.38), (45.7, 19.99))}
+
+def hoehenlinien(doc):
+    """Ursprüngliches Terrain: Lage der braunen Linien 563, 564 und 565 am linken und rechten Rand."""
+    return [{"hoehe": h, "linie": [welt_s5((.47, y0)), welt_s5((50.82, y1))]} for h, y0, y1 in ((563.0, 11.99, 11.99), (564.0, 28.46, 28.46), (565.0, 45.13, 45.24))]
