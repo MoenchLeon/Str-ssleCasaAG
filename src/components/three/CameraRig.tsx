@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { OrbitControls, OrthographicCamera, PerspectiveCamera } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { ANSICHTEN, AUGENMITTE, type Ansicht, type AnsichtName } from '../../lib/ansichten';
-import { BLATT, HAEUSER, y } from '../../lib/geometrie';
+import { ANSICHTEN, AUGENMITTE, LUFTBILD, type Ansicht, type AnsichtName } from '../../lib/ansichten';
+import { BLATT, y } from '../../lib/geometrie';
 import Section from './Section';
 
 const [MITTE_X, MITTE_Z] = [(BLATT[0] + BLATT[2]) / 2, -(BLATT[1] + BLATT[3]) / 2];
@@ -13,12 +13,10 @@ export default function CameraRig({ name }: { name: AnsichtName }) {
   useEffect(() => invalidate(), [name, size, invalidate]);
 
   if (!feld) {
-    const [ost, nord] = HAEUSER.nord.mitte;
-    const [zx, zz] = [ost / 2, -nord / 2]; // zwischen beiden Häusern
     return (
       <>
-        <PerspectiveCamera makeDefault position={[zx + 34, 40, zz + 62]} fov={38} near={1} far={600} />
-        <OrbitControls target={[zx, 3, zz]} maxPolarAngle={1.5} minDistance={15} maxDistance={260} enableDamping={false} />
+        <PerspectiveCamera makeDefault position={LUFTBILD.ort} fov={LUFTBILD.fov} near={1} far={600} />
+        <OrbitControls target={LUFTBILD.ziel} maxPolarAngle={1.5} minDistance={15} maxDistance={260} enableDamping={false} />
       </>
     );
   }

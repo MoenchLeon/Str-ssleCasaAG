@@ -8,8 +8,8 @@ function Zeile({ w }: { w: Wohnung }) {
   return (
     <li>
       <a href={`#${w.id}`} data-wohnung={w.id} className={istVergeben(w) ? 'zeile vergeben' : 'zeile'}>
-        <strong>{w.zimmer} Zimmer, {flaecheText(w.flaeche)}</strong>
-        <span className="rechts leise">{w.id}</span>
+        <strong>{w.zimmer} Zimmer, <span className="ganz">{flaecheText(w.flaeche)}</span></strong>
+        <span className="rechts kennung">{w.id}</span>
         <span>{lageText(w)}</span>
         <span className="rechts preise">
           {preise(w).map((p) => <span key={p.art} data-preis>{p.kurz} {p.text}</span>)}

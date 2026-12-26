@@ -1,27 +1,30 @@
 /* Handy zuerst: Modell, Filter, Liste untereinander. Ab 64rem nebeneinander. */
 .wahl { display: grid; gap: var(--abstand-4); }
 .wahl > * { min-width: 0; }
-.modell { aspect-ratio: 4 / 3; }
+#auswahl { padding-inline: var(--seitenrand); }
 
 .filterkopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--abstand-2) var(--abstand-3); }
 .filterfelder { display: none; gap: var(--abstand-3); padding-block: var(--abstand-3); }
 .filterfelder[data-offen='true'] { display: grid; }
 .filterfelder label { display: grid; gap: var(--abstand-1); }
 .nur-freie { display: inline-flex; align-items: center; gap: var(--abstand-2); min-height: var(--klick); cursor: pointer; }
-.nur-freie input { width: 1.25rem; height: 1.25rem; accent-color: var(--text); }
+.nur-freie input { width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--akzent); }
 .treffer { padding-block: var(--abstand-2); }
 
-.zeilen { border-top: 1px solid var(--linie); }
 .zeile {
-  display: grid; grid-template-columns: 1fr auto; gap: var(--abstand-1) var(--abstand-3);
-  padding: var(--abstand-3) var(--abstand-2); border-bottom: 1px solid var(--linie); text-decoration: none;
+  display: grid; grid-template-columns: 1fr auto; gap: 0.125rem var(--abstand-3); margin-inline: calc(-1 * var(--abstand-3));
+  padding: var(--abstand-3); border-top: 1px solid var(--linie); text-decoration: none;
 }
-.zeile:hover { background: var(--flaeche); }
-.zeile strong { overflow-wrap: anywhere; }
+.zeile:hover { background: var(--akzent-hell); color: inherit; }
+.zeile:focus-visible { outline-offset: -3px; }
+.zeile strong { font-size: 1.1875rem; font-stretch: 106%; }
+.ganz { white-space: nowrap; }
 .zeile .rechts { text-align: right; }
+.kennung { color: var(--holz); font-variant-numeric: tabular-nums; }
 .zeile .preise { grid-area: 2 / 2 / span 2; }
 .preise > span { display: block; }
-.zeile.vergeben { background: var(--flaeche); color: var(--text-leise); }
+.zeile.vergeben { color: var(--text-leise); }
+.zeile.vergeben strong { font-weight: 450; }
 
 .status { display: inline-flex; align-items: center; gap: var(--abstand-2); }
 .status::before { content: ''; flex: none; width: 0.875rem; height: 0.875rem; border: 2px solid currentColor; border-radius: 50%; }
@@ -29,22 +32,30 @@
 .status-reserviert::before { color: var(--status-reserviert); background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .status-verkauft::before, .status-vermietet::before { color: var(--status-vergeben); }
 
-.detail { display: grid; gap: var(--abstand-3); }
+.detail { display: grid; gap: var(--abstand-4); }
 .detail > * { min-width: 0; }
+.detail h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 .detail h3:focus { outline: none; }
-.grundriss { aspect-ratio: 4 / 3; }
-.werte > div { display: flex; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-1); border-bottom: 1px solid var(--linie); }
-.werte dd { text-align: right; }
+.grundriss svg { display: block; width: 100%; height: auto; }
+.grundriss text { font: 500 0.45px/1 var(--schrift); fill: var(--text); paint-order: stroke; stroke: var(--papier); stroke-width: 0.16px; stroke-linejoin: round; }
+.grundriss .mass { font-weight: 400; }
+.nordpfeil circle { fill: none; stroke: var(--holz); stroke-width: 0.03px; }
+.nordpfeil path { fill: var(--akzent); }
+.massstab path { fill: none; stroke: var(--holz); stroke-width: 0.04px; }
+.grundriss figcaption { font-size: 0.875rem; }
+.werte > div { display: flex; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-2); border-top: 1px solid var(--linie); }
+.werte dd { text-align: right; font-variant-numeric: tabular-nums; }
 .anfragen { position: sticky; bottom: 0; padding-block: var(--abstand-2); background: var(--papier); }
 .anfragen .knopf { width: 100%; }
 
 @media (min-width: 40rem) {
+  .grundriss text { font-size: 0.4px; }
   .filterfelder[data-offen='true'] { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 64rem) {
-  .wahl { grid-template-columns: 3fr 2fr; align-items: start; }
-  .modell { position: sticky; top: var(--abstand-3); aspect-ratio: auto; height: min(70vh, 44rem); }
+  .wahl { grid-template-columns: minmax(0, 1fr) clamp(27rem, 38vw, 38rem); align-items: start; gap: 0; }
+  #auswahl { padding-inline: var(--abstand-5) var(--seitenrand); }
   .filterfelder, .filterfelder[data-offen='true'] { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 0; }
   .filterknopf { display: none; }
   .anfragen { position: static; }

@@ -1,4 +1,6 @@
 ---
+import Lageplan from './Lageplan.astro';
+
 // Angaben aus docs/GEBAEUDE.md, Planseite 1, 2 und 5.
 const angaben = [
   'Haus Süd liegt an der Feldstrasse, seine Balkone zeigen nach Süden zur Strasse.',
@@ -12,14 +14,16 @@ const angaben = [
 <section id="lage" class="rahmen abschnitt" aria-labelledby="lage-titel">
   <h2 id="lage-titel">Lage und Umgebung</h2>
   <div class="spalten">
-    <div class="platzhalter plan">Lageplan (Platzhalter)</div>
+    <figure>
+      <Lageplan />
+      <figcaption class="hinweis">Vereinfacht nach dem Situationsplan. Nachbargebäude nur im Umriss.</figcaption>
+    </figure>
     <ul>{angaben.map((text) => <li>{text}</li>)}</ul>
   </div>
 </section>
 
 <style>
-  .spalten { display: grid; align-items: start; gap: var(--abstand-4); }
-  .plan { aspect-ratio: 4 / 3; }
-  li { padding-block: var(--abstand-2); border-bottom: 1px solid var(--linie); }
-  @media (min-width: 48rem) { .spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .spalten { display: grid; align-items: start; gap: var(--abstand-5); }
+  li { max-width: var(--lesen); padding-bottom: var(--abstand-3); font-size: 1.125rem; }
+  @media (min-width: 48rem) { .spalten { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 </style>

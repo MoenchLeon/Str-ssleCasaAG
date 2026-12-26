@@ -1,0 +1,15 @@
+/* Archivo, selbst gehostet [E6]. Eine Datei für alle Schnitte, Breite und Stärke sind stufenlos. Lizenz: SIL OFL 1.1. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+}
+/* Ersatz bis zum Laden, auf gleiche Laufweite gebracht, damit nichts springt [B12]. */
+@font-face {
+  font-family: 'Archivo Ersatz';
+  src: local('Arial');
+  size-adjust: 98%;
+}

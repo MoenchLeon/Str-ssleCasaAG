@@ -1,0 +1,44 @@
+---
+// Vereinfachter Lageplan aus geometry.json, Norden ist oben. Ohne Karten von fremden Servern [E6].
+import { HAEUSER, nachLage, plan, punkte, typ, type Punkt } from '../../lib/geometrie';
+
+const { umgebung, parzelle, bepflanzung } = plan;
+const zug = (p: readonly Punkt[]) => p.map(([ost, nord]) => `${ost} ${-nord}`).join(' ');
+const [halbeLaenge, halbeTiefe] = [typ.dach.laenge.wert / 2, typ.dach.tiefe.wert / 2];
+const haeuser = Object.values(HAEUSER).map((h) => ({
+  titel: h.name === 'sued' ? 'Haus Süd' : 'Haus Nord',
+  mitte: h.mitte,
+  winkel: h.name === 'sued' ? plan.haeuser.sued.drehung.wert : plan.haeuser.nord.drehung.wert,
+  umriss: ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([a, b]) => nachLage(h, a * halbeLaenge, b * halbeTiefe)),
+}));
+const strassen = Object.values(umgebung.strassen.raender).map((r) => {
+  const [a = [], b = []] = Object.values(r) as number[][][];
+  return [...punkte(a), ...punkte(b).reverse()];
+});
+const baeume = bepflanzung.baeume;
+---
+
+<svg viewBox="-44 -42 88 70" role="img" aria-label="Lageplan, Norden ist oben: Haus Süd an der Feldstrasse, Haus Nord dahinter, dazwischen der Hof">
+  <polygon class="parzelle" points={zug(punkte(parzelle.ecken.wert))} />
+  {strassen.map((s) => <polygon class="strasse" points={zug(s)} />)}
+  {umgebung.nachbarn.gebaeude.map((g) => <polygon class="nachbar" points={zug(punkte(g.ecken))} />)}
+  {baeume.map((b) => <circle class="baum" cx={b.ort[0]} cy={-(b.ort[1] ?? 0)} r={b.krone / 2} />)}
+  {haeuser.map((h) => <polygon class="haus" points={zug(h.umriss)} />)}
+  {haeuser.map((h) => <text class="hell" transform={`translate(${h.mitte[0]} ${-h.mitte[1]}) rotate(${h.winkel})`} dy="0.9">{h.titel}</text>)}
+  <text transform="translate(1 -10) rotate(14)" dy="0.8">Hof</text>
+  <text transform="translate(-22 9.6) rotate(9)" dy="0.8">Feldstrasse</text>
+  <g transform="translate(38 -36)"><circle class="ring" r="3.2" /><path class="nadel" d="M0-3.2 1.3 1.5 0 .7-1.3 1.5Z" /><text y="6.4">Norden</text></g>
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; background: var(--flaeche); }
+  text { font: 500 2.5px/1 var(--schrift); fill: var(--text); text-anchor: middle; }
+  .hell { fill: var(--papier); }
+  .parzelle { fill: var(--modell-rasen); }
+  .strasse { fill: var(--papier); }
+  .nachbar { fill: var(--holz-hell); }
+  .baum { fill: var(--modell-laub); }
+  .haus { fill: var(--text); }
+  .ring { fill: var(--papier); stroke: var(--holz); stroke-width: 0.15px; }
+  .nadel { fill: var(--akzent); }
+</style>

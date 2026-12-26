@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.23.4" },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -15,10 +17,12 @@
     "test:e2e": "playwright test",
     "pruefe:struktur": "node scripts/pruefe-struktur.mjs",
     "abnahme": "npm run build:test && node scripts/abnahme.mjs",
-    "offen": "node scripts/offen.mjs"
+    "offen": "node scripts/offen.mjs",
+    "seo": "node scripts/seo.mjs"
   },
   "dependencies": {
     "@astrojs/react": "7.1.11",
+    "@fontsource-variable/archivo": "6.0.0",
     "@nanostores/react": "2.0.1",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",

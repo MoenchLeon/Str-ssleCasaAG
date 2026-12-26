@@ -1,11 +1,18 @@
 ---
+import '../styles/schrift.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import vorschau from '../../input/bilder/01-strasse.jpg';
 
 interface Props {
   titel: string;
+  beschreibung: string;
 }
-const { titel } = Astro.props;
+const { titel, beschreibung } = Astro.props;
+const bild = await getImage({ src: vorschau, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+// [OFFEN] Domain. Sobald sie als «site» in astro.config.mjs steht, wird die Bildadresse vollständig, wie es Messenger verlangen.
+const bildadresse = Astro.site ? new URL(bild.src, Astro.site).href : bild.src;
 ---
 
 <!doctype html>
@@ -15,8 +22,20 @@ const { titel } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:image" content={bildadresse} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Haus Süd von der Feldstrasse. Visualisierung, KI-unterstützt, Änderungen vorbehalten" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zeichen.svg" type="image/svg+xml" />
   </head>
   <body>
+    <a class="sprung knopf" href="#inhalt">Zum Inhalt</a>
     <slot />
   </body>
 </html>

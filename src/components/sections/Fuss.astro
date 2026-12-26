@@ -1,8 +1,15 @@
----
-// Eigene Seiten für Impressum und Datenschutz folgen in Phase 6 [E1, E2].
----
-
-<footer class="rahmen abschnitt">
-  <p>Bauherrschaft: Strässle Casa AG</p>
-  <p class="leise">Impressum [OFFEN], Datenschutz [OFFEN]</p>
+<footer>
+  <div class="rahmen">
+    <p>Bauherrschaft: Strässle Casa AG<br />Architektur: Architekturbüro Hostettler GmbH</p>
+    <nav aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  </div>
 </footer>
+
+<style>
+  footer { margin-top: var(--abstand-6); padding-block: var(--abstand-5); background: var(--text); color: var(--papier); }
+  div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-4); }
+  nav { display: flex; gap: var(--abstand-4); }
+  a { display: inline-flex; align-items: center; min-height: var(--klick); }
+  a:hover { color: inherit; text-decoration-thickness: 2px; }
+  a:focus-visible { outline-color: var(--papier); }
+</style>

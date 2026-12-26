@@ -13,6 +13,14 @@ export interface Ansicht {
   feld?: Punkt;
 }
 
+const [ostNord = 0, nordNord = 0] = HAEUSER.nord.mitte;
+/** Schrägblick von Südosten auf die Mitte zwischen beiden Häusern, in Szenenkoordinaten. Das Standbild nutzt denselben Blick [B8]. */
+export const LUFTBILD = {
+  ziel: [ostNord / 2, 3, -nordNord / 2] as [number, number, number],
+  ort: [ostNord / 2 + 34, 40, -nordNord / 2 + 62] as [number, number, number],
+  fov: 38,
+};
+
 /** Bildmitte der Fassadenansichten über dem Boden EG. */
 export const AUGENMITTE = 5.5;
 const FELD: Record<'laengs' | 'giebel', Punkt> = { laengs: [32, 18], giebel: [18, 18] };

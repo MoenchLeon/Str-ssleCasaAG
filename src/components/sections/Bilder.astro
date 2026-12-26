@@ -1,20 +1,48 @@
 ---
-const bilder = ['Haus Süd von der Feldstrasse', 'Hof zwischen den Häusern', 'Balkon, Haus Süd', 'Haus Nord von Nordwesten', 'Luftbild'];
+import { Picture } from 'astro:assets';
+import strasse from '../../../input/bilder/01-strasse.jpg';
+import hof from '../../../input/bilder/02-hof.jpg';
+import balkon from '../../../input/bilder/03-balkon.jpg';
+import nord from '../../../input/bilder/04-nord.jpg';
+import luft from '../../../input/bilder/05-luft.jpg';
+import { HINWEIS_KI } from '../../lib/hinweis';
+
+// Platzhalter. [OFFEN] Vor der Veröffentlichung 02, 03 und 05 ersetzen oder neu prüfen, siehe abnahme/ergebnis/ki-bilder.md [A12].
+const bilder = [
+  { bild: strasse, name: 'Haus Süd von der Feldstrasse', alt: 'Haus Süd mit weissem Verputz, Holzlattung in der Mitte, Balkonen an beiden Enden und Photovoltaik auf dem Dach' },
+  { bild: hof, name: 'Hof zwischen den Häusern', alt: 'Hof mit Bänken und Beeten zwischen den Eingangsseiten von Haus Süd und Haus Nord' },
+  { bild: balkon, name: 'Balkon, Haus Süd', alt: 'Blick vom Balkon im 2. Obergeschoss über die Brüstung aus Holzlatten nach Süden' },
+  { bild: nord, name: 'Haus Nord von Nordwesten', alt: 'Haus Nord mit den Balkonen zur Wiese, Lukarnen im Dach und Loggia im Giebel' },
+  { bild: luft, name: 'Luftbild von Südosten', alt: 'Beide Häuser aus der Luft, vorne die Feldstrasse, dahinter die Wiese' },
+];
 ---
 
-<section id="bilder" class="rahmen abschnitt" aria-labelledby="bilder-titel">
-  <h2 id="bilder-titel">Bilder</h2>
+<section id="bilder" class="abschnitt" aria-labelledby="bilder-titel">
+  <h2 id="bilder-titel" class="rahmen">Bilder</h2>
   <ul>
-    {bilder.map((name) => <li><div class="platzhalter bild">{name} (Platzhalter)</div></li>)}
+    {bilder.map(({ bild, name, alt }, i) => (
+      <li>
+        <figure data-visualisierung>
+          <Picture src={bild} alt={alt} formats={['avif', 'webp']} widths={[480, 768, 1080, bild.width]} sizes={i < 2 ? '(min-width: 40rem) 50vw, 100vw' : '(min-width: 40rem) 33vw, 100vw'} loading="lazy" />
+          <figcaption>
+            <strong>{name}</strong>
+            <span class="hinweis" data-hinweis>{HINWEIS_KI}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
   </ul>
 </section>
 
 <style>
-  ul { display: grid; gap: var(--abstand-3); }
-  .bild { aspect-ratio: 3 / 2; }
+  ul { display: grid; gap: var(--abstand-4) 4px; }
+  figure :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  figcaption { display: grid; padding: var(--abstand-2) var(--seitenrand) 0; }
   @media (min-width: 40rem) {
     ul { grid-template-columns: repeat(6, 1fr); }
     li { grid-column: span 2; }
     li:nth-child(-n + 2) { grid-column: span 3; }
+    figcaption { padding-inline: var(--abstand-3); }
+    li:is(:nth-child(1), :nth-child(3)) figcaption { padding-left: var(--seitenrand); }
   }
 </style>

@@ -5,7 +5,7 @@ import { arten, istVergeben, lageText, wohnungen } from '../../lib/wohnungen';
 
 const anfragbar = wohnungen.filter((w) => !istVergeben(w));
 
-/** Phase 2: nur das Layout. Der Versand folgt in Phase 6 [E8]. */
+/** Demo ohne Versand [E8]. [OFFEN] Empfänger und Versandweg bestimmt die Bauherrschaft. */
 export default function Anfrage() {
   const gewaehlt = useStore($gewaehlt);
   const [id, setId] = useState('');
@@ -15,6 +15,7 @@ export default function Anfrage() {
 
   return (
     <form className="anfrage" onSubmit={(e) => e.preventDefault()}>
+      <p className="breit demo" data-demo><strong>Demo:</strong> Dieses Formular sendet noch nichts. Ihre Eingaben bleiben in diesem Browserfenster.</p>
       <label>
         Wohnung
         <select className="feld" value={id} onChange={(e) => setId(e.target.value)}>
@@ -34,8 +35,7 @@ export default function Anfrage() {
       <label>Name<input className="feld" name="name" autoComplete="name" /></label>
       <label>E-Mail<input className="feld" name="email" type="email" autoComplete="email" /></label>
       <label className="breit">Nachricht<textarea className="feld" name="nachricht" rows={4} /></label>
-      <p className="breit">Demo: Dieses Formular sendet noch nichts.</p>
-      <button className="knopf" disabled>Senden</button>
+      <button className="knopf" disabled>Senden (Demo)</button>
     </form>
   );
 }

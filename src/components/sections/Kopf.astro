@@ -1,14 +1,16 @@
 ---
+// Von Impressum und Datenschutz aus führen die Links auf die Startseite zurück.
+const start = Astro.url.pathname === '/' ? '' : '/';
 const links = [
-  ['#wohnungen', 'Wohnungen'],
-  ['#bilder', 'Bilder'],
-  ['#lage', 'Lage'],
-  ['#kontakt', 'Kontakt'],
+  [`${start}#wohnungen`, 'Wohnungen'],
+  [`${start}#bilder`, 'Bilder'],
+  [`${start}#lage`, 'Lage'],
+  [`${start}#kontakt`, 'Kontakt'],
 ];
 ---
 
 <header class="rahmen kopf">
-  <p><strong>Feldstrasse, Schönholzerswilen</strong></p>
+  <a class="name" href="/">Feldstrasse, Schönholzerswilen</a>
   <nav class="breit" aria-label="Hauptmenü">
     {links.map(([ziel, name]) => <a href={ziel}>{name}</a>)}
   </nav>
@@ -25,8 +27,10 @@ const links = [
 
 <style>
   .kopf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-2); }
-  nav a { display: inline-flex; align-items: center; min-height: var(--klick); padding-inline: var(--abstand-2); }
-  .breit { display: none; }
+  .name { display: inline-flex; align-items: center; min-height: var(--klick); font-weight: 640; text-decoration: none; }
+  nav a { display: inline-flex; align-items: center; min-height: var(--klick); padding-inline: var(--abstand-2); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .breit { display: none; margin-right: calc(-1 * var(--abstand-2)); }
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
   .schmal nav {

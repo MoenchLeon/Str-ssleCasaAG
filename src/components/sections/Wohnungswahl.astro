@@ -1,16 +1,19 @@
 ---
+import { getImage } from 'astro:assets';
 import ListeOderDetail from '../apartments/ListeOderDetail';
+import Modellbereich from '../apartments/Modellbereich';
+import modellbild from '../../assets/modell-standbild.png';
+import '../../styles/modell.css';
 import '../../styles/wohnungen.css';
+
+const bild = await getImage({ src: modellbild, format: 'webp', widths: [640, 960, 1280, modellbild.width] });
+const standbild = { src: bild.src, srcSet: bild.srcSet.attribute, width: modellbild.width, height: modellbild.height };
 ---
 
-<section id="wohnungen" class="rahmen wohnungswahl" aria-labelledby="wohnungen-titel">
+<section id="wohnungen" aria-labelledby="wohnungen-titel">
   <h2 id="wohnungen-titel" class="nur-vorlesen">Wohnung wählen</h2>
   <div class="wahl">
-    <div class="platzhalter modell">3D-Modell (Platzhalter)</div>
+    <Modellbereich client:load bild={standbild} />
     <ListeOderDetail client:load />
   </div>
 </section>
-
-<style>
-  .wohnungswahl { position: relative; padding-bottom: var(--abstand-5); }
-</style>

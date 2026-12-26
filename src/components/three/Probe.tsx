@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import type { Lage } from '../../lib/aufwand';
 import { $vorlage, kamerablatt, type Vorlage } from '../../lib/vorlagen';
+import { pruefblick, type Pruefblick } from '../../lib/pruefblick';
 import { JAHR, sonnenstand } from '../../lib/sonne';
 
 declare global {
@@ -13,6 +14,8 @@ declare global {
     __oeffnungen?: () => Lage[];
     /** Anzahl gezeichneter Bilder seit dem Start [B6]. */
     __bilder?: () => number;
+    /** Darstellung jeder Wohnung im Modell und Ort der Kamera [C5, C8, C9]. */
+    __pruefblick?: () => Pruefblick;
     /** Kamera einer Bildvorlage einstellen, siehe scripts/vorlagen.mjs. */
     __vorlage?: (v: Vorlage | null) => void;
     __kamerablatt?: (v: Vorlage) => object;
@@ -32,6 +35,7 @@ export default function Probe() {
         const { azimut, hoehenwinkel } = sonnenstand(v.zeit);
         return { ...kamerablatt(v), sonne: { ...v.zeit, jahr: JAHR, azimut: Math.round(azimut), hoehenwinkel: Math.round(hoehenwinkel) } };
       };
+      window.__pruefblick = () => pruefblick(scene, camera, gl.domElement);
       window.__aufwand = () => aufwand(gl, scene, camera);
       window.__oeffnungen = () => oeffnungslagen(scene);
       window.__messen = () => messe(scene);

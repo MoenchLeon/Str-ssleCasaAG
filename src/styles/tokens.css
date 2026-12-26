@@ -1,16 +1,22 @@
-/* Phase 2: Graustufen. Einzige Farben sind die Statusmarken. Design folgt in Phase 6. */
+/* Farben aus dem Bau: Putzweiss, Holz-Graubraun, Anthrazit. Einziger Akzent ist Blau, für Wahl und Handlung. */
 :root {
-  --papier: #ffffff;
-  --flaeche: #f2f2f2;
-  --platzhalter: #d9d9d9;
-  --linie: #b8b8b8;
-  --linie-bedienung: #767676;
-  --text: #1f1f1f;
-  --text-leise: #555555;
+  --papier: #fbfbfa;
+  --flaeche: #eeedea;
+  --linie: #d0ccc5;
+  --linie-bedienung: #7a7369;
+  --text: #2b2f33;
+  --text-leise: #5f5a53;
+  --holz: #7a6c5e;
+  --holz-hell: #d1ccc2;
+  --akzent: #1d5a87;
+  --akzent-dunkel: #13415f;
+  --akzent-hell: #e3ecf2;
 
   --status-frei: #2e7d32;
   --status-reserviert: #b26a00;
   --status-vergeben: #757575;
+
+  --schrift: 'Archivo', 'Archivo Ersatz', Arial, sans-serif;
 
   /* Modell, Phase 4. Herkunft jeder Farbe steht in MATERIAL.md. */
   --modell-himmel: #e6ecf0;
@@ -30,7 +36,7 @@
   --modell-rasen: #c3cfb2;
   --modell-platz: #d9d7d2;
   --modell-spielflaeche: #d6cbb4;
-  --modell-auswahl: #2f6f9f;
+  --modell-auswahl: #1d5a87;
   --modell-gelaende: #d3d6cc;
   --modell-strasse: #858585;
   --modell-nachbar: #bdbdbd;
@@ -42,7 +48,9 @@
   --abstand-3: 1rem;
   --abstand-4: 1.5rem;
   --abstand-5: 3rem;
+  --abstand-6: clamp(4rem, 9vw, 7.5rem);
   --seitenrand: clamp(1rem, 4vw, 3rem);
-  --inhalt: 84rem;
+  --inhalt: 90rem;
+  --lesen: 38rem;
   --klick: 44px;
 }

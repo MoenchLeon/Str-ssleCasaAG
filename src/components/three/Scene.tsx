@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useStore } from '@nanostores/react';
 import { Canvas } from '@react-three/fiber';
 import { $ansicht, $statusSichtbar, $stichtag, ANSICHTEN, type Ansicht } from '../../lib/ansichten';
@@ -18,7 +19,8 @@ import VorlagenKamera from './VorlagenKamera';
 
 const MIT_PROBE = import.meta.env.DEV || import.meta.env.MODE === 'test';
 
-export default function Scene() {
+/** Ohne eigene Kamera gilt die Ansicht der Prüfseite /modell. */
+export default function Scene({ kamera }: { kamera?: ReactNode }) {
   const ansicht = useStore($ansicht);
   const stichtag = useStore($stichtag);
   const status = useStore($statusSichtbar);
@@ -38,7 +40,7 @@ export default function Scene() {
         {status && !vorlage && <StatusMarks />}
       </group>
       <Lights zeit={vorlage?.zeit ?? STICHTAGE[stichtag]} bepflanzt={bepflanzt} />
-      {vorlage ? <VorlagenKamera vorlage={vorlage} /> : <CameraRig name={ansicht} />}
+      {vorlage ? <VorlagenKamera vorlage={vorlage} /> : (kamera ?? <CameraRig name={ansicht} />)}
       {MIT_PROBE && <Probe />}
     </Canvas>
   );

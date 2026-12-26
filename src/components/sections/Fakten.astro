@@ -5,14 +5,21 @@ const angebotText = arten.map((art) => (art === 'miete' ? 'zur Miete' : 'zum Kau
 ---
 
 <div class="rahmen fakten">
-  <h1>{haeuser.length} Häuser, {wohnungen.length} Wohnungen, {zimmerzahlen.join(' und ')} Zimmer</h1>
-  <p>Feldstrasse, 8577 Schönholzerswilen. Wohnungen {angebotText} [OFFEN].</p>
-  <p>
-    <strong data-zaehler>{anzahlFrei} von {wohnungen.length} frei</strong>
-    {angebot.statusIstBeispiel && <span class="leise">{' '}(Status sind Beispiele)</span>}
-  </p>
+  <h1>{haeuser.length} Häuser, <span>{wohnungen.length} Wohnungen,</span> <span>{zimmerzahlen.join(' und ')} Zimmer</span></h1>
+  <div>
+    <p>Feldstrasse, 8577 Schönholzerswilen. Wohnungen {angebotText} [OFFEN].</p>
+    <p>
+      <strong data-zaehler>{anzahlFrei} von {wohnungen.length} frei</strong>
+      {angebot.statusIstBeispiel && <span class="leise">{' '}(Status sind Beispiele)</span>}
+    </p>
+  </div>
 </div>
 
 <style>
-  .fakten { display: grid; gap: var(--abstand-2); padding-block: var(--abstand-4); }
+  .fakten { display: grid; gap: var(--abstand-3); padding-block: var(--abstand-4) var(--abstand-5); }
+  h1 span { white-space: nowrap; }
+  .fakten strong { font-size: 1.1875rem; }
+  @media (min-width: 64rem) {
+    .fakten { grid-template-columns: minmax(0, 1fr) calc(clamp(27rem, 38vw, 38rem) - var(--abstand-5) - var(--seitenrand)); align-items: end; gap: var(--abstand-5); padding-top: var(--abstand-4); }
+  }
 </style>

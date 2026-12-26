@@ -1,6 +1,7 @@
 ---
 import ModelView from '../three/ModelView';
 import '../../styles/wohnungen.css';
+import { HINWEIS } from '../../lib/hinweis';
 import { plan } from '../../lib/geometrie';
 
 const { bestehend, hellgrau } = plan.umgebung.nachbarn.annahme_hoehe;
@@ -12,7 +13,10 @@ const { bestehend, hellgrau } = plan.umgebung.nachbarn.annahme_hoehe;
     Gebäude nach Plan. Höhen der Nachbarhäuser [OFFEN]: einheitlich {bestehend} Meter angenommen, hellgraue Gebäude{' '}
     {hellgrau} Meter. Baumhöhen und mehrere Farben sind ebenfalls Annahmen [OFFEN], siehe MATERIAL.md.
   </p>
-  <ModelView client:only="react" />
+  <div data-visualisierung>
+    <ModelView client:only="react" />
+    <p class="hinweis" data-hinweis>{HINWEIS}</p>
+  </div>
 </section>
 
 <style is:global>

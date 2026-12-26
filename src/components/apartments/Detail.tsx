@@ -1,4 +1,5 @@
 import { ausrichtung, flaecheText, istVergeben, lageText, preise, type Wohnung } from '../../lib/wohnungen';
+import Grundriss from './Grundriss';
 import StatusMarke from './StatusMarke';
 
 export default function Detail({ w }: { w: Wohnung }) {
@@ -12,16 +13,18 @@ export default function Detail({ w }: { w: Wohnung }) {
 
   return (
     <article className="detail" aria-labelledby="detail-titel">
-      <p><a className="knopf" href="#wohnungen">‹ Zurück zur Liste</a></p>
-      <h3 id="detail-titel" tabIndex={-1}>Wohnung {w.id}</h3>
-      <p>{lageText(w)}</p>
-      <StatusMarke status={w.status} />
-      <div className="platzhalter grundriss">Grundriss {w.id} (Platzhalter)</div>
+      <p><a className="knopf" href="#wohnungen">Zurück zur Liste</a></p>
+      <header>
+        <h3 id="detail-titel" tabIndex={-1}>Wohnung {w.id}</h3>
+        <p>{lageText(w)}</p>
+        <StatusMarke status={w.status} />
+      </header>
+      <Grundriss w={w} />
       <dl className="werte">
         {werte.map(([name, wert]) => <div key={name}><dt>{name}</dt><dd>{wert}</dd></div>)}
         {preise(w).map((p) => <div key={p.art} data-preis><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
       </dl>
-      <h4 style={{ margin: 0 }}>Räume</h4>
+      <h4>Räume</h4>
       <dl className="werte">
         {raeume.map(([name, wert]) => <div key={name}><dt>{name}</dt><dd>{flaecheText(wert)}</dd></div>)}
       </dl>

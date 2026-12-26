@@ -1,13 +1,14 @@
 // Lage jeder Wohnung im Modell: Hüllkörper für Klick und Auswahl, Orte der Statuszeichen.
 import type { BufferGeometry } from 'three';
 import { oberkante } from './gebaeude';
-import { HAEUSER, typ, type Haus, type Punkt } from './geometrie';
+import { HAEUSER, nachLage, typ, y, type Haus, type Punkt } from './geometrie';
 import { platte, prisma } from './koerper';
 import { haeuser, wohnungen, type Wohnung } from './wohnungen';
 
 const { grundriss: g, dach } = typ;
 const LUFT = 0.06; // Abstand vor der Fassade, damit die Auswahl nicht mit der Wand flackert
 const ZEICHEN = { u: 8.4, abstand: 0.9, ueberBoden: 1.6 };
+const BLICK = { weit: 38, quer: 20, hoch: 14 };
 const geschoss = typ.geschosse.hoehe.wert;
 const STOCK: Record<string, number> = { Erdgeschoss: 0, '1. Obergeschoss': 1, '2. Obergeschoss': 2, Dachgeschoss: 3 };
 const DACHGESCHOSS = 3;
@@ -44,6 +45,16 @@ export function wohnkoerper(haus: Haus, w: Wohnung): BufferGeometry {
   const profil: Punkt[] = [[tief, boden], [2 * first - tief, boden], [first, oberkante(first) + ueber]];
   const ende = dach.laenge.wert / 2 + LUFT;
   return prisma(profil, s === 1 ? 0 : -ende, s === 1 ? ende : 0);
+}
+
+/** Blick auf die Seite mit dem Aussenplatz einer Wohnung, in Szenenkoordinaten. */
+export function wohnungsblick(w: Wohnung): { ziel: [number, number, number]; ort: [number, number, number] } {
+  const haus = nameVon[w.haus]!;
+  const s = seite(haus, w);
+  const h = y(haus.eg) + (STOCK[w.geschoss]! + 0.5) * geschoss;
+  const giebel = STOCK[w.geschoss] === DACHGESCHOSS;
+  const [ziel, ort] = [[s * ZEICHEN.u, 0], giebel ? [s * BLICK.weit, -BLICK.quer] : [s * BLICK.quer, -BLICK.weit]].map(([u = 0, v = 0]) => nachLage(haus, u, v));
+  return { ziel: [ziel![0], h, -ziel![1]], ort: [ort![0], h + BLICK.hoch, -ort![1]] };
 }
 
 /** Zeichen vor beiden Längsfassaden, zwischen den Fenstern. */
