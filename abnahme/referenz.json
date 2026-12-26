@@ -1,0 +1,262 @@
+{
+ "sued.laenge": {
+  "soll": 27.2,
+  "tol": 0.05,
+  "quelle": "S.6"
+ },
+ "sued.tiefe": {
+  "soll": 12.8,
+  "tol": 0.05,
+  "quelle": "S.2, Vektormessung S.6"
+ },
+ "sued.drehung": {
+  "soll": 9.16,
+  "tol": 0.2,
+  "quelle": "Vektormessung S.2"
+ },
+ "sued.eg": {
+  "soll": 563.8,
+  "tol": 0.02,
+  "quelle": "S.5"
+ },
+ "sued.first": {
+  "soll": 577.04,
+  "tol": 0.05,
+  "quelle": "S.10, Traufkote + 4.49"
+ },
+ "sued.dach": {
+  "soll": 39,
+  "tol": 0.2,
+  "quelle": "S.10"
+ },
+ "sued.geschosshoehe": {
+  "soll": 2.75,
+  "tol": 0.02,
+  "quelle": "S.10"
+ },
+ "sued.wohnungen": {
+  "soll": 8,
+  "tol": 0,
+  "quelle": "S.5-7"
+ },
+ "sued.balkone": {
+  "soll": 4,
+  "tol": 0,
+  "quelle": "S.6"
+ },
+ "sued.loggien": {
+  "soll": 2,
+  "tol": 0,
+  "quelle": "S.7"
+ },
+ "nord.laenge": {
+  "soll": 27.2,
+  "tol": 0.05,
+  "quelle": "S.6"
+ },
+ "nord.tiefe": {
+  "soll": 12.8,
+  "tol": 0.05,
+  "quelle": "S.2, Vektormessung S.6"
+ },
+ "nord.drehung": {
+  "soll": 18.38,
+  "tol": 0.2,
+  "quelle": "Vektormessung S.2"
+ },
+ "nord.eg": {
+  "soll": 562.5,
+  "tol": 0.02,
+  "quelle": "S.5"
+ },
+ "nord.first": {
+  "soll": 575.74,
+  "tol": 0.05,
+  "quelle": "S.10, Traufkote + 4.49"
+ },
+ "nord.dach": {
+  "soll": 39,
+  "tol": 0.2,
+  "quelle": "S.10"
+ },
+ "nord.geschosshoehe": {
+  "soll": 2.75,
+  "tol": 0.02,
+  "quelle": "S.10"
+ },
+ "nord.wohnungen": {
+  "soll": 8,
+  "tol": 0,
+  "quelle": "S.5-7"
+ },
+ "nord.balkone": {
+  "soll": 4,
+  "tol": 0,
+  "quelle": "S.6"
+ },
+ "nord.loggien": {
+  "soll": 2,
+  "tol": 0,
+  "quelle": "S.7"
+ },
+ "sued.balkonseite": {
+  "soll": "sued",
+  "tol": 0,
+  "quelle": "S.6"
+ },
+ "nord.balkonseite": {
+  "soll": "nord",
+  "tol": 0,
+  "quelle": "S.6"
+ },
+ "nord.ost": {
+  "soll": 3.42,
+  "tol": 0.1,
+  "quelle": "Vektormessung S.2 und 6"
+ },
+ "nord.nord": {
+  "soll": 19.87,
+  "tol": 0.1,
+  "quelle": "Vektormessung S.2 und 6"
+ },
+ "sued.fassade_sued.fenster": {
+  "soll": 12,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "sued.fassade_sued.balkontueren": {
+  "soll": 6,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "sued.fassade_sued.lukarnen": {
+  "soll": 2,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "sued.fassade_sued.dachfenster": {
+  "soll": 4,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "nord.fassade_nord.fenster": {
+  "soll": 12,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "nord.fassade_nord.balkontueren": {
+  "soll": 6,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "nord.fassade_nord.lukarnen": {
+  "soll": 2,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "nord.fassade_nord.dachfenster": {
+  "soll": 4,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "sued.fassade_nord.fenster": {
+  "soll": 20,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "sued.fassade_nord.hauseingaenge": {
+  "soll": 1,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "sued.fassade_nord.lukarnen": {
+  "soll": 2,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "sued.fassade_nord.dachfenster": {
+  "soll": 1,
+  "tol": 0,
+  "quelle": "S.10"
+ },
+ "nord.fassade_sued.fenster": {
+  "soll": 20,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "nord.fassade_sued.hauseingaenge": {
+  "soll": 1,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "nord.fassade_sued.lukarnen": {
+  "soll": 2,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "nord.fassade_sued.dachfenster": {
+  "soll": 1,
+  "tol": 0,
+  "quelle": "S.9"
+ },
+ "sued.fassade_ost.fenster": {
+  "soll": 6,
+  "tol": 0,
+  "quelle": "S.6, 9"
+ },
+ "sued.fassade_west.fenster": {
+  "soll": 6,
+  "tol": 0,
+  "quelle": "S.6, 9"
+ },
+ "nord.fassade_ost.fenster": {
+  "soll": 6,
+  "tol": 0,
+  "quelle": "S.6, 9"
+ },
+ "nord.fassade_west.fenster": {
+  "soll": 6,
+  "tol": 0,
+  "quelle": "S.6, 9"
+ },
+ "baeume.maxhoehe": {
+  "max": 5,
+  "quelle": "Eigener Zielwert"
+ },
+ "web.dreidmb": {
+  "max": 3,
+  "quelle": "Khronos, Google"
+ },
+ "web.dreiecke": {
+  "max": 150000,
+  "quelle": "Khronos"
+ },
+ "web.drawcalls": {
+  "max": 100,
+  "quelle": "Khronos"
+ },
+ "web.textur": {
+  "max": 2048,
+  "quelle": "Khronos"
+ },
+ "web.startjs": {
+  "max": 100,
+  "quelle": "Eigener Zielwert, KB"
+ },
+ "web.hero": {
+  "max": 250,
+  "quelle": "Eigener Zielwert, KB"
+ },
+ "web.lcp": {
+  "max": 2.5,
+  "quelle": "web.dev"
+ },
+ "web.cls": {
+  "max": 0.1,
+  "quelle": "web.dev"
+ },
+ "web.tbt": {
+  "max": 200,
+  "quelle": "Labor-Ersatz für INP"
+ }
+}

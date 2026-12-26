@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/abnahme/checkliste.json)",
+      "Write(/abnahme/checkliste.json)",
+      "Edit(/abnahme/referenz.json)",
+      "Write(/abnahme/referenz.json)",
+      "Edit(/abnahme/vergleiche.mjs)",
+      "Write(/abnahme/vergleiche.mjs)",
+      "Edit(/abnahme/pruefe-plan.mjs)",
+      "Write(/abnahme/pruefe-plan.mjs)"
+    ]
+  }
+}

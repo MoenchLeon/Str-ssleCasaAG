@@ -1,0 +1,479 @@
+[
+ {
+  "id": "A1",
+  "fehler": "Baukörper hat falsche Masse",
+  "soll": "27.20 x 12.80 m pro Haus, max. 5 cm Abweichung",
+  "quelle": "P",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "npm run abnahme, sued/nord.laenge und .tiefe"
+ },
+ {
+  "id": "A2",
+  "fehler": "Häuser stehen falsch zueinander",
+  "soll": "Haus Nord 9.2 Grad gegen Haus Süd gedreht, Mitte 3.42 m östlich und 19.87 m nördlich",
+  "quelle": "P",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "npm run abnahme, nord.ost, nord.nord"
+ },
+ {
+  "id": "A3",
+  "fehler": "Norden falsch, dadurch falsche Sonne",
+  "soll": "Haus Süd 9.16 und Haus Nord 18.38 Grad im Uhrzeigersinn gegen Norden",
+  "quelle": "P",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "npm run abnahme, sued/nord.drehung"
+ },
+ {
+  "id": "A4",
+  "fehler": "Höhen, Dachneigung oder Gelände falsch",
+  "soll": "First 577.04 und 575.74, EG 563.80 und 562.50, Dach 39 Grad",
+  "quelle": "P",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "npm run abnahme, first, eg, dach"
+ },
+ {
+  "id": "A5",
+  "fehler": "Fenster, Türen oder Lukarnen fehlen oder sind erfunden",
+  "soll": "Anzahl pro Fassade gemäss referenz.json",
+  "quelle": "P",
+  "phase": "04",
+  "art": "auto",
+  "nachweis": "npm run abnahme, alle Zählwerte"
+ },
+ {
+  "id": "A6",
+  "fehler": "Balkone auf der falschen Seite",
+  "soll": "Haus Süd nach Süden, Haus Nord nach Norden",
+  "quelle": "P",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "npm run abnahme, balkonseite"
+ },
+ {
+  "id": "A7",
+  "fehler": "Fassade wirkt ähnlich, stimmt aber nicht",
+  "soll": "Überlagerung mit Planseite 9 und 10, max. 10 cm Versatz an Öffnungen",
+  "quelle": "P",
+  "phase": "04",
+  "art": "sicht",
+  "nachweis": "abnahme/ergebnis/overlay-*.png, 8 Bilder"
+ },
+ {
+  "id": "A8",
+  "fehler": "Nachbarhäuser und Strasse weggelassen",
+  "soll": "Umgebung gemäss Planseite 2 vorhanden, vereinfacht",
+  "quelle": "DL",
+  "phase": "03",
+  "art": "sicht",
+  "nachweis": "Screenshot Vogelperspektive neben Planseite 2"
+ },
+ {
+  "id": "A9",
+  "fehler": "Zu alte oder erfundene Bäume",
+  "soll": "Standorte nach Planseite 5, junge Pflanzung max. 5 m hoch",
+  "quelle": "DL",
+  "phase": "04",
+  "art": "auto",
+  "nachweis": "npm run abnahme, baeume.maxhoehe"
+ },
+ {
+  "id": "A10",
+  "fehler": "Material gezeigt, das nicht feststeht",
+  "soll": "Nur Planangaben, Annahmen in MATERIAL.md als [OFFEN]",
+  "quelle": "DL",
+  "phase": "04",
+  "art": "sicht",
+  "nachweis": "MATERIAL.md gegen Planseite 9 und 10"
+ },
+ {
+  "id": "A11",
+  "fehler": "Unnatürliche Kamera schmeichelt dem Bau",
+  "soll": "Aussenbilder auf 1.60 m Augenhöhe, 28 bis 35 mm; Luftbild als solches benannt",
+  "quelle": "DL",
+  "phase": "05",
+  "art": "auto",
+  "nachweis": "renders/kameras.json"
+ },
+ {
+  "id": "A12",
+  "fehler": "KI-Bild verändert das Gebäude",
+  "soll": "Öffnungen, Dach und Balkone gleich wie Vorlage",
+  "quelle": "EZ",
+  "phase": "05",
+  "art": "sicht",
+  "nachweis": "abnahme/ergebnis/ki-bilder.md"
+ },
+ {
+  "id": "A13",
+  "fehler": "Besucher hält Visualisierung für Realität",
+  "soll": "Hinweis direkt bei jedem Bild und beim Modell",
+  "quelle": "DL",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: jedes Bild mit data-visualisierung hat sichtbaren Hinweis"
+ },
+ {
+  "id": "A14",
+  "fehler": "Falsche Wohnungsdaten",
+  "soll": "16 Wohnungen, alle Werte wie im PDF",
+  "quelle": "P",
+  "phase": "01",
+  "art": "auto",
+  "nachweis": "Vitest: apartments.json gegen Text aus dem PDF"
+ },
+ {
+  "id": "B1",
+  "fehler": "3D-Teil zu schwer",
+  "soll": "Alles für 3D zusammen max. 3 MB, eigenes Ziel 1 MB",
+  "quelle": "KH,GO",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "npm run abnahme, web.dreidmb"
+ },
+ {
+  "id": "B2",
+  "fehler": "Zu viele Dreiecke",
+  "soll": "max. 150 000",
+  "quelle": "KH",
+  "phase": "04",
+  "art": "auto",
+  "nachweis": "npm run abnahme, web.dreiecke"
+ },
+ {
+  "id": "B3",
+  "fehler": "Zu viele Draw Calls",
+  "soll": "max. 100 inklusive Schatten",
+  "quelle": "KH,R3",
+  "phase": "04",
+  "art": "auto",
+  "nachweis": "npm run abnahme, web.drawcalls"
+ },
+ {
+  "id": "B4",
+  "fehler": "Zu grosse Texturen",
+  "soll": "max. 2048 px Kantenlänge",
+  "quelle": "KH",
+  "phase": "04",
+  "art": "auto",
+  "nachweis": "npm run abnahme, web.textur"
+ },
+ {
+  "id": "B5",
+  "fehler": "Hunderte Latten und Fenster als Einzelobjekte",
+  "soll": "Wiederholte Teile als Instanzen",
+  "quelle": "R3,MD",
+  "phase": "04",
+  "art": "auto",
+  "nachweis": "Vitest: Anzahl Meshes in der Szene max. 80"
+ },
+ {
+  "id": "B6",
+  "fehler": "Rendert dauernd, Handy wird heiss",
+  "soll": "Nur bei Änderung rendern",
+  "quelle": "R3",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "Playwright: Bildzähler bleibt 3 s im Ruhezustand gleich"
+ },
+ {
+  "id": "B7",
+  "fehler": "Zu hohe Auflösung auf Retina-Displays",
+  "soll": "Pixeldichte 1 bis 2, sinkt bei Bewegung",
+  "quelle": "R3,MD",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "Playwright: Canvasgrösse bei Pixeldichte 3"
+ },
+ {
+  "id": "B8",
+  "fehler": "3D blockiert den Seitenstart",
+  "soll": "3D lädt erst nahe am Sichtbereich, vorher Standbild",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: kein three-Paket vor dem Scrollen"
+ },
+ {
+  "id": "B9",
+  "fehler": "Zu viel JavaScript am Anfang",
+  "soll": "max. 100 KB komprimiert ohne 3D",
+  "quelle": "EZ",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "npm run abnahme, web.startjs"
+ },
+ {
+  "id": "B10",
+  "fehler": "Riesige Bilder",
+  "soll": "AVIF oder WebP, mehrere Grössen, Hero max. 250 KB auf dem Handy",
+  "quelle": "EZ",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "npm run abnahme, web.hero"
+ },
+ {
+  "id": "B11",
+  "fehler": "Seite erscheint langsam",
+  "soll": "LCP max. 2.5 s",
+  "quelle": "WV",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "Lighthouse mobil, Median aus 3"
+ },
+ {
+  "id": "B12",
+  "fehler": "Layout springt",
+  "soll": "CLS max. 0.1",
+  "quelle": "WV",
+  "phase": "02",
+  "art": "auto",
+  "nachweis": "Lighthouse mobil, Median aus 3"
+ },
+ {
+  "id": "B13",
+  "fehler": "Seite reagiert träge",
+  "soll": "Labor: TBT max. 200 ms, live: INP max. 200 ms",
+  "quelle": "WV",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "Lighthouse mobil, Median aus 3"
+ },
+ {
+  "id": "B14",
+  "fehler": "Ruckelt auf echten Handys",
+  "soll": "min. 30 Bilder/s beim Drehen",
+  "quelle": "EZ",
+  "phase": "07",
+  "art": "mensch",
+  "nachweis": "Du testest auf 1 iPhone und 1 Android"
+ },
+ {
+  "id": "B15",
+  "fehler": "Speicher wächst, Tab stürzt ab",
+  "soll": "Nach 20 Wohnungswechseln keine zusätzlichen Geometrien und Texturen",
+  "quelle": "MD",
+  "phase": "07",
+  "art": "auto",
+  "nachweis": "Playwright: renderer.info.memory vorher und nachher"
+ },
+ {
+  "id": "C1",
+  "fehler": "Ohne WebGL leere Seite",
+  "soll": "Liste und Grundrisse funktionieren ohne 3D",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright mit abgeschaltetem WebGL"
+ },
+ {
+  "id": "C2",
+  "fehler": "3D-Kontext geht verloren, schwarze Fläche",
+  "soll": "Standbild plus Knopf zum Neuladen",
+  "quelle": "MD",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright mit WEBGL_lose_context"
+ },
+ {
+  "id": "C3",
+  "fehler": "Modell fängt das Scrollen auf dem Handy ab",
+  "soll": "Ein Finger scrollt die Seite, Modell erst nach Antippen",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "mensch",
+  "nachweis": "Playwright-Touchtest, dazu dein Handytest"
+ },
+ {
+  "id": "C4",
+  "fehler": "Nur mit Maus bedienbar",
+  "soll": "Alles per Tastatur, Fokus sichtbar",
+  "quelle": "WC",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: Wohnung nur mit Tastatur wählen"
+ },
+ {
+  "id": "C5",
+  "fehler": "Drehen nur durch Ziehen möglich",
+  "soll": "Knöpfe für drehen, zoomen, zurücksetzen",
+  "quelle": "WC",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: Kamera ändert sich per Klick"
+ },
+ {
+  "id": "C6",
+  "fehler": "Zu kleine Klickflächen",
+  "soll": "min. 44 x 44 px (WCAG AA verlangt 24)",
+  "quelle": "WC",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: Masse aller Bedienelemente"
+ },
+ {
+  "id": "C7",
+  "fehler": "Schlechter Kontrast",
+  "soll": "Text min. 4.5 zu 1",
+  "quelle": "WC",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "axe ohne Verstösse"
+ },
+ {
+  "id": "C8",
+  "fehler": "Bewegung macht Besuchern übel",
+  "soll": "Keine Kamerafahrt bei prefers-reduced-motion",
+  "quelle": "WC",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright mit reduzierter Bewegung"
+ },
+ {
+  "id": "C9",
+  "fehler": "Liste und Modell zeigen Verschiedenes",
+  "soll": "Ein gemeinsamer Zustand für beide",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: alle 16 Wohnungen in beide Richtungen"
+ },
+ {
+  "id": "C10",
+  "fehler": "Auf dem Handy kaputt",
+  "soll": "Kein Querscrollen bei 360, 390, 768, 1440 px",
+  "quelle": "EZ",
+  "phase": "02",
+  "art": "auto",
+  "nachweis": "Playwright: Seitenbreite plus Screenshots"
+ },
+ {
+  "id": "C11",
+  "fehler": "Schön, aber Besucher finden nichts",
+  "soll": "Zuerst Nutzerziele und Layout, Freigabe vor dem Design",
+  "quelle": "EZ",
+  "phase": "02",
+  "art": "mensch",
+  "nachweis": "docs/LAYOUT.md, von dir freigegeben"
+ },
+ {
+  "id": "D1",
+  "fehler": "Alles in einer HTML-Datei",
+  "soll": "Max. 200 Zeilen pro Datei, Struktur nach CLAUDE.md",
+  "quelle": "EZ",
+  "phase": "00",
+  "art": "auto",
+  "nachweis": "npm run pruefe:struktur"
+ },
+ {
+  "id": "D2",
+  "fehler": "Masse und Preise im Code verstreut",
+  "soll": "Nur in src/data",
+  "quelle": "EZ",
+  "phase": "00",
+  "art": "auto",
+  "nachweis": "npm run pruefe:struktur"
+ },
+ {
+  "id": "D3",
+  "fehler": "Zwei Häuser, zweimal Code",
+  "soll": "Eine Haus-Komponente mit Parametern",
+  "quelle": "EZ",
+  "phase": "03",
+  "art": "auto",
+  "nachweis": "npm run pruefe:struktur: genau eine House.tsx"
+ },
+ {
+  "id": "D4",
+  "fehler": "Versionen passen nicht zusammen",
+  "soll": "Exakt fixierte, getestete Versionen",
+  "quelle": "EZ",
+  "phase": "00",
+  "art": "auto",
+  "nachweis": "npm ci, astro check, astro build ohne Fehler"
+ },
+ {
+  "id": "D5",
+  "fehler": "KI schwächt Tests ab, statt Fehler zu beheben",
+  "soll": "Die 4 geschützten Dateien in abnahme bleiben unverändert",
+  "quelle": "EZ",
+  "phase": "00",
+  "art": "auto",
+  "nachweis": "git diff gegen Tag start für die 4 geschützten Dateien, siehe Phase 8"
+ },
+ {
+  "id": "E1",
+  "fehler": "Impressum fehlt",
+  "soll": "Name und Kontaktadresse vollständig",
+  "quelle": "UW",
+  "phase": "06",
+  "art": "mensch",
+  "nachweis": "Seite vorhanden, Angaben von Bauherrschaft bestätigt"
+ },
+ {
+  "id": "E2",
+  "fehler": "Datenschutzerklärung fehlt",
+  "soll": "Eigene Seite, im Fuss verlinkt",
+  "quelle": "KM",
+  "phase": "06",
+  "art": "mensch",
+  "nachweis": "Seite vorhanden, Text rechtlich geprüft"
+ },
+ {
+  "id": "E3",
+  "fehler": "Erfundene Angaben oder Preise",
+  "soll": "Fehlendes heisst [OFFEN]",
+  "quelle": "EZ",
+  "phase": "00",
+  "art": "auto",
+  "nachweis": "Liste aller [OFFEN] in BEWEIS.md"
+ },
+ {
+  "id": "E4",
+  "fehler": "Veröffentlicht ohne Erlaubnis",
+  "soll": "Schriftliches OK von Bauherrschaft und Architekt",
+  "quelle": "EZ",
+  "phase": "08",
+  "art": "mensch",
+  "nachweis": "Mail abgelegt; bis dahin noindex"
+ },
+ {
+  "id": "E5",
+  "fehler": "Sicherheitsrelevante Pläne online",
+  "soll": "Kein Original-PDF, kein Schutzraum, keine Technik",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Suche im Ordner dist"
+ },
+ {
+  "id": "E6",
+  "fehler": "Schriften oder Karten laden von Dritten",
+  "soll": "Keine fremden Server vor Einwilligung",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Playwright: Netzwerkanfragen"
+ },
+ {
+  "id": "E7",
+  "fehler": "Schlecht auffindbar oder teilbar",
+  "soll": "Titel, Beschreibung, Vorschaubild, sinnvolle Alt-Texte",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "auto",
+  "nachweis": "Lighthouse SEO min. 95"
+ },
+ {
+  "id": "E8",
+  "fehler": "Formular tut nur so, als würde es senden",
+  "soll": "Echter Versand getestet oder klar als Demo gekennzeichnet",
+  "quelle": "EZ",
+  "phase": "06",
+  "art": "mensch",
+  "nachweis": "Testanfrage kommt an"
+ }
+]
