@@ -4,7 +4,7 @@ import { BLATT, HAEUSER, nachHaus, nachLage, plan, punkte, typ, y, type Haus, ty
 import { abstand, abstandZurKante, enthaelt, kanten, schneide, schwerpunkt, verfeinere, type Dreieck } from './flaeche';
 import { nischen, paar } from './gebaeude';
 import type { BufferGeometry } from 'three';
-import { ausDreiecken } from './koerper';
+import { ausDreiecken, rechteck } from './koerper';
 
 const { terrain, einfahrt, umgebung, parzelle, bepflanzung } = plan;
 
@@ -55,12 +55,13 @@ function grund(p: Punkt) {
   return ebene(p) + summe / gewicht;
 }
 
+const laibung = typ.oeffnungen.laibung.wert; // die Türen liegen so weit in der Wand
 /** Flächen auf Höhe Boden EG: beide Sitzplätze und der Platz unter dem Vordach. */
 const ebenerdig = Object.fromEntries(Object.values(HAEUSER).map((h) => {
   const { vordach, seitenwand } = h.eingang;
   const [v0, v1] = paar(typ.grundriss.vorsprung_eingangsseite.wert.v);
   return [h.name, [
-    ...nischen.map((n) => ({ u: [n.seite * n.u[0], n.seite * n.u[1]].sort((a, b) => a - b) as [number, number], v: n.v })),
+    ...nischen.map((n) => ({ u: [n.seite * (n.u[0] - laibung), n.seite * n.u[1]].sort((a, b) => a - b) as [number, number], v: [n.v[0], n.v[1] + laibung] as const })),
     { u: [vordach.u0, vordach.u1] as const, v: [v0, v1 + seitenwand.laenge] as const },
   ]];
 }));
@@ -125,6 +126,9 @@ function zielgroesse(d: Dreieck, laengste: number) {
 }
 
 const PARZELLE = punkte(parzelle.ecken.wert);
+/** Kanten der ebenerdigen Flächen, damit das Netz dort sauber knickt. */
+const EBENERDIG = Object.values(HAEUSER).flatMap((h) => ebenerdig[h.name]!.map(({ u, v }) => rechteck(u, v).map((p) => nachLage(h, ...p))));
+const SPIEL = punkte(plan.hof.spielflaeche);
 const GRUEN = bepflanzung.gruenflaechen.map(punkte);
 
 /** Belag nach Planseite 5: Grünfläche oder befestigt innerhalb der Parzelle, sonst Umgebung. */
@@ -132,6 +136,7 @@ function belag(m: Punkt) {
   if (enthaelt(RAMPE, m)) return 'rampe';
   if (STRASSEN.some((p) => enthaelt(p, m))) return 'strasse';
   if (GRUEN.some((p) => enthaelt(p, m))) return 'rasen';
+  if (enthaelt(SPIEL, m)) return 'spiel';
   return enthaelt(PARZELLE, m) ? 'platz' : 'wiese';
 }
 
@@ -139,8 +144,8 @@ function belag(m: Punkt) {
 export function gelaendenetz() {
   const [w, s, o, n] = BLATT;
   const start: Dreieck[] = [[[w, s], [o, s], [o, n]], [[w, s], [o, n], [w, n]]];
-  const teile = { wiese: [] as number[], rasen: [] as number[], platz: [] as number[], strasse: [] as number[], rampe: [] as number[], mauer: [] as number[], tor: [] as number[] };
-  for (const d of schneide(verfeinere(start, zielgroesse), [RAMPE, ...STRASSEN, PARZELLE, ...GRUEN])) {
+  const teile = { wiese: [] as number[], rasen: [] as number[], platz: [] as number[], spiel: [] as number[], strasse: [] as number[], rampe: [] as number[], mauer: [] as number[], tor: [] as number[] };
+  for (const d of schneide(verfeinere(start, zielgroesse), [RAMPE, ...STRASSEN, PARZELLE, SPIEL, ...GRUEN, ...EBENERDIG])) {
     const art = belag(schwerpunkt(d));
     for (const p of d) teile[art].push(p[0], y(art === 'rampe' ? rampenhoehe(p) : hoehe(p)), -p[1]);
   }

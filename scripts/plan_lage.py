@@ -74,6 +74,25 @@ def gruen(doc):
     baeume = sorted(({"ort": o, "krone": d} for d, o in pflanzen if d > 1.2), key=lambda b: -b["krone"])
     return {"baeume": baeume, "straeucher": [{"ort": o, "krone": d} for d, o in pflanzen if d <= 1.2], "gruenflaechen": flaechen}
 
+GRAU = (.62, .62, .62)
+MOEBEL = {"baenke": [(183, 521, 247, 546), (326, 628, 386, 653), (393, 628, 453, 653), (461, 628, 521, 653)], "tisch": [(664, 663, 713, 728)]}
+SPIELFLAECHE = [(713.6, 667.7), (731.8, 679.9), (789.4, 689.3), (1012.1, 689.3), (1040.3, 661.1), (1077.4, 661.1), (1077.4, 768.5), (1041.4, 768.5), (1015.9, 743.1), (763.4, 743.1), (713.6, 766.9)]
+
+def hof(doc):
+    """Bänke, Tisch und Spielfläche im Hof (Seite 5). Die Suchfenster und Ecken sind in Punkten des Blatts abgelesen."""
+    k = PT * 100; z = doc[4].get_drawings(); aus = {}
+    for name, fenster in MOEBEL.items():
+        aus[name] = []
+        for x0, y0, x1, y1 in fenster:
+            r = [g["rect"] for g in z if farbe(g.get("color")) == GRAU and g["rect"].x0 >= x0 and g["rect"].x1 <= x1 and g["rect"].y0 >= y0 and g["rect"].y1 <= y1]
+            if len(r) < 20: raise SystemExit(f"{name}: Möbel im Fenster {x0} {y0} nicht gefunden")
+            a, b, c, d = min(q.x0 for q in r), min(q.y0 for q in r), max(q.x1 for q in r), max(q.y1 for q in r)
+            aus[name].append([welt_s5((x * k, y * k)) for x, y in ((a, b), (c, b), (c, d), (a, d))])
+    enden = [(p.x, p.y) for g in z for i in g["items"] if i[0] == "l" for p in i[1:3]]
+    genau = [min(enden, key=lambda e: math.dist(e, p)) for p in SPIELFLAECHE]
+    if max(math.dist(a, b) for a, b in zip(genau, SPIELFLAECHE)) > 2: raise SystemExit(f"Spielfläche nicht im PDF: {genau}")
+    return {**aus, "spielflaeche": [welt_s5((x * k, y * k)) for x, y in genau]}
+
 def rand_west(doc):
     f = next(f for f in gruen(doc)["gruenflaechen"] if [19.28, 16.1] in f)
     i, j = f.index([17.88, 19.97]), f.index([19.28, 16.1])

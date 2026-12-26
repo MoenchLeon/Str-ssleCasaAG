@@ -1,0 +1,7 @@
+[
+ { "name": "01-strasse", "titel": "Haus Süd von Südwesten, Seite Feldstrasse", "stand": "gelaende", "ort": [-11.5, -26], "blick": [-0.4, 0], "augenhoehe": 1.6, "brennweite": 28, "horizont": 0.36, "zeit": { "monat": 6, "tag": 21, "stunde": 11 } },
+ { "name": "02-hof", "titel": "Hof zwischen den Häusern, Blick nach Osten", "stand": "gelaende", "ort": [-11, 13], "blick": [8, 9.7], "augenhoehe": 1.6, "brennweite": 28, "horizont": 0.33, "zeit": { "monat": 6, "tag": 21, "stunde": 13 } },
+ { "name": "03-balkon", "titel": "Haus Süd, Balkon 2. Obergeschoss, Blick nach Süden", "stand": "2OG", "haus": "sued", "ort_uv": [13, -3.8], "blick_uv": [10, -13], "augenhoehe": 1.6, "brennweite": 28, "horizont": 0.6, "zeit": { "monat": 6, "tag": 21, "stunde": 13 } },
+ { "name": "04-nord", "titel": "Haus Nord von Nordwesten", "stand": "gelaende", "ort": [-13, 45], "blick": [1.5, 21], "augenhoehe": 1.6, "brennweite": 28, "horizont": 0.2, "zeit": { "monat": 6, "tag": 21, "stunde": 12 } },
+ { "name": "05-luft", "titel": "Luftbild von Südosten", "stand": "luft", "ort": [44, -56], "hoehe": 36, "blick": [3, 8], "brennweite": 35, "horizont": 1.18, "zeit": { "monat": 6, "tag": 21, "stunde": 11 } }
+]

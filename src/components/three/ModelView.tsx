@@ -4,6 +4,7 @@ import { $gewaehlt } from '../../lib/auswahl';
 import { STICHTAGE, type Stichtag } from '../../lib/sonne';
 import { STATUS } from '../../lib/status';
 import { angebot, erlaubteZeichen, lageText, wohnungen } from '../../lib/wohnungen';
+import { $vorlage } from '../../lib/vorlagen';
 import StatusMarke from '../apartments/StatusMarke';
 import Scene from './Scene';
 
@@ -41,6 +42,7 @@ export default function ModelView() {
   const ansicht = useStore($ansicht);
   const stichtag = useStore($stichtag);
   const status = useStore($statusSichtbar);
+  const vorlage = useStore($vorlage);
   const gewaehlt = useStore($gewaehlt);
   const wohnung = wohnungen.find((w) => w.id === gewaehlt);
   return (
@@ -52,7 +54,7 @@ export default function ModelView() {
       </div>
       <div className="modell-flaeche">
         <Scene />
-        {status && <Legende />}
+        {status && !vorlage && <Legende />}
       </div>
       <p className="modell-auswahl" aria-live="polite" data-auswahl={wohnung?.id}>
         {wohnung ? <><strong>{wohnung.id}</strong> {lageText(wohnung)} <StatusMarke status={wohnung.status} /></> : 'Wohnung im Modell anklicken.'}

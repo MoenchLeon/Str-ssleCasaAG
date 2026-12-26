@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import type { Lage } from '../../lib/aufwand';
+import { $vorlage, kamerablatt, type Vorlage } from '../../lib/vorlagen';
+import { JAHR, sonnenstand } from '../../lib/sonne';
 
 declare global {
   interface Window {
@@ -11,6 +13,9 @@ declare global {
     __oeffnungen?: () => Lage[];
     /** Anzahl gezeichneter Bilder seit dem Start [B6]. */
     __bilder?: () => number;
+    /** Kamera einer Bildvorlage einstellen, siehe scripts/vorlagen.mjs. */
+    __vorlage?: (v: Vorlage | null) => void;
+    __kamerablatt?: (v: Vorlage) => object;
   }
 }
 
@@ -22,6 +27,11 @@ export default function Probe() {
     void Promise.all([import('../../lib/messen'), import('../../lib/aufwand')]).then(([{ messe }, { aufwand, oeffnungslagen }]) => {
       if (!aktiv) return;
       window.__bilder = () => gl.info.render.frame;
+      window.__vorlage = (v) => $vorlage.set(v);
+      window.__kamerablatt = (v) => {
+        const { azimut, hoehenwinkel } = sonnenstand(v.zeit);
+        return { ...kamerablatt(v), sonne: { ...v.zeit, jahr: JAHR, azimut: Math.round(azimut), hoehenwinkel: Math.round(hoehenwinkel) } };
+      };
       window.__aufwand = () => aufwand(gl, scene, camera);
       window.__oeffnungen = () => oeffnungslagen(scene);
       window.__messen = () => messe(scene);

@@ -94,6 +94,7 @@ def baue():
         "umgebung": {"nachbarn": {"seite": 2, "art": "gemessen", "hoehen": "[OFFEN] im Plan nicht angegeben",
             "annahme_hoehe": {"bestehend": 7, "hellgrau": 3, "notiz": "[OFFEN] Annahme für einfache Körper, nicht aus dem Plan"}, "gebaeude": pl.nachbarn(doc)}, "strassen": {"seite": 2, "art": "gemessen", "raender": pl.strassen(doc)}},
         "bepflanzung": {"seite": 5, "art": "gemessen", "hoehen": "[OFFEN] im Plan nicht angegeben", "annahme_hoehe": pd.PFLANZHOEHEN, **gr},
+        "hof": {"seite": 5, "art": "gemessen", **pl.hof(doc), "annahme": pd.MOEBEL},
     }
 
 if __name__ == "__main__":

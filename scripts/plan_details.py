@@ -32,3 +32,4 @@ ANNAHMEN = {
 FENSTER_UNTEN_NORD = g([0.95, 0.95, 0.95], 9, "Balkonseite Haus Nord, in allen Geschossen höher als bei Haus Süd")
 BOESCHUNG_NORDOST = g([[2.97, 0.87], [1.67, 0.1], [-0.93, 0.1], [-3.58, -2.15]], 9, "[v, Höhe über Boden EG] vor dem Ostgiebel Haus Nord, hinunter zur Einfahrt")
 PFLANZHOEHEN = {"notiz": "[OFFEN] Annahme für junge Pflanzung. Seite 9 zeichnet Pflanzen rund 2 bis 2.5 hoch", "nach_krone": [[1.8, 2.5], [3, 4], [4.06, 5]], "strauch": 0.7}
+MOEBEL = {"notiz": "[OFFEN] Höhen und Form nicht im Plan, nur der Umriss", "sitzhoehe": 0.45, "tischhoehe": 0.75, "brett": 0.05, "fuss": 0.1, "sitztiefe": 0.3, "tischbreite": 0.75}

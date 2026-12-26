@@ -4,7 +4,7 @@ import { BackSide, Mesh, MeshBasicMaterial, Object3D, PMREMGenerator, Scene, Sph
 import { farbe } from '../../lib/farben';
 import { HAEUSER } from '../../lib/geometrie';
 import { holeStoffe } from './stoffe';
-import { sonnenstand, type Stichtag } from '../../lib/sonne';
+import { sonnenstand, type Zeit } from '../../lib/sonne';
 
 const ENTFERNUNG = 160;
 const HALB = 62; // halbe Seite des Bereichs mit Schatten
@@ -27,7 +27,7 @@ function himmel() {
 
 /** Sonne, Umgebungslicht und Schatten. Die Schattenkarte wird nur bei neuem Sonnenstand
  *  oder geänderter Szene (Bepflanzung ein oder aus) neu gerechnet, nicht beim Drehen. */
-export default function Lights({ stichtag, bepflanzt }: { stichtag: Stichtag; bepflanzt: boolean }) {
+export default function Lights({ zeit, bepflanzt }: { zeit: Zeit; bepflanzt: boolean }) {
   const { gl, invalidate } = useThree();
   const ziel = useMemo(() => {
     const o = new Object3D();
@@ -51,9 +51,9 @@ export default function Lights({ stichtag, bepflanzt }: { stichtag: Stichtag; be
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
     invalidate();
-  }, [gl, stichtag, bepflanzt, invalidate]);
+  }, [gl, zeit, bepflanzt, invalidate]);
 
-  const { richtung } = sonnenstand(stichtag);
+  const { richtung } = sonnenstand(zeit);
   const ort = richtung.map((r, i) => ziel.position.getComponent(i) + r * ENTFERNUNG) as [number, number, number];
   return (
     <>

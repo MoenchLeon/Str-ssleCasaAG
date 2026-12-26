@@ -69,7 +69,7 @@ describe('Gelände [A4]', () => {
       }
       return s;
     };
-    const alle = [netz.wiese, netz.rasen, netz.platz, netz.strasse, netz.rampe];
+    const alle = [netz.wiese, netz.rasen, netz.platz, netz.spiel, netz.strasse, netz.rampe];
     const kiste = new Box3();
     alle.forEach((g) => kiste.union(new Box3().setFromBufferAttribute(g.getAttribute('position') as never)));
     const m = kiste.getSize(new Vector3());
