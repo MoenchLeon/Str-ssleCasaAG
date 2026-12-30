@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useStore } from '@nanostores/react';
 import { Canvas } from '@react-three/fiber';
+import { AdaptiveDpr } from '@react-three/drei';
 import { $ansicht, $statusSichtbar, $stichtag, ANSICHTEN, type Ansicht } from '../../lib/ansichten';
 import { farbe } from '../../lib/farben';
 import { HAEUSER, plan } from '../../lib/geometrie';
@@ -11,6 +12,7 @@ import Context from './Context';
 import Furniture from './Furniture';
 import House from './House';
 import Lights from './Lights';
+import FpsAnzeige from './FpsAnzeige';
 import Probe from './Probe';
 import StatusMarks from './StatusMarks';
 import Terrain from './Terrain';
@@ -20,7 +22,7 @@ import VorlagenKamera from './VorlagenKamera';
 const MIT_PROBE = import.meta.env.DEV || import.meta.env.MODE === 'test';
 
 /** Ohne eigene Kamera gilt die Ansicht der Prüfseite /modell. */
-export default function Scene({ kamera }: { kamera?: ReactNode }) {
+export default function Scene({ kamera, fps }: { kamera?: ReactNode; fps?: boolean }) {
   const ansicht = useStore($ansicht);
   const stichtag = useStore($stichtag);
   const status = useStore($statusSichtbar);
@@ -41,6 +43,8 @@ export default function Scene({ kamera }: { kamera?: ReactNode }) {
       </group>
       <Lights zeit={vorlage?.zeit ?? STICHTAGE[stichtag]} bepflanzt={bepflanzt} />
       {vorlage ? <VorlagenKamera vorlage={vorlage} /> : (kamera ?? <CameraRig name={ansicht} />)}
+      <AdaptiveDpr pixelated />
+      {fps && <FpsAnzeige />}
       {MIT_PROBE && <Probe />}
     </Canvas>
   );

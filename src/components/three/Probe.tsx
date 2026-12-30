@@ -14,6 +14,8 @@ declare global {
     __oeffnungen?: () => Lage[];
     /** Anzahl gezeichneter Bilder seit dem Start [B6]. */
     __bilder?: () => number;
+    /** Anzahl Geometrien und Texturen laut Three.js-Speicherzähler [B15]. */
+    __speicher?: () => { geometrien: number; texturen: number };
     /** Darstellung jeder Wohnung im Modell und Ort der Kamera [C5, C8, C9]. */
     __pruefblick?: () => Pruefblick;
     /** Kamera einer Bildvorlage einstellen, siehe scripts/vorlagen.mjs. */
@@ -30,6 +32,7 @@ export default function Probe() {
     void Promise.all([import('../../lib/messen'), import('../../lib/aufwand')]).then(([{ messe }, { aufwand, oeffnungslagen }]) => {
       if (!aktiv) return;
       window.__bilder = () => gl.info.render.frame;
+      window.__speicher = () => ({ geometrien: gl.info.memory.geometries, texturen: gl.info.memory.textures });
       window.__vorlage = (v) => $vorlage.set(v);
       window.__kamerablatt = (v) => {
         const { azimut, hoehenwinkel } = sonnenstand(v.zeit);

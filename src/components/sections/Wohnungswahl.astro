@@ -10,6 +10,7 @@ const bild = await getImage({ src: modellbild, format: 'webp', widths: [640, 960
 const standbild = { src: bild.src, srcSet: bild.srcSet.attribute, width: modellbild.width, height: modellbild.height };
 ---
 
+<link rel="preload" as="image" imagesrcset={bild.srcSet.attribute} imagesizes="(min-width: 64rem) 62vw, 100vw" fetchpriority="high" />
 <section id="wohnungen" aria-labelledby="wohnungen-titel">
   <h2 id="wohnungen-titel" class="nur-vorlesen">Wohnung wählen</h2>
   <div class="wahl">

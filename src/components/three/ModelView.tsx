@@ -37,6 +37,8 @@ function Legende() {
   );
 }
 
+const mitFps = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fps');
+
 /** Prüfansicht des Modells, Phase 4. */
 export default function ModelView() {
   const ansicht = useStore($ansicht);
@@ -53,7 +55,7 @@ export default function ModelView() {
         <button type="button" className="knopf" aria-pressed={status} onClick={() => $statusSichtbar.set(!status)}>Status zeigen</button>
       </div>
       <div className="modell-flaeche">
-        <Scene />
+        <Scene fps={mitFps} />
         {status && !vorlage && <Legende />}
       </div>
       <p className="modell-auswahl" aria-live="polite" data-auswahl={wohnung?.id}>

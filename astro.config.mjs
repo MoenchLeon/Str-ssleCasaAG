@@ -4,4 +4,7 @@ import react from '@astrojs/react';
 export default defineConfig({
   output: 'static',
   integrations: [react()],
+  build: {
+    inlineStylesheets: 'always',
+  },
 });

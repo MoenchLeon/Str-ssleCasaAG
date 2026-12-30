@@ -4,6 +4,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import vorschau from '../../input/bilder/01-strasse.jpg';
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 interface Props {
   titel: string;
@@ -33,6 +34,7 @@ const bildadresse = Astro.site ? new URL(bild.src, Astro.site).href : bild.src;
     <meta property="og:image:alt" content="Haus Süd von der Feldstrasse. Visualisierung, KI-unterstützt, Änderungen vorbehalten" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/zeichen.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="sprung knopf" href="#inhalt">Zum Inhalt</a>

@@ -62,6 +62,23 @@ test('Ziehen dreht das Modell und wählt nichts', async ({ page }) => {
   await expect(page.locator('[data-auswahl]')).toHaveCount(0);
 });
 
+const IDS = ['S-EG-W','S-EG-O','S-1OG-W','S-1OG-O','S-2OG-W','S-2OG-O','S-DG-W','S-DG-O',
+  'N-EG-W','N-EG-O','N-1OG-W','N-1OG-O','N-2OG-W','N-2OG-O','N-DG-W','N-DG-O'];
+
+test('Speicher: 20 Wohnungswechsel ohne wachsende Geometrien und Texturen [B15]', async ({ page }) => {
+  await page.waitForFunction(() => window.__speicher);
+  const vorher = await page.evaluate(() => window.__speicher!());
+  for (let i = 0; i < 20; i++) {
+    await page.evaluate((id) => { window.location.hash = id; }, IDS[i % IDS.length]!);
+    await ruhe(page);
+  }
+  await page.evaluate(() => { window.location.hash = 'wohnungen'; });
+  await ruhe(page);
+  const nachher = await page.evaluate(() => window.__speicher!());
+  expect(nachher.geometrien).toBeLessThanOrEqual(vorher.geometrien);
+  expect(nachher.texturen).toBeLessThanOrEqual(vorher.texturen);
+});
+
 for (const breite of [360, 768]) {
   test(`kein Querscrollen auf /modell bei ${breite} px`, async ({ page }) => {
     await page.setViewportSize({ width: breite, height: 800 });
