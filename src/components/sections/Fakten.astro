@@ -1,25 +1,30 @@
 ---
-import { angebot, anzahlFrei, arten, haeuser, wohnungen, zimmerzahlen } from '../../lib/wohnungen';
-
-const angebotText = arten.map((art) => (art === 'miete' ? 'zur Miete' : 'zum Kauf')).join(' oder ');
+import { angebot, anzahlFrei, haeuser, wohnungen, zimmerzahlen } from '../../lib/wohnungen';
 ---
 
-<div class="rahmen fakten">
-  <h1>{haeuser.length} Häuser, <span>{wohnungen.length} Wohnungen,</span> <span>{zimmerzahlen.join(' und ')} Zimmer</span></h1>
-  <div>
-    <p>Feldstrasse, 8577 Schönholzerswilen. Wohnungen {angebotText} [OFFEN].</p>
-    <p>
-      <strong data-zaehler>{anzahlFrei} von {wohnungen.length} frei</strong>
-      {angebot.statusIstBeispiel && <span class="leise">{' '}(Status sind Beispiele)</span>}
-    </p>
+<h1 class="fakten-titel rahmen">{haeuser.length} Mehrfamilienhäuser, Feldstrasse, Schönholzerswilen</h1>
+<div class="fakten-band">
+  <div class="fakten-item"><div class="fakten-zahl">{wohnungen.length}</div><div class="fakten-label">Wohnungen</div></div>
+  <div class="fakten-item"><div class="fakten-zahl">{haeuser.length}</div><div class="fakten-label">Häuser</div></div>
+  <div class="fakten-item"><div class="fakten-zahl">{zimmerzahlen.join('–')}</div><div class="fakten-label">Zimmer</div></div>
+  <div class="fakten-item">
+    <div class="fakten-zahl" data-zaehler>{anzahlFrei} von {wohnungen.length} frei</div>
+    <div class="fakten-label">
+      Verfügbar
+      {angebot.statusIstBeispiel && <span class="leise">{' '}(Beispiele)</span>}
+    </div>
   </div>
 </div>
 
 <style>
-  .fakten { display: grid; gap: var(--abstand-3); padding-block: var(--abstand-4) var(--abstand-5); }
-  h1 span { white-space: nowrap; }
-  .fakten strong { font-size: 1.1875rem; }
-  @media (min-width: 64rem) {
-    .fakten { grid-template-columns: minmax(0, 1fr) calc(clamp(27rem, 38vw, 38rem) - var(--abstand-5) - var(--seitenrand)); align-items: end; gap: var(--abstand-5); padding-top: var(--abstand-4); }
+  .fakten-titel { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 200; color: var(--text-hell); padding-block: var(--abstand-4); letter-spacing: -0.01em; }
+  .fakten-band { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+  .fakten-item { padding: var(--abstand-4) var(--abstand-3); text-align: center; border-right: 1px solid var(--linie); }
+  .fakten-item:last-child { border-right: none; }
+  .fakten-zahl { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 200; color: var(--holz); line-height: 1.1; }
+  .fakten-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-leise); margin-top: var(--abstand-1); }
+  @media (max-width: 40rem) {
+    .fakten-band { grid-template-columns: repeat(2, 1fr); }
+    .fakten-item:nth-child(2) { border-right: none; }
   }
 </style>

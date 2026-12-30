@@ -1,13 +1,14 @@
-/* Modell der Wohnungswahl. Die Bühne reicht bis an den linken Bildschirmrand. */
+/* Modell der Wohnungswahl. Hero-Vollbild, dann sticky neben der Liste. */
 .modell { min-width: 0; }
-.modell-buehne { position: relative; overflow: hidden; height: min(92vw, 62vh); min-height: 18rem; background: var(--modell-himmel); }
+.modell-buehne { position: relative; overflow: hidden; height: 100svh; min-height: 18rem; background: radial-gradient(ellipse at 50% 60%, #2a2a2a, var(--modell-himmel)); }
+.modell-buehne::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 30%; background: linear-gradient(transparent, rgba(26,26,26,0.7)); pointer-events: none; z-index: 1; }
 .modell-standbild, .modell-zeichnung, .modell-antippen { position: absolute; inset: 0; width: 100%; height: 100%; }
 .modell-standbild { object-fit: cover; }
 .modell[data-stand='laedt'] .modell-zeichnung { opacity: 0; }
-.modell-antippen { display: grid; place-items: end center; padding: var(--abstand-3); border: 0; background: none; cursor: pointer; }
+.modell-antippen { display: grid; place-items: end center; padding: var(--abstand-3); border: 0; background: none; cursor: pointer; z-index: 2; }
 .modell-antippen:focus-visible { outline-offset: -6px; }
-.modell-mitte { position: absolute; inset: auto auto var(--abstand-3) 50%; translate: -50%; width: max-content; max-width: calc(100% - 2 * var(--abstand-3)); }
-.modell-meldung { display: grid; justify-items: start; gap: var(--abstand-3); padding: var(--abstand-3); background: var(--papier); }
+.modell-mitte { position: absolute; inset: auto auto var(--abstand-3) 50%; translate: -50%; width: max-content; max-width: calc(100% - 2 * var(--abstand-3)); z-index: 2; }
+.modell-meldung { display: grid; justify-items: start; gap: var(--abstand-3); padding: var(--abstand-3); background: rgba(26,26,26,0.85); backdrop-filter: blur(8px); border: 1px solid var(--linie); }
 
 .modell-knoepfe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-2); padding: var(--abstand-2) var(--seitenrand) 0; }
 .modell-knoepfe > div { display: flex; }
@@ -20,10 +21,10 @@
 .modell-wahlzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--abstand-2) var(--abstand-3); min-height: 3.75rem; padding: var(--abstand-2) var(--seitenrand) 0; }
 
 @media (min-width: 64rem) {
-  .modell { position: sticky; top: 0; }
-  .modell-buehne { height: calc(100vh - 11rem); min-height: 24rem; max-height: 52rem; }
+  .modell { position: sticky; top: 3.5rem; }
+  .modell-buehne { height: calc(100vh - 8rem); min-height: 24rem; max-height: none; }
   .knopf-zeichen { width: 3rem; height: 3rem; }
-  .modell-knoepfe { position: absolute; top: var(--abstand-3); left: var(--seitenrand); padding: 0; }
+  .modell-knoepfe { position: absolute; top: var(--abstand-3); left: var(--seitenrand); padding: 0; z-index: 2; }
   .modell-wahlzeile { min-height: 0; }
   .zum-grundriss { display: none; }
 }

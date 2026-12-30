@@ -35,9 +35,11 @@ const bilder = [
 </section>
 
 <style>
+  section { border-top: 1px solid var(--linie); }
   ul { display: grid; gap: var(--abstand-4) 4px; }
   figure :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
   figcaption { display: grid; padding: var(--abstand-2) var(--seitenrand) 0; }
+  figcaption strong { color: var(--text-hell); }
   @media (min-width: 40rem) {
     ul { grid-template-columns: repeat(6, 1fr); }
     li { grid-column: span 2; }

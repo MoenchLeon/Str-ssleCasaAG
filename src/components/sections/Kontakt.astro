@@ -8,10 +8,11 @@ import Anfrage from '../apartments/Anfrage';
 </section>
 
 <style is:global>
+  #kontakt { border-top: 1px solid var(--linie); }
   .anfrage { display: grid; gap: var(--abstand-3); max-width: 48rem; }
   .anfrage > * { min-width: 0; }
-  .anfrage label { display: grid; gap: var(--abstand-1); }
-  .demo { padding: var(--abstand-3); background: var(--akzent-hell); }
+  .anfrage label { display: grid; gap: var(--abstand-1); color: var(--text-hell); }
+  .demo { padding: var(--abstand-3); background: var(--flaeche); border: 1px solid var(--linie); }
   .anfrage .knopf { justify-self: start; }
   @media (min-width: 48rem) {
     .anfrage { grid-template-columns: 1fr 1fr; }

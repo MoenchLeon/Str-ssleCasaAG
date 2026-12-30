@@ -13,15 +13,15 @@
 
 .zeile {
   display: grid; grid-template-columns: 1fr auto; gap: 0.125rem var(--abstand-3); margin-inline: calc(-1 * var(--abstand-3));
-  padding: var(--abstand-3); border-top: 1px solid var(--linie); text-decoration: none;
+  padding: var(--abstand-3); border-top: 1px solid var(--linie); text-decoration: none; transition: background 0.2s;
 }
-.zeile:hover { background: var(--akzent-hell); color: inherit; }
+.zeile:hover { background: var(--flaeche); color: inherit; }
 .zeile:focus-visible { outline-offset: -3px; }
 .zeile strong { font-size: 1.1875rem; font-stretch: 106%; }
 .ganz { white-space: nowrap; }
 .zeile .rechts { text-align: right; }
-.kennung { color: var(--holz); font-variant-numeric: tabular-nums; }
-.zeile .preise { grid-area: 2 / 2 / span 2; }
+.kennung { color: var(--text-leise); font-variant-numeric: tabular-nums; }
+.zeile .preise { grid-area: 2 / 2 / span 2; color: var(--holz); font-weight: 600; }
 .preise > span { display: block; }
 .zeile.vergeben { color: var(--text-leise); }
 .zeile.vergeben strong { font-weight: 450; }
@@ -37,7 +37,7 @@
 .detail h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 .detail h3:focus { outline: none; }
 .grundriss svg { display: block; width: 100%; height: auto; }
-.grundriss text { font: 500 0.45px/1 var(--schrift); fill: var(--text); paint-order: stroke; stroke: var(--papier); stroke-width: 0.16px; stroke-linejoin: round; }
+.grundriss text { font: 500 0.45px/1 var(--schrift); fill: var(--text-hell); paint-order: stroke; stroke: var(--papier); stroke-width: 0.16px; stroke-linejoin: round; }
 .grundriss .mass { font-weight: 400; }
 .nordpfeil circle { fill: none; stroke: var(--holz); stroke-width: 0.03px; }
 .nordpfeil path { fill: var(--akzent); }
@@ -55,7 +55,7 @@
 
 @media (min-width: 64rem) {
   .wahl { grid-template-columns: minmax(0, 1fr) clamp(27rem, 38vw, 38rem); align-items: start; gap: 0; }
-  #auswahl { padding-inline: var(--abstand-5) var(--seitenrand); }
+  #auswahl { padding-inline: var(--abstand-5) var(--seitenrand); padding-top: 4rem; }
   .filterfelder, .filterfelder[data-offen='true'] { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 0; }
   .filterknopf { display: none; }
   .anfragen { position: static; }

@@ -1,25 +1,27 @@
-/* Farben aus dem Bau: Putzweiss, Holz-Graubraun, Anthrazit. Einziger Akzent ist Blau, für Wahl und Handlung. */
+/* Dark Luxe: Gold-Bronze auf Dunkel. Markenfarben Strässle Casa AG. */
 :root {
-  --papier: #fbfbfa;
-  --flaeche: #eeedea;
-  --linie: #d0ccc5;
-  --linie-bedienung: #7a7369;
-  --text: #2b2f33;
-  --text-leise: #5f5a53;
-  --holz: #7a6c5e;
-  --holz-hell: #d1ccc2;
-  --akzent: #1d5a87;
-  --akzent-dunkel: #13415f;
-  --akzent-hell: #e3ecf2;
+  color-scheme: dark;
+  --papier: #1a1a1a;
+  --flaeche: #242424;
+  --linie: rgba(184,147,95,0.12);
+  --linie-bedienung: rgba(184,147,95,0.35);
+  --text: #c8c0b4;
+  --text-leise: #9a8068;
+  --text-hell: #e8e0d4;
+  --holz: #B8935F;
+  --holz-hell: rgba(184,147,95,0.15);
+  --akzent: #B8935F;
+  --akzent-dunkel: #9a7a4a;
+  --akzent-hell: rgba(184,147,95,0.08);
 
-  --status-frei: #2e7d32;
-  --status-reserviert: #b26a00;
-  --status-vergeben: #757575;
+  --status-frei: #4caf50;
+  --status-reserviert: #e6a817;
+  --status-vergeben: #888;
 
   --schrift: 'Archivo', 'Archivo Ersatz', Arial, sans-serif;
 
   /* Modell, Phase 4. Herkunft jeder Farbe steht in MATERIAL.md. */
-  --modell-himmel: #e6ecf0;
+  --modell-himmel: #1e1e1e;
   --modell-putz-sued: #ffffff;
   --modell-putz-nord: #ece5d8;
   --modell-hell: #ffffff;
@@ -36,7 +38,7 @@
   --modell-rasen: #c3cfb2;
   --modell-platz: #d9d7d2;
   --modell-spielflaeche: #d6cbb4;
-  --modell-auswahl: #1d5a87;
+  --modell-auswahl: #B8935F;
   --modell-gelaende: #d3d6cc;
   --modell-strasse: #858585;
   --modell-nachbar: #bdbdbd;

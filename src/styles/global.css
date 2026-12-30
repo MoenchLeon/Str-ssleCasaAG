@@ -1,17 +1,17 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: var(--abstand-3); -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--papier); color: var(--text); font: 1rem/1.55 var(--schrift); }
 h1, h2, h3, h4, p, dl, dd, ul, figure { margin: 0; padding: 0; }
-h1, h2, h3 { font-stretch: 112%; font-weight: 560; text-wrap: balance; }
+h1, h2, h3 { font-stretch: 112%; font-weight: 560; text-wrap: balance; color: var(--text-hell); }
 h1 { font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.04; letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.015em; }
 h3 { font-size: 1.625rem; line-height: 1.2; }
-h4 { font-size: 1.0625rem; font-weight: 640; }
+h4 { font-size: 1.0625rem; font-weight: 640; color: var(--text-hell); }
 strong { font-weight: 640; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:hover { color: var(--akzent); }
+a:hover { color: var(--holz); }
 button, select, input, textarea { font: inherit; color: inherit; border-radius: 0; }
 :focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
 
@@ -29,8 +29,8 @@ button, select, input, textarea { font: inherit; color: inherit; border-radius: 
   background: var(--papier); text-decoration: none; cursor: pointer;
 }
 .knopf:hover { border-color: var(--akzent); color: var(--akzent); }
-.knopf-haupt { background: var(--akzent); color: var(--papier); border-color: var(--akzent); font-weight: 600; }
-.knopf-haupt:hover { background: var(--akzent-dunkel); border-color: var(--akzent-dunkel); color: var(--papier); }
+.knopf-haupt { background: var(--akzent); color: #1a1a1a; border-color: var(--akzent); font-weight: 600; }
+.knopf-haupt:hover { background: var(--akzent-dunkel); border-color: var(--akzent-dunkel); color: #1a1a1a; }
 .knopf:disabled { cursor: not-allowed; background: var(--flaeche); color: var(--text-leise); border-color: var(--linie); }
 .feld { min-height: var(--klick); width: 100%; padding: var(--abstand-2) var(--abstand-3); border: 1px solid var(--linie-bedienung); background: var(--papier); }
 .hinweis { padding-top: var(--abstand-1); color: var(--text-leise); font-size: 0.875rem; }
