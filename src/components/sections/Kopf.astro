@@ -11,7 +11,7 @@ const links = [
 <header class="kopf">
   <div class="kopf-innen rahmen">
     <a class="logo" href="/">
-      <img src="/logo.png" alt="Strässle Casa" width="1936" height="544" />
+      <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Strässle Casa" width="1936" height="544" />
     </a>
     <nav class="breit" aria-label="Hauptmenü">
       {links.map(([ziel, name]) => <a href={ziel}>{name}</a>)}

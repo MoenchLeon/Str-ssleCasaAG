@@ -1,7 +1,7 @@
-/* Modell der Wohnungswahl. Hero-Vollbild, dann sticky neben der Liste. */
+/* Modell der Wohnungswahl. Auf Handy 70 %, dann sticky neben der Liste. */
 .modell { min-width: 0; }
 .modell-buehne {
-  position: relative; overflow: hidden; height: 100svh; min-height: 18rem;
+  position: relative; overflow: hidden; height: 70svh; min-height: 18rem;
   background: var(--modell-himmel);
 }
 .modell-buehne::after {
@@ -30,8 +30,9 @@
 }
 
 .modell-knoepfe {
+  position: absolute; top: var(--abstand-3); left: var(--seitenrand); right: var(--seitenrand);
   display: flex; flex-wrap: wrap; justify-content: space-between;
-  gap: var(--abstand-2); padding: var(--abstand-2) var(--seitenrand) 0;
+  gap: var(--abstand-2); padding: 0; z-index: 2;
 }
 .modell-knoepfe > div { display: flex; }
 .knopf-zeichen {
@@ -60,10 +61,7 @@
 @media (min-width: 64rem) {
   .modell { position: sticky; top: 4rem; }
   .modell-buehne { height: calc(100vh - 7rem); min-height: 24rem; max-height: none; }
-  .modell-knoepfe {
-    position: absolute; top: var(--abstand-3); left: var(--seitenrand);
-    padding: 0; z-index: 2;
-  }
+  .modell-knoepfe { right: auto; }
   .modell-wahlzeile { min-height: 0; }
   .zum-grundriss { display: none; }
 }

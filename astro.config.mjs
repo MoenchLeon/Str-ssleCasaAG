@@ -5,7 +5,7 @@ const deploy = !!process.env.DEPLOY;
 
 export default defineConfig({
   site: deploy ? 'https://moenchleon.github.io' : undefined,
-  base: deploy ? '/Str-ssleCasaAG' : '/',
+  base: deploy ? '/Str-ssleCasaAG/' : '/',
   output: 'static',
   integrations: [react()],
   build: {

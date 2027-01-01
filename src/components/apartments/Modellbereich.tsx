@@ -73,6 +73,7 @@ export default function Modellbereich({ bild }: { bild: Standbild }) {
             </Auffang>
           </div>
         )}
+        {stand === 'bereit' && <Modellknoepfe beenden={finger && bedienbar ? () => setBedienbar(false) : undefined} />}
         {stand === 'bereit' && finger && !bedienbar && (
           <button type="button" className="modell-antippen" onClick={() => setBedienbar(true)}>
             <span className="knopf">Antippen und Modell drehen</span>
@@ -93,7 +94,6 @@ export default function Modellbereich({ bild }: { bild: Standbild }) {
           <p className="modell-mitte modell-meldung" role="status">Dieser Browser zeigt das 3D-Modell nicht. Alle Wohnungen und Grundrisse finden Sie in der Liste.</p>
         )}
       </div>
-      {stand === 'bereit' && <Modellknoepfe beenden={finger && bedienbar ? () => setBedienbar(false) : undefined} />}
       <figcaption className="modell-fuss">
         <span data-hinweis>{HINWEIS}</span>
         {stand === 'bereit' && <Zeichenerklaerung beispiel={angebot.statusIstBeispiel} />}
