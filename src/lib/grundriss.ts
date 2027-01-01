@@ -28,5 +28,5 @@ export function grundrissVon(w: Wohnung) {
     return { name: titel, zeilen: [...titel.replace(/\/(?=Kochen|WC)/, '/\n').split('\n'), `${wert.toFixed(2)} m²`], x, y };
   });
   const [x = 0, y = 0, breite = 0, tiefe = 0] = g.ausschnitt;
-  return { datei: `/grundrisse/${name}.svg`, norden: g.norden, rahmen: { x, y, breite, tiefe }, texte };
+  return { datei: `${import.meta.env.BASE_URL}grundrisse/${name}.svg`, norden: g.norden, rahmen: { x, y, breite, tiefe }, texte };
 }
