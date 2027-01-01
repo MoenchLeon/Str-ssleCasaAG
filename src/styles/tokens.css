@@ -1,27 +1,29 @@
-/* Dark Luxe: Gold-Bronze auf Dunkel. Markenfarben Strässle Casa AG. */
+/* Swiss Premium Real Estate. Warme, architektonische Farbpalette. */
 :root {
-  color-scheme: dark;
-  --papier: #1a1a1a;
-  --flaeche: #242424;
-  --linie: rgba(184,147,95,0.12);
-  --linie-bedienung: rgba(184,147,95,0.35);
-  --text: #c8c0b4;
-  --text-leise: #9a8068;
-  --text-hell: #e8e0d4;
-  --holz: #B8935F;
-  --holz-hell: rgba(184,147,95,0.15);
-  --akzent: #B8935F;
-  --akzent-dunkel: #9a7a4a;
-  --akzent-hell: rgba(184,147,95,0.08);
+  color-scheme: light;
+  --papier: #F7F6F2;
+  --flaeche: #ffffff;
+  --linie: #E8E6DF;
+  --linie-bedienung: #D4D2CB;
+  --text: #777A75;
+  --text-leise: #6E706B;
+  --text-hell: #252724;
+  --holz: #82917C;
+  --holz-hell: rgba(130,145,124,0.08);
+  --kupfer: #a07050;
+  --kupfer-hell: rgba(160,112,80,0.10);
+  --akzent: #252724;
+  --akzent-dunkel: #1a1c19;
+  --akzent-hell: rgba(37,39,36,0.04);
 
-  --status-frei: #4caf50;
-  --status-reserviert: #e6a817;
-  --status-vergeben: #888;
+  --status-frei: #5A7A52;
+  --status-reserviert: #B89B3E;
+  --status-vergeben: #8A8A82;
 
-  --schrift: 'Archivo', 'Archivo Ersatz', Arial, sans-serif;
+  --schrift: 'Inter', 'Inter Ersatz', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
   /* Modell, Phase 4. Herkunft jeder Farbe steht in MATERIAL.md. */
-  --modell-himmel: #1e1e1e;
+  --modell-himmel: #edeae4;
   --modell-putz-sued: #ffffff;
   --modell-putz-nord: #ece5d8;
   --modell-hell: #ffffff;
@@ -38,9 +40,9 @@
   --modell-rasen: #c3cfb2;
   --modell-platz: #d9d7d2;
   --modell-spielflaeche: #d6cbb4;
-  --modell-auswahl: #B8935F;
+  --modell-auswahl: #5A7A52;
   --modell-gelaende: #d3d6cc;
-  --modell-strasse: #858585;
+  --modell-strasse: #c4c4c0;
   --modell-nachbar: #bdbdbd;
   --modell-nachbar-hell: #dedede;
   --modell-schnitt: #6f6f6f;
@@ -50,9 +52,13 @@
   --abstand-3: 1rem;
   --abstand-4: 1.5rem;
   --abstand-5: 3rem;
-  --abstand-6: clamp(4rem, 9vw, 7.5rem);
-  --seitenrand: clamp(1rem, 4vw, 3rem);
-  --inhalt: 90rem;
+  --abstand-6: clamp(5rem, 10vw, 8rem);
+  --seitenrand: clamp(1.5rem, 5vw, 4rem);
+  --inhalt: 80rem;
   --lesen: 38rem;
   --klick: 44px;
+  --radius: 0.25rem;
+  --radius-gross: 0.375rem;
+  --uebergang: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --schatten: 0 1px 2px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.03);
 }

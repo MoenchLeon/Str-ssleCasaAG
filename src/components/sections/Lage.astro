@@ -12,6 +12,7 @@ const angaben = [
 ---
 
 <section id="lage" class="rahmen abschnitt" aria-labelledby="lage-titel">
+  <span class="augenbraue">Standort</span>
   <h2 id="lage-titel">Lage und Umgebung</h2>
   <div class="spalten">
     <figure>
@@ -23,8 +24,13 @@ const angaben = [
 </section>
 
 <style>
-  section { border-top: 1px solid var(--linie); }
   .spalten { display: grid; align-items: start; gap: var(--abstand-5); }
-  li { max-width: var(--lesen); padding-bottom: var(--abstand-3); font-size: 1.125rem; }
-  @media (min-width: 48rem) { .spalten { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  li {
+    max-width: var(--lesen); padding-bottom: var(--abstand-4);
+    font-size: 0.9375rem; line-height: 1.7; color: var(--text);
+    padding-left: var(--abstand-4); border-left: 2px solid var(--linie);
+  }
+  @media (min-width: 48rem) {
+    .spalten { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  }
 </style>

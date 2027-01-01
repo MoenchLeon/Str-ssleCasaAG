@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx astro build
+        env:
+          DEPLOY: '1'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

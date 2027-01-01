@@ -3,17 +3,24 @@ import Anfrage from '../apartments/Anfrage';
 ---
 
 <section id="kontakt" class="rahmen abschnitt" aria-labelledby="kontakt-titel">
+  <span class="augenbraue">Anfrage</span>
   <h2 id="kontakt-titel">Kontakt</h2>
   <Anfrage client:load />
 </section>
 
 <style is:global>
-  #kontakt { border-top: 1px solid var(--linie); }
-  .anfrage { display: grid; gap: var(--abstand-3); max-width: 48rem; }
+  .anfrage { display: grid; gap: var(--abstand-4); max-width: 48rem; }
   .anfrage > * { min-width: 0; }
-  .anfrage label { display: grid; gap: var(--abstand-1); color: var(--text-hell); }
-  .demo { padding: var(--abstand-3); background: var(--flaeche); border: 1px solid var(--linie); }
-  .anfrage .knopf { justify-self: start; }
+  .anfrage label {
+    display: grid; gap: var(--abstand-1); font-size: 0.8125rem;
+    font-weight: 500; color: var(--text-hell); letter-spacing: 0.01em;
+  }
+  .demo {
+    padding: var(--abstand-4); background: var(--flaeche);
+    border: 1px solid var(--linie); border-radius: var(--radius);
+    font-size: 0.8125rem; line-height: 1.65; color: var(--text);
+  }
+  .anfrage .knopf { justify-self: start; padding-inline: var(--abstand-5); }
   @media (min-width: 48rem) {
     .anfrage { grid-template-columns: 1fr 1fr; }
     .anfrage .breit { grid-column: 1 / -1; }

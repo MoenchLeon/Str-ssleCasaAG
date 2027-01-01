@@ -1,5 +1,4 @@
 ---
-// Von Impressum und Datenschutz aus führen die Links auf die Startseite zurück.
 const start = Astro.url.pathname === '/' ? '' : '/';
 const links = [
   [`${start}#wohnungen`, 'Wohnungen'],
@@ -11,7 +10,9 @@ const links = [
 
 <header class="kopf">
   <div class="kopf-innen rahmen">
-    <a class="name" href="/">Strässle Casa</a>
+    <a class="logo" href="/">
+      <img src="/logo.png" alt="Strässle Casa" width="1936" height="544" />
+    </a>
     <nav class="breit" aria-label="Hauptmenü">
       {links.map(([ziel, name]) => <a href={ziel}>{name}</a>)}
     </nav>
@@ -28,18 +29,36 @@ const links = [
 </script>
 
 <style>
-  .kopf { position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: linear-gradient(rgba(26,26,26,0.85), rgba(26,26,26,0.6)); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); }
-  .kopf-innen { display: flex; align-items: center; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-2); }
-  .name { display: inline-flex; align-items: center; min-height: var(--klick); font-weight: 800; color: var(--holz); text-decoration: none; letter-spacing: 0.03em; }
-  nav a { display: inline-flex; align-items: center; min-height: var(--klick); padding-inline: var(--abstand-2); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
-  nav a:hover { color: var(--holz); }
-  .breit { display: none; margin-right: calc(-1 * var(--abstand-2)); }
-  summary { list-style: none; }
+  .kopf {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(247,246,242,0.90); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--linie);
+  }
+  .kopf-innen {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--abstand-4); height: 4rem;
+  }
+  .logo {
+    display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0;
+  }
+  .logo img { height: 2.25rem; width: auto; display: block; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: var(--klick);
+    padding-inline: var(--abstand-4); text-decoration: none;
+    font-size: 0.8125rem; font-weight: 450; letter-spacing: 0.02em;
+    color: var(--text); transition: color var(--uebergang);
+  }
+  nav a:hover { color: var(--text-hell); }
+  .breit { display: none; margin-right: calc(-1 * var(--abstand-4)); }
+  summary { list-style: none; font-size: 0.8125rem; }
   summary::-webkit-details-marker { display: none; }
   .schmal nav {
     position: absolute; z-index: 1; inset: 100% 0 auto; display: grid;
-    padding: var(--abstand-2) var(--seitenrand); background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); border-block: 1px solid var(--linie);
+    padding: var(--abstand-4) var(--seitenrand); gap: var(--abstand-1);
+    background: rgba(247,246,242,0.97); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--linie);
   }
+  .schmal nav a { padding-inline: 0; font-size: 0.9375rem; min-height: 3rem; }
   @media (min-width: 48rem) {
     .breit { display: flex; }
     .schmal { display: none; }

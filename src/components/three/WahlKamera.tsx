@@ -50,6 +50,7 @@ export default function WahlKamera({ bedienbar, zoom }: Props) {
   }), [gehe, jetzt]);
 
   useEffect(() => $gewaehlt.subscribe((id) => {
+    if (!id) { gehe({ ziel: LUFTBILD.ziel, ort: LUFTBILD.ort }); return; }
     const w = wohnungen.find((x) => x.id === id);
     if (w && $quelle.get() === 'seite') gehe(wohnungsblick(w));
   }), [gehe]);

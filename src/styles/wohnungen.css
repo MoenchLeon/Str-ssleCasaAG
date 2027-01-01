@@ -3,49 +3,146 @@
 .wahl > * { min-width: 0; }
 #auswahl { padding-inline: var(--seitenrand); }
 
-.filterkopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--abstand-2) var(--abstand-3); }
-.filterfelder { display: none; gap: var(--abstand-3); padding-block: var(--abstand-3); }
-.filterfelder[data-offen='true'] { display: grid; }
-.filterfelder label { display: grid; gap: var(--abstand-1); }
-.nur-freie { display: inline-flex; align-items: center; gap: var(--abstand-2); min-height: var(--klick); cursor: pointer; }
-.nur-freie input { width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--akzent); }
-.treffer { padding-block: var(--abstand-2); }
+/* ---- Kopf ---- */
+.listen-kopf { padding-bottom: var(--abstand-3); border-bottom: 1px solid var(--linie); }
+.listen-kopf h3 { font-size: 1.125rem; font-weight: 600; color: var(--text-hell); }
+.listen-kopf h3 strong { color: var(--status-frei); font-weight: 700; }
+.preis-hinweis { font-size: 0.75rem; color: var(--text-leise); margin-top: 0.25rem; }
 
-.zeile {
-  display: grid; grid-template-columns: 1fr auto; gap: 0.125rem var(--abstand-3); margin-inline: calc(-1 * var(--abstand-3));
-  padding: var(--abstand-3); border-top: 1px solid var(--linie); text-decoration: none; transition: background 0.2s;
+/* ---- Filter ---- */
+.filter-bereich { padding-block: var(--abstand-2); }
+.filter-titel-zeile {
+  display: flex; align-items: center; gap: var(--abstand-3); flex-wrap: wrap;
 }
-.zeile:hover { background: var(--flaeche); color: inherit; }
-.zeile:focus-visible { outline-offset: -3px; }
-.zeile strong { font-size: 1.1875rem; font-stretch: 106%; }
-.ganz { white-space: nowrap; }
-.zeile .rechts { text-align: right; }
-.kennung { color: var(--text-leise); font-variant-numeric: tabular-nums; }
-.zeile .preise { grid-area: 2 / 2 / span 2; color: var(--holz); font-weight: 600; }
-.preise > span { display: block; }
-.zeile.vergeben { color: var(--text-leise); }
-.zeile.vergeben strong { font-weight: 450; }
+.filterfelder { display: none; gap: var(--abstand-2); padding-top: var(--abstand-3); }
+.filterfelder[data-offen='true'] { display: grid; }
+.filterfelder label {
+  display: grid; gap: var(--abstand-1); font-size: 0.75rem;
+  font-weight: 500; color: var(--text); letter-spacing: 0.02em; text-transform: uppercase;
+}
+.filterknopf { gap: var(--abstand-2); font-size: 0.8125rem; }
+.filter-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.25rem; height: 1.25rem; padding: 0 0.375rem;
+  background: var(--kupfer); color: #fff; border-radius: 2rem;
+  font-size: 0.6875rem; font-weight: 600; line-height: 1;
+}
+.nur-freie {
+  display: inline-flex; align-items: center; gap: var(--abstand-2);
+  min-height: var(--klick); cursor: pointer; font-size: 0.8125rem; color: var(--text);
+}
+.nur-freie input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--kupfer); }
 
-.status { display: inline-flex; align-items: center; gap: var(--abstand-2); }
-.status::before { content: ''; flex: none; width: 0.875rem; height: 0.875rem; border: 2px solid currentColor; border-radius: 50%; }
-.status-frei::before { color: var(--status-frei); background: currentColor; }
-.status-reserviert::before { color: var(--status-reserviert); background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.status-verkauft::before, .status-vermietet::before { color: var(--status-vergeben); }
+/* ---- Treffer-Zeile ---- */
+.treffer-zeile {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--abstand-2) 0;
+}
+.treffer { font-size: 0.75rem; color: var(--text-leise); letter-spacing: 0.02em; text-transform: uppercase; font-weight: 500; }
+.zuruecksetzen {
+  border: 0; background: none; padding: 0; cursor: pointer;
+  font-size: 0.75rem; color: var(--kupfer); font-weight: 500;
+  transition: color var(--uebergang);
+}
+.zuruecksetzen:hover { color: var(--text-hell); }
+.leer { display: grid; gap: var(--abstand-3); padding: var(--abstand-5) 0; color: var(--text); }
 
+/* ---- Gruppen ---- */
+.geschoss-gruppe + .geschoss-gruppe { margin-top: var(--abstand-4); }
+.gruppen-titel {
+  font-size: 0.8125rem; font-weight: 600;
+  color: var(--text-hell); letter-spacing: 0.01em;
+  padding: var(--abstand-2) 0; border-bottom: 1px solid var(--linie);
+}
+
+/* ---- Zeilen ---- */
+.zeile {
+  display: grid; gap: 0.25rem;
+  padding: var(--abstand-3) var(--abstand-3); margin-inline: calc(-1 * var(--abstand-3));
+  border-radius: var(--radius); text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: background var(--uebergang), border-color var(--uebergang), opacity var(--uebergang);
+}
+.zeile:hover { background: rgba(0,0,0,0.02); border-left-color: var(--linie); }
+.zeile.aktiv { background: var(--kupfer-hell); border-left-color: var(--kupfer); }
+.zeile.aktiv .zeile-haupt strong { color: var(--kupfer); }
+.zeile:focus-visible { outline-offset: -2px; }
+li + li { border-top: 1px solid var(--linie); }
+
+.zeile-kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--abstand-3); }
+.zeile-haupt { display: flex; align-items: baseline; gap: 0.375rem; }
+.zeile-haupt strong { font-size: 0.9375rem; font-weight: 600; color: var(--text-hell); }
+.punkt { color: var(--text-leise); }
+.ganz { white-space: nowrap; font-size: 0.875rem; color: var(--text-hell); font-weight: 450; }
+
+.zeile.vergeben { opacity: 0.5; }
+.zeile.vergeben strong { font-weight: 500; }
+.zeile.vergeben:hover { opacity: 0.7; }
+.zeile.vergeben.aktiv { opacity: 1; background: var(--kupfer-hell); }
+
+/* ---- Status ---- */
+.status {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 0.125rem 0.5rem; border-radius: 2rem; line-height: 1.6;
+}
+.status::before { display: none; }
+.status-frei { background: var(--status-frei); color: #fff; }
+.status-reserviert { background: #F5EDD0; color: #6B5A18; }
+.status-verkauft, .status-vermietet { background: #EEEEE8; color: var(--status-vergeben); }
+
+/* ---- Detail ---- */
 .detail { display: grid; gap: var(--abstand-4); }
 .detail > * { min-width: 0; }
-.detail h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
-.detail h3:focus { outline: none; }
+.detail-nav { padding-bottom: var(--abstand-2); border-bottom: 1px solid var(--linie); }
+.zurueck-link {
+  display: inline-flex; align-items: center; gap: var(--abstand-2);
+  font-size: 0.8125rem; font-weight: 500; color: var(--text); text-decoration: none;
+  transition: color var(--uebergang);
+}
+.zurueck-link:hover { color: var(--text-hell); }
+.detail-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--abstand-3); }
+.detail-kopf h3 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; }
+.detail-kopf h3:focus { outline: none; }
+.detail-untertitel { font-size: 0.9375rem; color: var(--text); margin-top: 0.125rem; }
+.detail-lage { font-size: 0.8125rem; color: var(--text-leise); }
+
 .grundriss svg { display: block; width: 100%; height: auto; }
-.grundriss text { font: 500 0.45px/1 var(--schrift); fill: var(--text-hell); paint-order: stroke; stroke: var(--papier); stroke-width: 0.16px; stroke-linejoin: round; }
+.grundriss text {
+  font: 500 0.45px/1 var(--schrift); fill: var(--text-hell);
+  paint-order: stroke; stroke: var(--papier); stroke-width: 0.16px; stroke-linejoin: round;
+}
 .grundriss .mass { font-weight: 400; }
-.nordpfeil circle { fill: none; stroke: var(--holz); stroke-width: 0.03px; }
-.nordpfeil path { fill: var(--akzent); }
-.massstab path { fill: none; stroke: var(--holz); stroke-width: 0.04px; }
-.grundriss figcaption { font-size: 0.875rem; }
-.werte > div { display: flex; justify-content: space-between; gap: var(--abstand-3); padding-block: var(--abstand-2); border-top: 1px solid var(--linie); }
-.werte dd { text-align: right; font-variant-numeric: tabular-nums; }
-.anfragen { position: sticky; bottom: 0; padding-block: var(--abstand-2); background: var(--papier); }
+.nordpfeil circle { fill: none; stroke: var(--text-leise); stroke-width: 0.03px; }
+.nordpfeil path { fill: var(--text-hell); }
+.massstab path { fill: none; stroke: var(--text-leise); stroke-width: 0.04px; }
+.grundriss figcaption { font-size: 0.8125rem; }
+
+.werte > div {
+  display: flex; justify-content: space-between; gap: var(--abstand-3);
+  padding-block: 0.625rem; border-top: 1px solid var(--linie); font-size: 0.8125rem;
+}
+.werte dt { color: var(--text); }
+.werte dd { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-hell); font-weight: 500; }
+.wert-preis dd { font-size: 0.9375rem; font-weight: 600; }
+
+.raeume-details { font-size: 0.875rem; }
+.raeume-details summary {
+  cursor: pointer; font-size: 0.75rem; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--text-leise); padding-block: var(--abstand-2);
+  list-style: none; transition: color var(--uebergang);
+}
+.raeume-details summary::-webkit-details-marker { display: none; }
+.raeume-details summary:hover { color: var(--text-hell); }
+.raeume-details summary::before { content: '+ '; }
+.raeume-details[open] summary::before { content: '− '; }
+
+.detail-vergeben {
+  padding: var(--abstand-3); background: var(--akzent-hell); border-radius: var(--radius);
+  font-size: 0.875rem; text-align: center;
+}
+
+.anfragen { padding-top: var(--abstand-2); }
 .anfragen .knopf { width: 100%; }
 
 @media (min-width: 40rem) {
@@ -54,9 +151,13 @@
 }
 
 @media (min-width: 64rem) {
-  .wahl { grid-template-columns: minmax(0, 1fr) clamp(27rem, 38vw, 38rem); align-items: start; gap: 0; }
-  #auswahl { padding-inline: var(--abstand-5) var(--seitenrand); padding-top: 4rem; }
+  .wahl { grid-template-columns: minmax(0, 1fr) clamp(26rem, 36vw, 36rem); align-items: start; gap: 0; }
+  #auswahl {
+    padding-inline: var(--abstand-5) var(--seitenrand); padding-top: 4.5rem;
+    max-height: calc(100vh - 4.5rem); overflow-y: auto;
+    background: var(--flaeche); border-left: 1px solid var(--linie);
+  }
   .filterfelder, .filterfelder[data-offen='true'] { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 0; }
   .filterknopf { display: none; }
-  .anfragen { position: static; }
+  .filter-titel-zeile { justify-content: flex-end; }
 }

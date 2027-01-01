@@ -1,30 +1,69 @@
 /* Modell der Wohnungswahl. Hero-Vollbild, dann sticky neben der Liste. */
 .modell { min-width: 0; }
-.modell-buehne { position: relative; overflow: hidden; height: 100svh; min-height: 18rem; background: radial-gradient(ellipse at 50% 60%, #2a2a2a, var(--modell-himmel)); }
-.modell-buehne::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 30%; background: linear-gradient(transparent, rgba(26,26,26,0.7)); pointer-events: none; z-index: 1; }
+.modell-buehne {
+  position: relative; overflow: hidden; height: 100svh; min-height: 18rem;
+  background: var(--modell-himmel);
+}
+.modell-buehne::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 15%;
+  background: linear-gradient(transparent, var(--papier));
+  pointer-events: none; z-index: 1;
+}
 .modell-standbild, .modell-zeichnung, .modell-antippen { position: absolute; inset: 0; width: 100%; height: 100%; }
 .modell-standbild { object-fit: cover; }
 .modell[data-stand='laedt'] .modell-zeichnung { opacity: 0; }
-.modell-antippen { display: grid; place-items: end center; padding: var(--abstand-3); border: 0; background: none; cursor: pointer; z-index: 2; }
+.modell-antippen {
+  display: grid; place-items: end center; padding: var(--abstand-3);
+  border: 0; background: none; cursor: pointer; z-index: 2;
+}
 .modell-antippen:focus-visible { outline-offset: -6px; }
-.modell-mitte { position: absolute; inset: auto auto var(--abstand-3) 50%; translate: -50%; width: max-content; max-width: calc(100% - 2 * var(--abstand-3)); z-index: 2; }
-.modell-meldung { display: grid; justify-items: start; gap: var(--abstand-3); padding: var(--abstand-3); background: rgba(26,26,26,0.85); backdrop-filter: blur(8px); border: 1px solid var(--linie); }
+.modell-mitte {
+  position: absolute; inset: auto auto var(--abstand-5) 50%; translate: -50%;
+  width: max-content; max-width: calc(100% - 2 * var(--abstand-3)); z-index: 2;
+}
+.modell-meldung {
+  display: grid; justify-items: start; gap: var(--abstand-3);
+  padding: var(--abstand-4); background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px); border: 1px solid var(--linie);
+  border-radius: var(--radius-gross); box-shadow: var(--schatten);
+  font-size: 0.875rem;
+}
 
-.modell-knoepfe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-2); padding: var(--abstand-2) var(--seitenrand) 0; }
+.modell-knoepfe {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: var(--abstand-2); padding: var(--abstand-2) var(--seitenrand) 0;
+}
 .modell-knoepfe > div { display: flex; }
-.knopf-zeichen { padding: 0; width: var(--klick); height: var(--klick); }
+.knopf-zeichen {
+  padding: 0; width: 2.5rem; height: 2.5rem;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);
+  border-color: var(--linie);
+}
+.knopf-zeichen:hover { background: var(--flaeche); border-color: var(--text-leise); }
 .knopf-zeichen + .knopf-zeichen { border-left: 0; }
 .knopf-zeichen:focus-visible { position: relative; z-index: 1; }
+.knopf-zeichen svg { width: 16px; height: 16px; }
 
-.modell-fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-1) var(--abstand-4); padding: var(--abstand-2) var(--seitenrand) 0; color: var(--text-leise); font-size: 0.875rem; }
+.modell-fuss {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: var(--abstand-1) var(--abstand-4); padding: var(--abstand-2) var(--seitenrand) 0;
+  color: var(--text-leise); font-size: 0.6875rem; letter-spacing: 0.01em;
+}
 .zeichenerklaerung { display: flex; flex-wrap: wrap; gap: var(--abstand-1) var(--abstand-3); }
-.modell-wahlzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--abstand-2) var(--abstand-3); min-height: 3.75rem; padding: var(--abstand-2) var(--seitenrand) 0; }
+.modell-wahlzeile {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--abstand-2) var(--abstand-3); min-height: 3rem;
+  padding: var(--abstand-2) var(--seitenrand) 0;
+  font-size: 0.8125rem; color: var(--text);
+}
 
 @media (min-width: 64rem) {
-  .modell { position: sticky; top: 3.5rem; }
-  .modell-buehne { height: calc(100vh - 8rem); min-height: 24rem; max-height: none; }
-  .knopf-zeichen { width: 3rem; height: 3rem; }
-  .modell-knoepfe { position: absolute; top: var(--abstand-3); left: var(--seitenrand); padding: 0; z-index: 2; }
+  .modell { position: sticky; top: 4rem; }
+  .modell-buehne { height: calc(100vh - 7rem); min-height: 24rem; max-height: none; }
+  .modell-knoepfe {
+    position: absolute; top: var(--abstand-3); left: var(--seitenrand);
+    padding: 0; z-index: 2;
+  }
   .modell-wahlzeile { min-height: 0; }
   .zum-grundriss { display: none; }
 }

@@ -18,12 +18,17 @@ const bilder = [
 ---
 
 <section id="bilder" class="abschnitt" aria-labelledby="bilder-titel">
-  <h2 id="bilder-titel" class="rahmen">Bilder</h2>
-  <ul>
+  <div class="rahmen">
+    <span class="augenbraue">Visualisierungen</span>
+    <h2 id="bilder-titel">Bilder</h2>
+  </div>
+  <ul class="galerie">
     {bilder.map(({ bild, name, alt }, i) => (
       <li>
         <figure data-visualisierung>
-          <Picture src={bild} alt={alt} formats={['avif', 'webp']} widths={[480, 768, 1080, bild.width]} sizes={i < 2 ? '(min-width: 40rem) 50vw, 100vw' : '(min-width: 40rem) 33vw, 100vw'} loading="lazy" />
+          <div class="bild-rahmen">
+            <Picture src={bild} alt={alt} formats={['avif', 'webp']} widths={[480, 768, 1080, bild.width]} sizes={i < 2 ? '(min-width: 40rem) 50vw, 100vw' : '(min-width: 40rem) 33vw, 100vw'} loading="lazy" />
+          </div>
           <figcaption>
             <strong>{name}</strong>
             <span class="hinweis" data-hinweis>{HINWEIS_KI}</span>
@@ -35,13 +40,19 @@ const bilder = [
 </section>
 
 <style>
-  section { border-top: 1px solid var(--linie); }
-  ul { display: grid; gap: var(--abstand-4) 4px; }
-  figure :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  figcaption { display: grid; padding: var(--abstand-2) var(--seitenrand) 0; }
-  figcaption strong { color: var(--text-hell); }
+  .galerie { display: grid; gap: var(--abstand-2); }
+  .bild-rahmen { overflow: hidden; border-radius: var(--radius); }
+  .bild-rahmen :global(img) {
+    width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  figure:hover .bild-rahmen :global(img) { transform: scale(1.03); }
+  figcaption {
+    display: grid; padding: var(--abstand-2) var(--seitenrand) 0;
+  }
+  figcaption strong { color: var(--text-hell); font-size: 0.8125rem; font-weight: 500; }
   @media (min-width: 40rem) {
-    ul { grid-template-columns: repeat(6, 1fr); }
+    .galerie { grid-template-columns: repeat(6, 1fr); gap: var(--abstand-1); }
     li { grid-column: span 2; }
     li:nth-child(-n + 2) { grid-column: span 3; }
     figcaption { padding-inline: var(--abstand-3); }

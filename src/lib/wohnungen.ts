@@ -47,7 +47,7 @@ export function preise(w: Wohnung) {
   if (istVergeben(w)) return [];
   return arten.map((art) => {
     const betrag = art === 'miete' ? w.mietpreis : w.preis;
-    const text = betrag === null ? '[OFFEN]' : `CHF ${betrag.toLocaleString('de-CH')}`;
+    const text = betrag === null ? 'Preis auf Anfrage' : `CHF ${betrag.toLocaleString('de-CH')}`;
     return { art, name: art === 'miete' ? 'Miete pro Monat' : 'Kaufpreis', kurz: art === 'miete' ? 'Miete' : 'Kauf', text };
   });
 }

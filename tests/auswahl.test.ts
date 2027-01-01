@@ -20,8 +20,8 @@ test('Adresse bestimmt die Wahl', () => {
   expect(wahlAusAdresse('#kontakt', 'S-1OG-W')).toBe('S-1OG-W');
 });
 
-test('vergebene ohne Preis, sonst Miete und Kauf als [OFFEN] [E3]', () => {
-  for (const w of wohnungen) expect(preise(w).map((p) => p.text)).toEqual(istVergeben(w) ? [] : ['[OFFEN]', '[OFFEN]']);
+test('vergebene ohne Preis, sonst Miete und Kauf als Platzhalter [E3]', () => {
+  for (const w of wohnungen) expect(preise(w).map((p) => p.text)).toEqual(istVergeben(w) ? [] : ['Preis auf Anfrage', 'Preis auf Anfrage']);
 });
 
 test('Ausrichtung der Aussenplätze', () => {

@@ -16,9 +16,9 @@ export interface Ansicht {
 const [ostNord = 0, nordNord = 0] = HAEUSER.nord.mitte;
 /** Schrägblick von Südosten auf die Mitte zwischen beiden Häusern, in Szenenkoordinaten. Das Standbild nutzt denselben Blick [B8]. */
 export const LUFTBILD = {
-  ziel: [ostNord / 2, 3, -nordNord / 2] as [number, number, number],
-  ort: [ostNord / 2 + 34, 40, -nordNord / 2 + 62] as [number, number, number],
-  fov: 38,
+  ziel: [ostNord / 2, 2, -nordNord / 2] as [number, number, number],
+  ort: [ostNord / 2 + 24, 28, -nordNord / 2 + 44] as [number, number, number],
+  fov: 36,
 };
 
 /** Bildmitte der Fassadenansichten über dem Boden EG. */
